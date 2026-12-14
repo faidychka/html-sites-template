@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <title>МетеоПост — Оперативная сводка погоды по городам</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232563eb'/%3E%3Ccircle cx='39' cy='24' r='10' fill='%23fbbf24'/%3E%3Cpath d='M18 44h26a9 9 0 0 0 1-18 13 13 0 0 0-24-3 10 10 0 0 0-3 21z' fill='%23f8fafc'/%3E%3C/svg%3E">
+  <style>
+    :root{--mp-sky-top:#dceafb;--mp-sky-btm:#f3f7fc;--mp-surface:rgba(255,255,255,.86);--mp-stroke:#d4e1f0;--mp-deep:#0e243c;--mp-soft:#546b85;--mp-blue:#2563eb}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--mp-sky-top) 0%,var(--mp-sky-btm) 46%,#eef2f7 100%);color:var(--mp-deep);font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+    .mp-container{max-width:67.5rem;margin:0 auto;padding:1.5rem 1.25rem 3.25rem}
+    .mp-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.9rem;margin-bottom:1.4rem}
+    .mp-title{font-size:1.4rem;font-weight:700;letter-spacing:-.01em}
+    .mp-cities{display:flex;flex-wrap:wrap;gap:.5rem}
+    .mp-city-btn{border:1px solid var(--mp-stroke);background:var(--mp-surface);color:var(--mp-deep);border-radius:999px;padding:.45rem .9rem;font-size:.82rem;font-weight:600;cursor:pointer}
+    .mp-city-btn.active{background:var(--mp-blue);border-color:var(--mp-blue);color:#fff}
+    .mp-top-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:1.25rem}
+    .mp-panel{background:var(--mp-surface);border:1px solid var(--mp-stroke);border-radius:1.25rem;padding:1.5rem;box-shadow:0 8px 24px rgba(14,36,60,.05)}
+    .mp-current-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+    .mp-place{margin:0;font-size:1.75rem}
+    .mp-updated{font-size:.82rem;color:var(--mp-soft);margin-top:.25rem}
+    .mp-temp-row{display:flex;align-items:center;gap:1.25rem;margin:1.1rem 0 .9rem}
+    .mp-temp-big{font-size:4rem;font-weight:700;line-height:1}
+    .mp-cond-text{font-size:1.2rem;font-weight:600}
+    .mp-feels{font-size:.88rem;color:var(--mp-soft);margin-top:.25rem}
+    .mp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1.1rem}
+    .mp-stat{background:#f5f9ff;border:1px solid #e1ebf7;border-radius:.75rem;padding:.75rem}
+    .mp-stat-k{font-size:.7rem;text-transform:uppercase;color:var(--mp-soft)}
+    .mp-stat-v{margin-top:.4rem;font-size:1rem;font-weight:700}
+    .mp-sun-box h2,.mp-block-title{margin:0 0 .9rem;font-size:1rem}
+    .mp-sun-arc{width:100%;height:7.5rem;display:block}
+    .mp-sun-times{display:flex;justify-content:space-between;font-size:.82rem;color:var(--mp-soft);margin-top:.25rem}
+    .mp-sun-times strong{display:block;color:var(--mp-deep);font-size:.95rem}
+    .mp-air-note{margin-top:1rem;padding:.75rem .9rem;border-radius:.75rem;background:#effaf3;border:1px solid #cdebd7;font-size:.82rem;color:#1c5c33}
+    .mp-chart-panel{margin-top:1.25rem}
+    .mp-canvas-wrap{width:100%;height:11.9rem}
+    .mp-canvas-wrap canvas{width:100%;height:100%;display:block}
+    .mp-week{margin-top:1.25rem;display:grid;grid-template-columns:repeat(7,1fr);gap:.65rem}
+    .mp-day{background:var(--mp-surface);border:1px solid var(--mp-stroke);border-radius:1rem;padding:.9rem .65rem;text-align:center}
+    .mp-day-name{font-size:.82rem;font-weight:700}
+    .mp-day-cond{font-size:.75rem;color:var(--mp-soft);margin:.5rem 0;min-height:1.9rem}
+    .mp-day-temps{font-size:.95rem;font-weight:700}
+    .mp-day-low{color:var(--mp-soft);font-weight:400;margin-left:.3rem}
+    @media (max-width:54rem){.mp-top-grid{grid-template-columns:1fr}.mp-stats{grid-template-columns:repeat(2,1fr)}.mp-week{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="mp-container">
+    <header class="mp-bar">
+      <div class="mp-title">МетеоПост</div>
+      <nav id="citySwitch" class="mp-cities" aria-label="Выбор города"></nav>
+    </header>
+
+    <section class="mp-top-grid">
+      <article class="mp-panel">
+        <div class="mp-current-head">
+          <div>
+            <h1 id="mpCity" class="mp-place">Москва</h1>
+            <div id="mpStamp" class="mp-updated">Данные метеостанции ВДНХ</div>
+          </div>
+          <div id="mpIcon"></div>
+        </div>
+        <div class="mp-temp-row">
+          <div id="mpTemp" class="mp-temp-big">-4°</div>
+          <div>
+            <div id="mpCond" class="mp-cond-text">Облачно, небольшой снег</div>
+            <div id="mpFeels" class="mp-feels">Ощущается как -8°</div>
+          </div>
+        </div>
+        <div class="mp-stats">
+          <div class="mp-stat"><div class="mp-stat-k">Ветер</div><div id="mpWind" class="mp-stat-v">4,2 м/с СЗ</div></div>
+          <div class="mp-stat"><div class="mp-stat-k">Давление</div><div id="mpPress" class="mp-stat-v">748 мм</div></div>
+          <div class="mp-stat"><div class="mp-stat-k">Влажность</div><div id="mpHum" class="mp-stat-v">81%</div></div>
+          <div class="mp-stat"><div class="mp-stat-k">Видимость</div><div id="mpVis" class="mp-stat-v">9 км</div></div>
+        </div>
+      </article>
+
+      <aside class="mp-panel mp-sun-box">
+        <h2>Световой день и воздух</h2>
+        <svg class="mp-sun-arc" viewBox="0 0 260 120">
+          <path d="M 22 104 A 108 100 0 0 1 238 104" fill="none" stroke="#dbe5f2" stroke-width="5" stroke-dasharray="6 5"/>
+          <path d="M 22 104 A 108 100 0 0 1 130 12" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="130" cy="14" r="7" fill="#f59e0b"/>
+        </svg>
+        <div class="mp-sun-times">
+          <div>Восход<strong id="mpRise">08:49</strong></div>
+          <div>Световой день<strong id="mpLen">7 ч 08 м</strong></div>
+          <div>Закат<strong id="mpSet">15:57</strong></div>
+        </div>
+        <div id="mpAir" class="mp-air-note">Качество воздуха: хорошее (PM2.5 — 11 мкг/м³)</div>
+      </aside>
+    </section>
+
+    <section class="mp-panel mp-chart-panel">
+      <h2 class="mp-block-title">Почасовой ход температуры (ближайшие 24 часа)</h2>
+      <div class="mp-canvas-wrap"><canvas id="hourlyCanvas"></canvas></div>
+    </section>
+
+    <section id="weekRow" class="mp-week" aria-label="Прогноз на неделю"></section>
+  </div>
+
+  <script>
+    const stations = {
+      moscow: { title: "Москва", station: "Метеостанция ВДНХ · обновление каждые 30 мин", temp: -4, feels: -8, cond: "Облачно, небольшой снег", icon: "snow", wind: "4,2 м/с СЗ", press: "748 мм", hum: "81%", vis: "9 км", rise: "08:52", set: "15:58", dayLen: "7 ч 06 м", air: "Качество воздуха: хорошее (PM2.5 — 11 мкг/м³)", hourly: [-4, -4, -5, -5, -6, -7, -7, -6, -5, -4, -3, -3], week: [["Пн", "Небольшой снег", -3, -7], ["Вт", "Пасмурно", -2, -6], ["Ср", "Снег", -5, -10], ["Чт", "Переменная", -8, -13], ["Пт", "Ясно", -9, -14], ["Сб", "Облачно", -6, -11], ["Вс", "Небольшой снег", -4, -8]] },
+      spb: { title: "Санкт-Петербург", station: "Станция Петроградская · акватория Невской губы", temp: -1, feels: -6, cond: "Пасмурно, мокрый снег", icon: "cloud", wind: "6,4 м/с З", press: "754 мм", hum: "89%", vis: "6 км", rise: "09:56", set: "15:53", dayLen: "5 ч 57 м", air: "Качество воздуха: отличное (PM2.5 — 7 мкг/м³)", hourly: [-1, -1, 0, 0, -1, -2, -2, -2, -1, 0, 1, 0], week: [["Пн", "Мокрый снег", 0, -3], ["Вт", "Облачно", 1, -2], ["Ср", "Дождь со снегом", 2, -1], ["Чт", "Пасмурно", -1, -4], ["Пт", "Облачно", -3, -6], ["Сб", "Снег", -2, -5], ["Вс", "Переменная", -1, -4]] },
+      kazan: { title: "Казань", station: "Станция Казань-Опорная · Приволжское УГМС", temp: -7, feels: -12, cond: "Переменная облачность", icon: "suncloud", wind: "3,8 м/с В", press: "756 мм", hum: "74%", vis: "12 км", rise: "08:06", set: "15:11", dayLen: "7 ч 05 м", air: "Качество воздуха: хорошее (PM2.5 — 13 мкг/м³)", hourly: [-7, -8, -9, -10, -11, -11, -10, -9, -7, -6, -6, -7], week: [["Пн", "Облачно", -6, -11], ["Вт", "Ясно", -8, -14], ["Ср", "Переменная", -7, -12], ["Чт", "Снег", -5, -9], ["Пт", "Пасмурно", -4, -8], ["Сб", "Небольшой снег", -6, -10], ["Вс", "Ясно", -9, -15]] },
+      ekb: { title: "Екатеринбург", station: "Станция Уралгидромет · Высота 283 м", temp: -12, feels: -17, cond: "Ясно, морозно", icon: "sun", wind: "2,9 м/с С", press: "741 мм", hum: "68%", vis: "15 км", rise: "09:24", set: "16:12", dayLen: "6 ч 48 м", air: "Качество воздуха: умеренное (PM2.5 — 19 мкг/м³)", hourly: [-12, -13, -14, -15, -16, -17, -16, -14, -12, -11, -11, -12], week: [["Пн", "Ясно", -11, -17], ["Вт", "Ясно", -13, -19], ["Ср", "Переменная", -10, -16], ["Чт", "Небольшой снег", -9, -14], ["Пт", "Снег", -8, -13], ["Сб", "Облачно", -10, -15], ["Вс", "Ясно", -12, -18]] },
+      sochi: { title: "Сочи", station: "Метеопост Приморский · Черноморское побережье", temp: 11, feels: 10, cond: "Малооблачно", icon: "suncloud", wind: "3,1 м/с ЮВ", press: "763 мм", hum: "64%", vis: "18 км", rise: "07:53", set: "16:49", dayLen: "8 ч 56 м", air: "Качество воздуха: отличное (PM2.5 — 6 мкг/м³)", hourly: [11, 10, 9, 9, 8, 8, 9, 11, 12, 13, 12, 11], week: [["Пн", "Малооблачно", 13, 8], ["Вт", "Ясно", 14, 9], ["Ср", "Облачно", 12, 8], ["Чт", "Небольшой дождь", 10, 7], ["Пт", "Переменная", 12, 7], ["Сб", "Ясно", 14, 8], ["Вс", "Малооблачно", 13, 9]] }
+    };
+
+    const weatherIcons = {
+      snow: "<svg width='56' height='56' viewBox='0 0 56 56'><path d='M14 34h26a8 8 0 0 0 1-16 12 12 0 0 0-23-3 9 9 0 0 0-4 19z' fill='#94a3b8'/><circle cx='20' cy='42' r='2.5' fill='#3b82f6'/><circle cx='29' cy='45' r='2.5' fill='#3b82f6'/><circle cx='38' cy='42' r='2.5' fill='#3b82f6'/></svg>",
+      cloud: "<svg width='56' height='56' viewBox='0 0 56 56'><path d='M13 38h28a9 9 0 0 0 1-18 13 13 0 0 0-25-3 10 10 0 0 0-4 21z' fill='#64748b'/></svg>",
+      suncloud: "<svg width='56' height='56' viewBox='0 0 56 56'><circle cx='36' cy='20' r='9' fill='#f59e0b'/><path d='M13 39h25a8 8 0 0 0 1-16 11 11 0 0 0-22-2 9 9 0 0 0-4 18z' fill='#94a3b8'/></svg>",
+      sun: "<svg width='56' height='56' viewBox='0 0 56 56'><circle cx='28' cy='28' r='12' fill='#f59e0b'/><g stroke='#f59e0b' stroke-width='3' stroke-linecap='round'><line x1='28' y1='6' x2='28' y2='12'/><line x1='28' y1='44' x2='28' y2='50'/><line x1='6' y1='28' x2='12' y2='28'/><line x1='44' y1='28' x2='50' y2='28'/><line x1='12' y1='12' x2='17' y2='17'/><line x1='39' y1='39' x2='44' y2='44'/><line x1='44' y1='12' x2='39' y2='17'/><line x1='17' y1='39' x2='12' y2='44'/></g></svg>"
+    };
+
+    class MeteoBoard {
+      constructor() {
+        this.currentKey = "moscow";
+        this.nav = document.getElementById("citySwitch");
+        this.canvas = document.getElementById("hourlyCanvas");
+        this.buildNav();
+        this.select("moscow");
+        window.addEventListener("resize", () => this.drawCurve(stations[this.currentKey].hourly));
+      }
+
+      buildNav() {
+        this.nav.innerHTML = Object.keys(stations).map((k) => `<button class="mp-city-btn" data-key="${k}" type="button">${stations[k].title}</button>`).join("");
+        this.nav.addEventListener("click", (e) => {
+          const trigger = e.target.closest("[data-key]");
+          if (trigger) this.select(trigger.dataset.key);
+        });
+      }
+
+      fmtTemp(val) { return (val > 0 ? "+" : "") + val + "°"; }
+
+      select(key) {
+        this.currentKey = key;
+        const d = stations[key];
+        this.nav.querySelectorAll(".mp-city-btn").forEach((b) => b.classList.toggle("active", b.dataset.key === key));
+        document.getElementById("mpCity").textContent = d.title;
+        document.getElementById("mpStamp").textContent = d.station;
+        document.getElementById("mpIcon").innerHTML = weatherIcons[d.icon];
+        document.getElementById("mpTemp").textContent = this.fmtTemp(d.temp);
+        document.getElementById("mpCond").textContent = d.cond;
+        document.getElementById("mpFeels").textContent = "Ощущается как " + this.fmtTemp(d.feels);
+        document.getElementById("mpWind").textContent = d.wind;
+        document.getElementById("mpPress").textContent = d.press;
+        document.getElementById("mpHum").textContent = d.hum;
+        document.getElementById("mpVis").textContent = d.vis;
+        document.getElementById("mpRise").textContent = d.rise;
+        document.getElementById("mpSet").textContent = d.set;
+        document.getElementById("mpLen").textContent = d.dayLen;
+        document.getElementById("mpAir").textContent = d.air;
+        document.getElementById("weekRow").innerHTML = d.week.map((day) => `<div class="mp-day"><div class="mp-day-name">${day[0]}</div><div class="mp-day-cond">${day[1]}</div><div class="mp-day-temps">${this.fmtTemp(day[2])}<span class="mp-day-low">${this.fmtTemp(day[3])}</span></div></div>`).join("");
+        this.drawCurve(d.hourly);
+      }
+
+      drawCurve(values) {
+        const dpr = window.devicePixelRatio || 1;
+        const rect = this.canvas.getBoundingClientRect();
+        this.canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        this.canvas.height = Math.floor(rect.height * dpr);
+        const ctx = this.canvas.getContext("2d");
+        ctx.scale(dpr, dpr);
+        const w = rect.width, h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const padX = 28, padTop = 32, padBtm = 34;
+        const minV = Math.min(...values) - 2, maxV = Math.max(...values) + 2;
+        const span = Math.max(1, maxV - minV);
+        const stepX = (w - padX * 2) / (values.length - 1);
+
+        const pts = values.map((v, i) => ({
+          x: padX + i * stepX,
+          y: padTop + (1 - (v - minV) / span) * (h - padTop - padBtm),
+          v: v,
+          hour: String((new Date().getHours() + i * 2) % 24).padStart(2, "0") + ":00"
+        }));
+
+        const grad = ctx.createLinearGradient(0, padTop, 0, h - padBtm);
+        grad.addColorStop(0, "rgba(37, 99, 235, 0.24)");
+        grad.addColorStop(1, "rgba(37, 99, 235, 0.01)");
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, h - padBtm);
+        pts.forEach((p) => ctx.lineTo(p.x, p.y));
+        ctx.lineTo(pts[pts.length - 1].x, h - padBtm);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.beginPath();
+        pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.strokeStyle = "#2563eb";
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.font = "600 12px 'Segoe UI', sans-serif";
+        pts.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#2563eb";
+          ctx.stroke();
+          ctx.fillStyle = "#0e243c";
+          ctx.fillText(this.fmtTemp(p.v), p.x, p.y - 10);
+          ctx.fillStyle = "#546b85";
+          ctx.fillText(p.hour, p.x, h - 10);
+        });
+      }
+    }
+
+    new MeteoBoard();
+  </script>
+</body>
+</html>

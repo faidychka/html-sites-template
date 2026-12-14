@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru" data-page="cv-belov">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5">
+<title>Максим Белов — Инженер распределённых систем</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231d4ed8'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3E%D0%9C%D0%91%3C/text%3E%3C/svg%3E">
+<style>
+  body { margin:0; background:#ffffff; color:#14171f; font:15px/1.65 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; transition:background-color .2s,color .2s; }
+  body.warm-paper { background:#f6f1e7; color:#26211a; }
+  .cv-wrap { max-width:1020px; margin:0 auto; padding:44px 24px 72px; display:grid; grid-template-columns:270px 1fr; gap:52px; }
+  .cv-aside { position:sticky; top:32px; align-self:start; }
+  .cv-monogram { width:68px; height:68px; border-radius:14px; background:#1d4ed8; color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; font-weight:700; letter-spacing:.04em; margin-bottom:18px; }
+  .cv-name { margin:0; font-size:24px; line-height:1.2; letter-spacing:-.02em; }
+  .cv-role { margin:6px 0 14px; color:#525b6c; font-size:14px; }
+  .cv-status { display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; color:#166534; background:#eaf7ee; border-radius:999px; padding:4px 11px; margin-bottom:22px; }
+  .cv-status::before { content:""; width:7px; height:7px; border-radius:50%; background:#22c55e; }
+  .cv-nav { list-style:none; padding:0; margin:0 0 24px; border-left:2px solid #e5e7eb; }
+  .cv-nav a { display:block; padding:6px 0 6px 14px; text-decoration:none; color:#4b5563; font-size:14px; }
+  .cv-nav a:hover { color:#1d4ed8; }
+  .cv-actions { display:flex; flex-direction:column; gap:8px; }
+  .cv-btn { border:1px solid #d1d5db; background:transparent; color:inherit; border-radius:8px; padding:9px 12px; font-size:13px; font-weight:600; text-align:left; cursor:pointer; }
+  .cv-btn-primary { background:#14171f; border-color:#14171f; color:#fff; }
+  .cv-section { padding-bottom:36px; margin-bottom:36px; border-bottom:1px solid #e5e7eb; }
+  .cv-section:last-child { border-bottom:0; margin-bottom:0; }
+  .cv-heading { margin:0 0 18px; font-size:13px; text-transform:uppercase; letter-spacing:.1em; color:#1d4ed8; }
+  .cv-lead { margin:0 0 12px; font-size:17px; line-height:1.65; }
+  .exp-item { display:grid; grid-template-columns:120px 1fr; gap:16px; margin-bottom:22px; }
+  .exp-item:last-child { margin-bottom:0; }
+  .exp-years { font-size:13px; color:#6b7280; font-variant-numeric:tabular-nums; padding-top:2px; }
+  .exp-title { margin:0; font-size:16px; font-weight:700; }
+  .exp-org { color:#525b6c; font-size:14px; margin-bottom:6px; }
+  .exp-desc { margin:0; color:#374151; font-size:14px; }
+  .skill-groups { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .skill-box { border:1px solid #e5e7eb; border-radius:10px; padding:14px 16px; }
+  .skill-box h3 { margin:0 0 8px; font-size:14px; }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .skill-tags span { font-size:12px; padding:3px 9px; border-radius:6px; background:#f1f5f9; color:#1e293b; }
+  .case-list { display:grid; gap:14px; }
+  .case-card { border:1px solid #e5e7eb; border-radius:10px; padding:16px 18px; }
+  .case-top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .case-top h3 { margin:0; font-size:16px; }
+  .case-metric { font-size:12px; font-weight:700; color:#1d4ed8; }
+  .case-card p { margin:8px 0 0; font-size:14px; color:#4b5563; }
+  .note-item { border-top:1px solid #e5e7eb; padding:12px 0; }
+  .note-item summary { cursor:pointer; font-weight:600; list-style:none; display:flex; justify-content:space-between; }
+  .note-item summary::-webkit-details-marker { display:none; }
+  .note-date { color:#6b7280; font-size:13px; font-weight:400; }
+  .note-body { margin:10px 0 4px; font-size:14px; color:#374151; }
+  .note-body code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:13px; }
+  .toast-bar { position:fixed; right:24px; bottom:24px; background:#14171f; color:#fff; padding:10px 16px; border-radius:8px; font-size:13px; opacity:0; transform:translateY(10px); transition:opacity .2s,transform .2s; pointer-events:none; }
+  .toast-bar.visible { opacity:1; transform:translateY(0); }
+  @media (max-width:780px) { .cv-wrap { grid-template-columns:1fr; gap:32px; } .cv-aside { position:static; } .exp-item { grid-template-columns:1fr; gap:4px; } .skill-groups { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="cv-wrap">
+  <aside class="cv-aside">
+    <div class="cv-monogram">МБ</div>
+    <h1 class="cv-name">Максим Белов</h1>
+    <div class="cv-role">Ведущий инженер-архитектор · Санкт-Петербург</div>
+    <div class="cv-status">Открыт к консультациям</div>
+    <ul class="cv-nav">
+      <li><a href="#about">О себе</a></li>
+      <li><a href="#career">Опыт работы</a></li>
+      <li><a href="#stack">Инструменты</a></li>
+      <li><a href="#projects">Проекты</a></li>
+      <li><a href="#notes">Заметки</a></li>
+    </ul>
+    <div class="cv-actions">
+      <button id="copyMailBtn" class="cv-btn cv-btn-primary" type="button">Скопировать почту</button>
+      <button id="paperModeBtn" class="cv-btn" type="button">Тёплый фон для чтения</button>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about" class="cv-section">
+      <h2 class="cv-heading">О себе</h2>
+      <p class="cv-lead">Проектирую отказоустойчивые бэкенд-сервисы, хранилища телеметрии и сетевые шлюзы. Более девяти лет работаю с высокими нагрузками, профилированием и миграцией монолитных платформ на Go и PostgreSQL.</p>
+      <p style="margin:0;color:#4b5563">Помогаю инженерным командам проводить аудит производительности, сокращать задержки p99 и выстраивать понятную наблюдаемость без избыточной сложности.</p>
+    </section>
+
+    <section id="career" class="cv-section">
+      <h2 class="cv-heading">Опыт работы</h2>
+      <div class="exp-item">
+        <div class="exp-years">2023 — н.в.</div>
+        <div>
+          <h3 class="exp-title">Главный инженер по платформе</h3>
+          <div class="exp-org">ФинТех Логистика · Санкт-Петербург</div>
+          <p class="exp-desc">Архитектура расчётного ядра на 18 тыс. транзакций в секунду, внедрение партиционирования PostgreSQL и перевод очереди событий на NATS JetStream.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-years">2020 — 2023</div>
+        <div>
+          <h3 class="exp-title">Старший разработчик Go / C++</h3>
+          <div class="exp-org">Облачные Системы «Север»</div>
+          <p class="exp-desc">Разработка балансировщика L4/L7 и сборщика метрик для 400+ серверов. Снижение потребления памяти агентами телеметрии на 42%.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-years">2017 — 2020</div>
+        <div>
+          <h3 class="exp-title">Инженер бэкенда</h3>
+          <div class="exp-org">Бюро цифровых сервисов «Контур»</div>
+          <p class="exp-desc">Проектирование REST/gRPC API, биллинга и систем отчётности для корпоративных клиентов. Полная автоматизация развёртывания в Linux-кластерах.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack" class="cv-section">
+      <h2 class="cv-heading">Инструменты и стек</h2>
+      <div class="skill-groups">
+        <div class="skill-box">
+          <h3>Языки и рантайм</h3>
+          <div class="skill-tags"><span>Go</span><span>C++20</span><span>Python</span><span>SQL</span><span>Bash</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Данные и брокеры</h3>
+          <div class="skill-tags"><span>PostgreSQL</span><span>ClickHouse</span><span>Redis</span><span>NATS</span><span>Kafka</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Сеть и эксплуатация</h3>
+          <div class="skill-tags"><span>Linux</span><span>Nginx</span><span>eBPF</span><span>Docker</span><span>Prometheus</span></div>
+        </div>
+        <div class="skill-box">
+          <h3>Практики</h3>
+          <div class="skill-tags"><span>Профилирование pprof</span><span>Нагрузочный аудит</span><span>SRE</span><span>RFC-дизайн</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="cv-section">
+      <h2 class="cv-heading">Избранные проекты</h2>
+      <div class="case-list">
+        <div class="case-card">
+          <div class="case-top">
+            <h3>Агрегатор журналов «Вектор»</h3>
+            <span class="case-metric">1,2 млн строк/с</span>
+          </div>
+          <p>Внутренний коллектор структурированных логов с буферизацией на NVMe и пакетной выгрузкой в ClickHouse при минимальном расходе CPU.</p>
+        </div>
+        <div class="case-card">
+          <div class="case-top">
+            <h3>Шлюз платёжных уведомлений</h3>
+            <span class="case-metric">p99 &lt; 18 мс</span>
+          </div>
+          <p>Сервис гарантированной доставки вебхуков с экспоненциальными повторами, изоляцией медленных получателей и подписью HMAC-SHA256.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="notes" class="cv-section">
+      <h2 class="cv-heading">Заметки</h2>
+      <details class="note-item" open>
+        <summary><span>Почему пулы соединений в Go требуют явных ограничений</span><span class="note-date">ноябрь 2026</span></summary>
+        <p class="note-body">Неограниченный рост открытых подключений к PostgreSQL под всплеском трафика приводит к конкуренции за процессорное время внутри СУБД. Установка <code>MaxOpenConns</code> и короткого <code>ConnMaxLifetime</code> вкупе с внешним пулером стабилизирует время ответа быстрее любого масштабирования железа.</p>
+      </details>
+      <details class="note-item">
+        <summary><span>Короткий чек-лист перед переводом сервиса на бинарные протоколы</span><span class="note-date">сентябрь 2026</span></summary>
+        <p class="note-body">Прежде чем менять JSON на Protobuf, стоит измерить долю сериализации в CPU-профиле. В большинстве внутренних сервисов основное время уходит на сетевые ожидания и лишние запросы к базе, а не на разбор текста.</p>
+      </details>
+      <details class="note-item">
+        <summary><span>Контакты для связи</span><span class="note-date">прямой канал</span></summary>
+        <p class="note-body">Почта: m.belov@belov-eng.ru · Telegram: @mbelov_sys · Часовой пояс: UTC+3 (Москва / Санкт-Петербург).</p>
+      </details>
+    </section>
+  </main>
+</div>
+
+<div id="copyToast" class="toast-bar">Адрес m.belov@belov-eng.ru скопирован</div>
+
+<script>
+  const mailAddress = "m.belov@belov-eng.ru";
+  const toastEl = document.getElementById("copyToast");
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("visible");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 2200);
+  }
+
+  document.getElementById("copyMailBtn").addEventListener("click", () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(mailAddress).then(() => showToast("Адрес " + mailAddress + " скопирован")).catch(() => showToast("Почта: " + mailAddress));
+    } else {
+      showToast("Почта: " + mailAddress);
+    }
+  });
+
+  const modeBtn = document.getElementById("paperModeBtn");
+  modeBtn.addEventListener("click", () => {
+    const isWarm = document.body.classList.toggle("warm-paper");
+    modeBtn.textContent = isWarm ? "Белый классический фон" : "Тёплый фон для чтения";
+  });
+</script>
+</body>
+</html>

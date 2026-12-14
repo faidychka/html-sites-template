@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru" data-lab="rezonans-audio">
+<head>
+  <meta charset="utf-8"><meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+  <title>Резонанс — Студия мастеринга и акустических измерений</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101217'/%3E%3Crect x='14' y='28' width='6' height='20' rx='3' fill='%23ff6b2c'/%3E%3Crect x='24' y='16' width='6' height='32' rx='3' fill='%23ff6b2c'/%3E%3Crect x='34' y='22' width='6' height='26' rx='3' fill='%2334d399'/%3E%3Crect x='44' y='30' width='6' height='18' rx='3' fill='%2334d399'/%3E%3C/svg%3E">
+  <style>
+    :root { --aud-bg: rgb(13, 14, 18); --aud-rack: rgb(22, 24, 31); --aud-slot: rgb(30, 33, 42); --aud-edge: rgb(47, 52, 66); --aud-txt: rgb(236, 239, 244); --aud-dim: rgb(146, 154, 171); --aud-hot: rgb(255, 107, 44); --aud-ok: rgb(52, 211, 153); }
+    body#audBody { margin: 0; background: var(--aud-bg); color: var(--aud-txt); font-family: "Segoe UI", system-ui, sans-serif; }
+    .aud-wrap { max-width: 1100px; margin: 0 auto; padding: 26px 22px 58px; }
+    .aud-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 22px; border-bottom: 1px solid var(--aud-edge); }
+    .aud-logo { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .aud-led { width: 10px; height: 10px; border-radius: 50%; background: var(--aud-ok); box-shadow: 0 0 10px var(--aud-ok); }
+    .aud-meta { font-family: Consolas, monospace; font-size: 12px; color: var(--aud-dim); }
+    .aud-rack-box { margin-top: 26px; background: var(--aud-rack); border: 1px solid var(--aud-edge); border-radius: 16px; padding: 24px; }
+    .aud-rack-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .aud-rack-head h1 { margin: 0; font-size: 22px; font-weight: 600; }
+    .aud-presets { display: flex; gap: 8px; flex-wrap: wrap; }
+    .aud-pbtn { border: 1px solid var(--aud-edge); background: var(--aud-slot); color: var(--aud-txt); border-radius: 8px; padding: 7px 13px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .aud-pbtn.sel { background: var(--aud-hot); border-color: var(--aud-hot); color: #111; }
+    .aud-screen { background: rgb(9, 10, 14); border: 1px solid var(--aud-edge); border-radius: 12px; padding: 12px; }
+    .aud-screen canvas { width: 100%; height: 220px; display: block; }
+    .aud-faders { margin-top: 20px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .aud-band { background: var(--aud-slot); border: 1px solid var(--aud-edge); border-radius: 12px; padding: 14px; text-align: center; }
+    .aud-freq { font-family: Consolas, monospace; font-size: 12px; color: var(--aud-dim); }
+    .aud-db { font-family: Consolas, monospace; font-size: 18px; font-weight: 700; margin: 6px 0 10px; color: var(--aud-hot); }
+    .aud-slider { width: 100%; accent-color: var(--aud-hot); cursor: pointer; }
+    .aud-meters { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 16px; border-top: 1px solid var(--aud-edge); font-family: Consolas, monospace; font-size: 12px; color: var(--aud-dim); }
+    .aud-toggle { border: 1px solid var(--aud-ok); background: transparent; color: var(--aud-ok); border-radius: 8px; padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .aud-toggle.live { background: var(--aud-ok); color: #081812; }
+    .aud-services { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .aud-card { background: var(--aud-rack); border: 1px solid var(--aud-edge); border-radius: 14px; padding: 20px; }
+    .aud-card h2 { margin: 0 0 8px; font-size: 17px; }
+    .aud-card p { margin: 0 0 16px; font-size: 13px; color: var(--aud-dim); line-height: 1.6; }
+    .aud-rate { font-family: Consolas, monospace; font-size: 15px; font-weight: 700; color: var(--aud-ok); }
+    .aud-foot { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--aud-edge); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--aud-dim); }
+    @media (max-width: 820px) { .aud-faders { grid-template-columns: repeat(2, 1fr); } .aud-services { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body id="audBody">
+  <div class="aud-wrap">
+    <header class="aud-top">
+      <div class="aud-logo"><span class="aud-led"></span>Акустика · Резонанс</div>
+      <div class="aud-meta">96 кГц / 32-бит · RT60 0,24 с · Москва, Бауманская</div>
+    </header>
+
+    <section class="aud-rack-box">
+      <div class="aud-rack-head">
+        <h1>Контрольный эквалайзер и АЧХ аппаратной</h1>
+        <div id="eqPresets" class="aud-presets">
+          <button class="aud-pbtn sel" data-pr="flat" type="button">Линейный</button>
+          <button class="aud-pbtn" data-pr="master" type="button">Мастеринг</button>
+          <button class="aud-pbtn" data-pr="vocal" type="button">Вокал</button>
+          <button class="aud-pbtn" data-pr="warm" type="button">Аналог</button>
+        </div>
+      </div>
+
+      <div class="aud-screen">
+        <canvas id="eqCanvas"></canvas>
+      </div>
+
+      <div id="faderRack" class="aud-faders"></div>
+
+      <div class="aud-meters">
+        <span id="lufsRead">Целевой уровень: -14,0 LUFS · True Peak -1,0 дБTP</span>
+        <button id="rtaToggle" class="aud-toggle" type="button">Анализатор спектра: выкл</button>
+      </div>
+    </section>
+
+    <section class="aud-services">
+      <article class="aud-card">
+        <h2>Стерео-мастеринг</h2>
+        <p>Финальная частотная коррекция, динамический баланс и подготовка релизов под цифровые площадки и винил.</p>
+        <div class="aud-rate">от 4 500 ₽ / трек</div>
+      </article>
+      <article class="aud-card">
+        <h2>Сведение и редакция</h2>
+        <p>Работа с живыми инструментами и электроникой в откалиброванной контрольной комнате с мониторингом ATC.</p>
+        <div class="aud-rate">от 12 000 ₽ / композиция</div>
+      </article>
+      <article class="aud-card">
+        <h2>Акустический замер</h2>
+        <p>Измерение реверберации, мод помещения и расчёт расположения басовых ловушек для студий и домашних кинозалов.</p>
+        <div class="aud-rate">от 18 000 ₽ / объект</div>
+      </article>
+    </section>
+
+    <footer class="aud-foot">
+      <span>Студия «Резонанс» · ул. Бакунинская, 69, стр. 1</span>
+      <span>Бронирование смен: studio@rezonans-lab.ru</span>
+    </footer>
+  </div>
+
+  <script>
+    const eqBands = [
+      { label: "60 Гц", hz: 60, val: 0 },
+      { label: "250 Гц", hz: 250, val: 0 },
+      { label: "1 кГц", hz: 1000, val: 0 },
+      { label: "4 кГц", hz: 4000, val: 0 },
+      { label: "12 кГц", hz: 12000, val: 0 }
+    ];
+
+    const presetMap = {
+      flat: [0, 0, 0, 0, 0],
+      master: [1.5, -1.0, 0.5, 1.5, 2.0],
+      vocal: [-4.0, -1.5, 2.0, 3.5, 1.5],
+      warm: [3.0, 2.0, -0.5, -1.5, -2.5]
+    };
+
+    const rackEl = document.getElementById("faderRack");
+    const cv = document.getElementById("eqCanvas");
+    let rtaActive = false;
+    let phase = 0;
+
+    function buildFaders() {
+      rackEl.innerHTML = eqBands.map((b, i) => `<div class="aud-band"><div class="aud-freq">${b.label}</div><div id="dbVal${i}" class="aud-db">0.0 дБ</div><input class="aud-slider" data-idx="${i}" type="range" min="-9" max="9" step="0.5" value="${b.val}"></div>`).join("");
+    }
+
+    function syncReadouts() {
+      eqBands.forEach((b, i) => {
+        const sign = b.val > 0 ? "+" : "";
+        document.getElementById("dbVal" + i).textContent = sign + b.val.toFixed(1) + " дБ";
+        const inp = rackEl.querySelector(`[data-idx="${i}"]`);
+        if (inp) inp.value = String(b.val);
+      });
+      const avg = eqBands.reduce((a, b) => a + b.val, 0) / eqBands.length;
+      const lufs = (-14.0 + avg * 0.35).toFixed(1).replace(".", ",");
+      document.getElementById("lufsRead").textContent = `Целевой уровень: ${lufs} LUFS · True Peak -1,0 дБTP`;
+    }
+
+    function paintCurve() {
+      const ratio = window.devicePixelRatio || 1;
+      const box = cv.getBoundingClientRect();
+      cv.width = Math.max(320, Math.floor(box.width * ratio));
+      cv.height = Math.floor(box.height * ratio);
+      const g = cv.getContext("2d");
+      g.scale(ratio, ratio);
+      const w = box.width, h = box.height, mid = h * 0.5;
+      g.clearRect(0, 0, w, h);
+
+      g.strokeStyle = "rgba(146,154,171,0.16)";
+      g.lineWidth = 1;
+      [-6, -3, 0, 3, 6].forEach((db) => {
+        const y = mid - (db / 10) * (h * 0.42);
+        g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+      });
+
+      const anchors = eqBands.map((b, i) => ({ x: (w * (i + 0.6)) / eqBands.length, y: mid - (b.val / 10) * (h * 0.42) }));
+
+      if (rtaActive) {
+        const bars = 42;
+        const bw = w / bars;
+        for (let k = 0; k < bars; k++) {
+          const x = k * bw + 2;
+          const wave = Math.abs(Math.sin(phase + k * 0.31) * 0.5 + Math.cos(phase * 0.7 - k * 0.19) * 0.5);
+          const bh = 16 + wave * (h * 0.55) * (1 - k / (bars * 1.45));
+          g.fillStyle = "rgba(52, 211, 153, 0.24)";
+          g.fillRect(x, h - bh, Math.max(2, bw - 4), bh);
+        }
+      }
+
+      g.beginPath();
+      g.moveTo(0, anchors[0].y);
+      for (let i = 0; i < anchors.length; i++) {
+        const curr = anchors[i];
+        const next = anchors[i + 1] || { x: w, y: curr.y };
+        const cx = (curr.x + next.x) * 0.5;
+        g.quadraticCurveTo(curr.x, curr.y, cx, (curr.y + next.y) * 0.5);
+      }
+      g.lineTo(w, anchors[anchors.length - 1].y);
+      g.strokeStyle = "#ff6b2c";
+      g.lineWidth = 3;
+      g.stroke();
+
+      anchors.forEach((pt) => {
+        g.beginPath();
+        g.arc(pt.x, pt.y, 5, 0, Math.PI * 2);
+        g.fillStyle = "#101217";
+        g.fill();
+        g.lineWidth = 2.5;
+        g.strokeStyle = "#ff6b2c";
+        g.stroke();
+      });
+    }
+
+    function tickLoop() {
+      if (!rtaActive) return;
+      phase += 0.06;
+      paintCurve();
+      requestAnimationFrame(tickLoop);
+    }
+
+    rackEl.addEventListener("input", (ev) => {
+      const inp = ev.target.closest(".aud-slider");
+      if (!inp) return;
+      eqBands[Number(inp.dataset.idx)].val = parseFloat(inp.value);
+      syncReadouts();
+      paintCurve();
+    });
+
+    document.getElementById("eqPresets").addEventListener("click", (ev) => {
+      const p = ev.target.closest(".aud-pbtn");
+      if (!p) return;
+      const arr = presetMap[p.dataset.pr];
+      arr.forEach((v, idx) => { eqBands[idx].val = v; });
+      document.querySelectorAll(".aud-pbtn").forEach((n) => n.classList.toggle("sel", n === p));
+      syncReadouts();
+      paintCurve();
+    });
+
+    const rtaBtn = document.getElementById("rtaToggle");
+    rtaBtn.addEventListener("click", () => {
+      rtaActive = !rtaActive;
+      rtaBtn.classList.toggle("live", rtaActive);
+      rtaBtn.textContent = rtaActive ? "Анализатор спектра: вкл" : "Анализатор спектра: выкл";
+      if (rtaActive) tickLoop();
+      else paintCurve();
+    });
+
+    window.addEventListener("resize", paintCurve);
+    buildFaders();
+    syncReadouts();
+    paintCurve();
+  </script>
+</body>
+</html>

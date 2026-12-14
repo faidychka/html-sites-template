@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ironvale Launcher</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23171a21'/%3E%3Cpath d='M12 50L26 14h12l14 36h-10l-3-9H25l-3 9z' fill='%2357d18b'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template-columns:230px 1fr;grid-template-rows:1fr auto;background:#12151b;color:#dfe5ee;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+.lc-side{grid-row:1/3;background:#171a21;border-right:1px solid #252a34;padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.lc-side h1{margin:0 0 18px;font-size:20px;color:#57d18b;letter-spacing:.5px}
+.lc-side a{padding:10px 12px;border-radius:6px;color:#aab4c3;text-decoration:none}
+.lc-side a.on{background:#232936;color:#fff}
+.lc-side .who{margin-top:auto;font-size:13px;color:#7f8a9b;border-top:1px solid #252a34;padding-top:14px}
+.lc-main{padding:26px 30px;overflow:auto}
+.lc-main h2{margin:0 0 4px;font-size:22px}
+.lc-main>p{margin:0 0 18px;color:#8794a6}
+.lc-mod{display:grid;grid-template-columns:1fr auto auto;gap:18px;align-items:center;background:#1a1e27;border:1px solid #252a34;border-radius:8px;padding:12px 16px;margin-bottom:8px}
+.lc-mod b{display:block}
+.lc-mod small{color:#7f8a9b}
+.lc-mod em{font-style:normal;color:#8794a6;font-size:13px}
+.lc-sw{width:42px;height:24px;border-radius:12px;background:#394150;border:0;position:relative;cursor:pointer;transition:background .15s}
+.lc-sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.lc-sw[aria-checked=true]{background:#57d18b}
+.lc-sw[aria-checked=true]::after{left:21px}
+.lc-sw:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.lc-ram{margin-top:22px;background:#1a1e27;border:1px solid #252a34;border-radius:8px;padding:14px 16px}
+.lc-ram input{width:100%;accent-color:#57d18b}
+.lc-bar{display:flex;align-items:center;gap:22px;padding:16px 30px;background:#171a21;border-top:1px solid #252a34}
+.lc-bar div{flex:1}
+.lc-trk{height:6px;background:#2a303c;border-radius:3px;overflow:hidden;margin-top:6px}
+.lc-trk i{display:block;height:100%;width:0;background:#57d18b}
+#pl{background:#57d18b;color:#0b2417;border:0;padding:13px 54px;border-radius:6px;font:700 17px inherit;cursor:pointer}
+#pl:disabled{background:#3a7254;color:#cfe;cursor:default}
+@media(max-width:700px){body{grid-template-columns:1fr}.lc-side{display:none}.lc-bar{grid-column:1}}
+</style></head><body>
+<nav class="lc-side"><h1>IRONVALE</h1><a class="on" href="#">Mods</a><a href="#">Profiles</a><a href="#">Settings</a><a href="#">News</a><div class="who">Profile: Default<br>Game version 1.8.4</div></nav>
+<main class="lc-main"><h2>Installed mods</h2><p id="cnt"></p><div id="L"></div>
+<div class="lc-ram"><label for="r">Memory allocation: <b id="rv"></b></label><input id="r" type="range" min="2" max="16" step="1" value="6"></div></main>
+<div class="lc-bar"><div><span id="st">Ready to play</span><div class="lc-trk"><i id="pr"></i></div></div><button id="pl" type="button">PLAY</button></div>
+<script>
+var M=[["Better Lighting","2.3.1","1.2 MB",1],["Terrain Extended","5.0.0","18.4 MB",1],["Minimap Plus","1.9.2","860 KB",1],["Faster Chunks","0.8.7","340 KB",0],["Ambient Sounds","3.1.0","42 MB",0],["Inventory Sorter","1.4.5","210 KB",1],["Shader Pack Loader","4.2.2","2.8 MB",0]];
+var L=document.getElementById('L');
+function cnt(){document.getElementById('cnt').textContent=M.filter(function(m){return m[3]}).length+' of '+M.length+' mods enabled'}
+M.forEach(function(m){var d=document.createElement('div');d.className='lc-mod';
+ d.innerHTML='<div><b>'+m[0]+'</b><small>version '+m[1]+'</small></div><em>'+m[2]+'</em><button type="button" class="lc-sw" role="switch" aria-label="'+m[0]+'" aria-checked="'+!!m[3]+'"></button>';
+ d.querySelector('button').onclick=function(){m[3]=m[3]?0:1;this.setAttribute('aria-checked',!!m[3]);cnt()};L.appendChild(d)});cnt();
+var r=document.getElementById('r');function rv(){document.getElementById('rv').textContent=r.value+' GB'}r.oninput=rv;rv();
+var pl=document.getElementById('pl'),st=document.getElementById('st'),pr=document.getElementById('pr');
+pl.onclick=function(){pl.disabled=true;var s=['Checking game files…','Verifying mods…','Preparing runtime…','Launching…'],i=0,p=0;
+ var t=setInterval(function(){p+=4;pr.style.width=p+'%';st.textContent=s[Math.min(3,Math.floor(p/26))];
+  if(p>=100){clearInterval(t);st.textContent='Game is running';pl.textContent='RUNNING'}},120)};
+</script></body></html>

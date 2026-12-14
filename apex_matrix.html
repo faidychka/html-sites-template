@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Matrix - Gateway</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2309090b%22/%3E%3Cg%20transform%3D%22scale%280.85%29%20translate%282.5%2C%202.5%29%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M6%2016h20M16%206v20%22%20stroke%3D%22%23a855f7%22%20stroke-width%3D%222%22/%3E%3C/g%3E%3C/svg%3E">
+    <style>
+        body {
+            background-color: #09090b;
+            color: #f3f4f6;
+            font-family: system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .panel {
+            background: #18181b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 40px;
+            width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+        .title {
+            font-size: 20px;
+            font-weight: 800;
+            color: #a855f7;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .desc {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 24px;
+        }
+        .field {
+            width: 100%;
+            background: #09090b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 14px;
+            color: #ffffff;
+            font-size: 14px;
+            margin-bottom: 16px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .field:focus {
+            border-color: #a855f7;
+        }
+        .btn {
+            width: 100%;
+            background: #a855f7;
+            color: #09090b;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #c084fc;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="title">Apex Matrix</div>
+        <div class="desc">Матричный узел аутентификации</div>
+        <form onsubmit="event.preventDefault();">
+            <input type="text" class="field" placeholder="Матричный ID">
+            <input type="password" class="field" placeholder="Ключ матрицы">
+            <button type="submit" class="btn">Войти в матрицу</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru" id="fin-app">
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimal-ui">
+  <meta charset="UTF-8" http-equiv="X-UA-Compatible" content="IE=edge">
+  <title>ФинКомпас — Расчёт накоплений и сложного процента</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23312e81'/%3E%3Cpolyline points='14,44 27,31 37,37 50,20' fill='none' stroke='%232dd4bf' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='50' cy='20' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+  <style>
+    #fin-app { --fc-bg: #f4f7fb; --fc-card: #ffffff; --fc-ink: #111827; --fc-sub: #64748b; --fc-indigo: #3730a3; --fc-teal: #0d9488; --fc-line: #e2e8f0; }
+    #fin-app body { margin: 0; background: var(--fc-bg); color: var(--fc-ink); font-family: "Segoe UI", -apple-system, Arial, sans-serif; }
+    #fin-app .fc-shell { max-width: 1120px; margin: 0 auto; padding: 26px 20px 56px; }
+    #fin-app .fc-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    #fin-app .fc-brand { font-size: 21px; font-weight: 700; color: var(--fc-indigo); display: flex; align-items: center; gap: 10px; }
+    #fin-app .fc-dot { width: 12px; height: 12px; border-radius: 4px; background: var(--fc-teal); transform: rotate(45deg); }
+    #fin-app .fc-subline { font-size: 13px; color: var(--fc-sub); }
+    #fin-app .fc-main { display: grid; grid-template-columns: 380px 1fr; gap: 22px; align-items: start; }
+    #fin-app .fc-panel { background: var(--fc-card); border: 1px solid var(--fc-line); border-radius: 18px; padding: 24px; box-shadow: 0 6px 22px rgba(15, 23, 42, 0.04); }
+    #fin-app .fc-field { margin-bottom: 18px; }
+    #fin-app .fc-fhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 7px; }
+    #fin-app .fc-fhead span { color: var(--fc-sub); }
+    #fin-app .fc-fhead strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+    #fin-app .fc-range { width: 100%; accent-color: var(--fc-indigo); cursor: pointer; }
+    #fin-app .fc-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    #fin-app .fc-seg button { border: 1px solid var(--fc-line); background: var(--fc-bg); color: var(--fc-ink); border-radius: 8px; padding: 8px 6px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    #fin-app .fc-seg button.on { background: var(--fc-indigo); border-color: var(--fc-indigo); color: #fff; }
+    #fin-app .fc-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+    #fin-app .fc-kpi { background: var(--fc-bg); border: 1px solid var(--fc-line); border-radius: 14px; padding: 16px; }
+    #fin-app .fc-kpi-label { font-size: 12px; color: var(--fc-sub); }
+    #fin-app .fc-kpi-val { margin-top: 6px; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    #fin-app .fc-kpi-accent { color: var(--fc-teal); }
+    #fin-app .fc-chart-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    #fin-app .fc-chart-head h2 { margin: 0; font-size: 16px; }
+    #fin-app .fc-legend { display: flex; gap: 16px; font-size: 12px; color: var(--fc-sub); }
+    #fin-app .fc-leg-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
+    #fin-app .fc-canvas-box { height: 240px; }
+    #fin-app .fc-canvas-box canvas { width: 100%; height: 100%; display: block; }
+    #fin-app .fc-table-wrap { margin-top: 22px; }
+    #fin-app .fc-table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    #fin-app .fc-table th { text-align: left; padding: 10px 12px; color: var(--fc-sub); border-bottom: 1px solid var(--fc-line); font-weight: 600; }
+    #fin-app .fc-table td { padding: 10px 12px; border-bottom: 1px solid var(--fc-line); }
+    #fin-app .fc-table td.gain { color: var(--fc-teal); font-weight: 600; }
+    @media (max-width: 880px) { #fin-app .fc-main { grid-template-columns: 1fr; } #fin-app .fc-kpi-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="fc-shell">
+    <header class="fc-bar">
+      <div class="fc-brand"><span class="fc-dot"></span>ФинКомпас</div>
+      <div class="fc-subline">Расчёт доходности вкладов и регулярных накоплений в рублях</div>
+    </header>
+
+    <div class="fc-main">
+      <section class="fc-panel">
+        <div class="fc-field">
+          <div class="fc-fhead"><span>Стартовая сумма</span><strong id="vStart">250 000 ₽</strong></div>
+          <input id="inStart" class="fc-range" type="range" min="10000" max="5000000" step="10000" value="250000">
+        </div>
+        <div class="fc-field">
+          <div class="fc-fhead"><span>Ежемесячное пополнение</span><strong id="vMonth">25 000 ₽</strong></div>
+          <input id="inMonth" class="fc-range" type="range" min="0" max="250000" step="5000" value="25000">
+        </div>
+        <div class="fc-field">
+          <div class="fc-fhead"><span>Годовая ставка</span><strong id="vRate">16,5%</strong></div>
+          <input id="inRate" class="fc-range" type="range" min="4" max="26" step="0.5" value="16.5">
+        </div>
+        <div class="fc-field">
+          <div class="fc-fhead"><span>Срок накопления</span><strong id="vYears">5 лет</strong></div>
+          <input id="inYears" class="fc-range" type="range" min="1" max="15" step="1" value="5">
+        </div>
+        <div class="fc-field" style="margin-bottom:0">
+          <div class="fc-fhead"><span>Капитализация процентов</span></div>
+          <div id="capMode" class="fc-seg">
+            <button class="on" data-cap="12" type="button">Ежемесячно</button>
+            <button data-cap="4" type="button">Раз в квартал</button>
+            <button data-cap="1" type="button">Раз в год</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="fc-panel">
+        <div class="fc-kpi-row">
+          <div class="fc-kpi">
+            <div class="fc-kpi-label">Итоговый капитал</div>
+            <div id="outTotal" class="fc-kpi-val">0 ₽</div>
+          </div>
+          <div class="fc-kpi">
+            <div class="fc-kpi-label">Внесено лично</div>
+            <div id="outPaid" class="fc-kpi-val">0 ₽</div>
+          </div>
+          <div class="fc-kpi">
+            <div class="fc-kpi-label">Начислено процентов</div>
+            <div id="outProfit" class="fc-kpi-val fc-kpi-accent">0 ₽</div>
+          </div>
+        </div>
+
+        <div class="fc-chart-head">
+          <h2>Динамика роста по годам</h2>
+          <div class="fc-legend">
+            <span><i class="fc-leg-dot" style="background:#3730a3"></i>Свои взносы</span>
+            <span><i class="fc-leg-dot" style="background:#0d9488"></i>Процентный доход</span>
+          </div>
+        </div>
+        <div class="fc-canvas-box"><canvas id="finCanvas"></canvas></div>
+
+        <div class="fc-table-wrap">
+          <table class="fc-table">
+            <thead><tr><th>Год</th><th>Вложено</th><th>Доход</th><th>Баланс на конец года</th></tr></thead>
+            <tbody id="yearRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let capFreq = 12;
+    const fmtMoney = (n) => Math.round(n).toLocaleString("ru-RU") + " ₽";
+
+    function pluralYears(y) {
+      if (y === 1) return "1 год";
+      if (y >= 2 && y <= 4) return y + " года";
+      return y + " лет";
+    }
+
+    function computePlan() {
+      const start = Number(document.getElementById("inStart").value);
+      const monthly = Number(document.getElementById("inMonth").value);
+      const rate = Number(document.getElementById("inRate").value) / 100;
+      const years = Number(document.getElementById("inYears").value);
+
+      document.getElementById("vStart").textContent = fmtMoney(start);
+      document.getElementById("vMonth").textContent = fmtMoney(monthly);
+      document.getElementById("vRate").textContent = (rate * 100).toFixed(1).replace(".", ",") + "%";
+      document.getElementById("vYears").textContent = pluralYears(years);
+
+      let balance = start;
+      let contributed = start;
+      let pendingInterest = 0;
+      const yearly = [];
+
+      for (let m = 1; m <= years * 12; m++) {
+        balance += monthly;
+        contributed += monthly;
+        pendingInterest += balance * (rate / 12);
+        const step = 12 / capFreq;
+        if (m % step === 0) {
+          balance += pendingInterest;
+          pendingInterest = 0;
+        }
+        if (m % 12 === 0) {
+          yearly.push({ yr: m / 12, paid: contributed, profit: balance - contributed, total: balance });
+        }
+      }
+
+      const last = yearly[yearly.length - 1];
+      document.getElementById("outTotal").textContent = fmtMoney(last.total);
+      document.getElementById("outPaid").textContent = fmtMoney(last.paid);
+      document.getElementById("outProfit").textContent = "+" + fmtMoney(last.profit);
+
+      document.getElementById("yearRows").innerHTML = yearly.map((r) => `<tr><td>${r.yr}-й год</td><td>${fmtMoney(r.paid)}</td><td class="gain">+${fmtMoney(r.profit)}</td><td><strong>${fmtMoney(r.total)}</strong></td></tr>`).join("");
+      paintBars(yearly);
+    }
+
+    function paintBars(series) {
+      const canvas = document.getElementById("finCanvas");
+      const scale = window.devicePixelRatio || 1;
+      const bounds = canvas.getBoundingClientRect();
+      canvas.width = Math.max(300, Math.floor(bounds.width * scale));
+      canvas.height = Math.floor(bounds.height * scale);
+      const c = canvas.getContext("2d");
+      c.scale(scale, scale);
+      const cw = bounds.width;
+      const ch = bounds.height;
+      c.clearRect(0, 0, cw, ch);
+
+      const maxVal = series[series.length - 1].total * 1.1;
+      const topPad = 14, btmPad = 26, usableH = ch - topPad - btmPad;
+      const gap = 8;
+      const barW = Math.max(12, (cw - gap * (series.length + 1)) / series.length);
+
+      c.font = "600 11px 'Segoe UI', sans-serif";
+      c.textAlign = "center";
+
+      series.forEach((row, idx) => {
+        const x = gap + idx * (barW + gap);
+        const paidH = (row.paid / maxVal) * usableH;
+        const profH = (row.profit / maxVal) * usableH;
+        const yPaid = ch - btmPad - paidH;
+        const yProf = yPaid - profH;
+
+        c.fillStyle = "#3730a3";
+        c.fillRect(x, yPaid, barW, paidH);
+        c.fillStyle = "#0d9488";
+        c.fillRect(x, yProf, barW, profH);
+
+        c.fillStyle = "#64748b";
+        c.fillText(row.yr + " г", x + barW / 2, ch - 8);
+      });
+    }
+
+    ["inStart", "inMonth", "inRate", "inYears"].forEach((id) => document.getElementById(id).addEventListener("input", computePlan));
+
+    document.getElementById("capMode").addEventListener("click", (ev) => {
+      const capBtn = ev.target.closest("[data-cap]");
+      if (!capBtn) return;
+      capFreq = Number(capBtn.dataset.cap);
+      document.querySelectorAll("#capMode button").forEach((n) => n.classList.toggle("on", n === capBtn));
+      computePlan();
+    });
+
+    window.addEventListener("resize", computePlan);
+    computePlan();
+  </script>
+</body>
+</html>

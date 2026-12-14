@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru" data-garden="list-i-moh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+  <title>Лист и Мох — Справочник оранжереи и календарь ухода</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231b4332'/%3E%3Cpath d='M20 44C20 26 32 16 46 18c2 14-8 26-26 26z' fill='%2374c69d'/%3E%3Cpath d='M20 44L38 26' stroke='%231b4332' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root { --bot-bg: #f3f6f1; --bot-card: #ffffff; --bot-deep: #173a2c; --bot-leaf: #387556; --bot-clay: #c1623f; --bot-mist: #dde6dc; --bot-note: #5a6d62; }
+    body.bot-page { margin-block: 0; margin-inline: 0; background-color: var(--bot-bg); color: var(--bot-deep); font-family: "Segoe UI", Tahoma, sans-serif; }
+    .bot-layout { max-inline-size: 1140px; margin-inline: auto; padding-inline: 22px; padding-block: 24px 56px; }
+    .bot-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-block-end: 22px; border-block-end: 1px solid var(--bot-mist); }
+    .bot-title { font-family: Georgia, serif; font-size: 25px; color: var(--bot-deep); display: inline-flex; align-items: center; gap: 10px; }
+    .bot-badge { font-family: "Segoe UI", sans-serif; font-size: 12px; padding-block: 4px; padding-inline: 11px; border-radius: 999px; background-color: #e2efe5; color: var(--bot-leaf); font-weight: 600; }
+    .bot-hero { margin-block-start: 26px; background: linear-gradient(135deg, #173a2c 0%, #265943 100%); color: #f2f7f3; border-radius: 22px; padding-block: 34px; padding-inline: 36px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: center; }
+    .bot-hero h1 { margin-block: 0 12px; font-family: Georgia, serif; font-size: 34px; font-weight: 400; line-height: 1.18; }
+    .bot-hero p { margin-block: 0; font-size: 15px; line-height: 1.6; color: #cfe2d6; }
+    .bot-my-box { background-color: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 16px; padding-block: 18px; padding-inline: 20px; }
+    .bot-my-box strong { display: block; font-size: 14px; margin-block-end: 8px; }
+    .bot-my-list { font-size: 13px; color: #d8eadf; line-height: 1.65; }
+    .bot-controls { margin-block: 26px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .bot-light-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .bot-lbtn { border: 1px solid var(--bot-mist); background-color: var(--bot-card); color: var(--bot-deep); border-radius: 999px; padding-block: 8px; padding-inline: 15px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .bot-lbtn.picked { background-color: var(--bot-leaf); border-color: var(--bot-leaf); color: #ffffff; }
+    .bot-safe-check { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--bot-note); cursor: pointer; }
+    .bot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .bot-card { background-color: var(--bot-card); border: 1px solid var(--bot-mist); border-radius: 18px; padding-block: 20px; padding-inline: 20px; display: flex; flex-direction: column; }
+    .bot-art { block-size: 148px; background-color: #eef4ed; border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-block-end: 16px; }
+    .bot-latin { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bot-note); }
+    .bot-card h2 { margin-block: 4px 8px; font-family: Georgia, serif; font-size: 21px; font-weight: 400; }
+    .bot-traits { display: flex; gap: 6px; flex-wrap: wrap; margin-block-end: 14px; }
+    .bot-traits span { font-size: 11px; padding-block: 3px; padding-inline: 9px; border-radius: 999px; background-color: #edf4ee; color: var(--bot-deep); }
+    .bot-soil-label { font-size: 12px; color: var(--bot-note); margin-block-end: 6px; }
+    .bot-soil-bar { display: flex; block-size: 8px; border-radius: 999px; overflow: hidden; margin-block-end: 16px; }
+    .bot-care-btn { margin-block-start: auto; border: 1px solid var(--bot-deep); background-color: transparent; color: var(--bot-deep); border-radius: 10px; padding-block: 9px; padding-inline: 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .bot-care-btn.saved { background-color: var(--bot-deep); color: #ffffff; }
+    .bot-footer { margin-block-start: 40px; padding-block-start: 20px; border-block-start: 1px solid var(--bot-mist); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: var(--bot-note); }
+    @media (max-width: 860px) { .bot-hero, .bot-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="bot-page">
+  <div class="bot-layout">
+    <header class="bot-header">
+      <div class="bot-title">Лист и Мох <span class="bot-badge">Оранжерея</span></div>
+      <div style="font-size:13px;color:#5a6d62">Казань, ул. Профсоюзная, 12 · 10:00–20:00</div>
+    </header>
+
+    <section class="bot-hero">
+      <div>
+        <h1>Подбор растений под освещение вашей квартиры</h1>
+        <p>Отметьте условия освещённости и соберите персональный график полива. Указываем состав субстрата, частоту опрыскивания и безопасность для домашних животных.</p>
+      </div>
+      <aside class="bot-my-box">
+        <strong>Мой график полива</strong>
+        <div id="mySchedule" class="bot-my-list">Добавьте растения из карточек ниже, чтобы сохранить напоминания.</div>
+      </aside>
+    </section>
+
+    <section class="bot-controls">
+      <div id="lightBar" class="bot-light-row">
+        <button class="bot-lbtn picked" data-sun="all" type="button">Любой свет</button>
+        <button class="bot-lbtn" data-sun="shade" type="button">Полутень</button>
+        <button class="bot-lbtn" data-sun="medium" type="button">Рассеянный свет</button>
+        <button class="bot-lbtn" data-sun="bright" type="button">Яркое солнце</button>
+      </div>
+      <label class="bot-safe-check"><input id="petSafe" type="checkbox"> Безопасно для кошек и собак</label>
+    </section>
+
+    <main id="plantGrid" class="bot-grid"></main>
+
+    <footer class="bot-footer">
+      <span>Ботаническая мастерская «Лист и Мох» · Пересадка, грунты и озеленение</span>
+      <span>Вопросы по уходу: green@list-moh.ru</span>
+    </footer>
+  </div>
+
+  <script>
+    const flora = [
+      { id: "pl-1", name: "Монстера деликатесная", latin: "Monstera deliciosa", sun: "medium", sunRu: "Рассеянный свет", water: "Раз в 7 дней", pet: false, soil: [50, 30, 20], soilText: "Торф 50% · Кора 30% · Перлит 20%", art: "<svg width='110' height='110' viewBox='0 0 110 110'><path d='M55 96V56' stroke='#265943' stroke-width='4' stroke-linecap='round'/><path d='M55 22c18 0 30 14 28 32-2 15-14 24-28 24S29 69 27 54c-2-18 10-32 28-32z' fill='#387556'/><path d='M28 48h16M29 60h13M66 46h16M68 58h14' stroke='#eef4ed' stroke-width='4' stroke-linecap='round'/></svg>" },
+      { id: "pl-2", name: "Папоротник нефролепис", latin: "Nephrolepis exaltata", sun: "shade", sunRu: "Полутень", water: "Раз в 4 дня", pet: true, soil: [60, 25, 15], soilText: "Листовая земля 60% · Торф 25% · Перлит 15%", art: "<svg width='110' height='110' viewBox='0 0 110 110'><path d='M55 92C52 62 38 40 20 30M55 92C58 62 72 40 90 30M55 92V20' fill='none' stroke='#2b6b4a' stroke-width='3.5' stroke-linecap='round'/><g fill='#529972'><ellipse cx='42' cy='50' rx='8' ry='3' transform='rotate(-25 42 50)'/><ellipse cx='68' cy='50' rx='8' ry='3' transform='rotate(25 68 50)'/><ellipse cx='55' cy='34' rx='9' ry='3.5'/><ellipse cx='32' cy='38' rx='7' ry='3' transform='rotate(-35 32 38)'/><ellipse cx='78' cy='38' rx='7' ry='3' transform='rotate(35 78 38)'/></g></svg>" },
+      { id: "pl-3", name: "Калатея Орбифолия", latin: "Goeppertia orbifolia", sun: "shade", sunRu: "Полутень", water: "Раз в 5 дней", pet: true, soil: [55, 25, 20], soilText: "Кокос 55% · Кора 25% · Перлит 20%", art: "<svg width='110' height='110' viewBox='0 0 110 110'><line x1='55' y1='94' x2='55' y2='62' stroke='#35684d' stroke-width='3.5'/><ellipse cx='55' cy='46' rx='28' ry='22' fill='#4b8b68'/><path d='M32 42c15-5 31-5 46 0M30 50c16-4 34-4 50 0M35 58c13-3 27-3 40 0' fill='none' stroke='#d9eadf' stroke-width='2'/></svg>" },
+      { id: "pl-4", name: "Замиокулькас", latin: "Zamioculcas zamiifolia", sun: "shade", sunRu: "Полутень", water: "Раз в 14 дней", pet: false, soil: [40, 20, 40], soilText: "Универсальный 40% · Кора 20% · Песок 40%", art: "<svg width='110' height='110' viewBox='0 0 110 110'><path d='M44 92L38 28M66 92L72 34' stroke='#1f4d37' stroke-width='4' stroke-linecap='round'/><g fill='#2f6e4e'><ellipse cx='32' cy='44' rx='9' ry='5' transform='rotate(-25 32 44)'/><ellipse cx='46' cy='50' rx='9' ry='5' transform='rotate(25 46 50)'/><ellipse cx='64' cy='52' rx='9' ry='5' transform='rotate(-25 64 52)'/><ellipse cx='78' cy='46' rx='9' ry='5' transform='rotate(25 78 46)'/><ellipse cx='39' cy='32' rx='8' ry='4.5'/></g></svg>" },
+      { id: "pl-5", name: "Олива европейская", latin: "Olea europaea", sun: "bright", sunRu: "Яркое солнце", water: "Раз в 6 дней", pet: true, soil: [45, 20, 35], soilText: "Суглинок 45% · Компост 20% · Гравий 35%", art: "<svg width='110' height='110' viewBox='0 0 110 110'><path d='M55 94V54M55 68L40 50M55 62L72 46' stroke='#6e5846' stroke-width='4' stroke-linecap='round'/><g fill='#6d947b'><ellipse cx='40' cy='42' rx='11' ry='5' transform='rotate(-30 40 42)'/><ellipse cx='55' cy='36' rx='12' ry='5.5'/><ellipse cx='72' cy='40' rx='11' ry='5' transform='rotate(30 72 40)'/><ellipse cx='48' cy='52' rx='10' ry='4.5'/><ellipse cx='64' cy='54' rx='10' ry='4.5'/></g></svg>" },
+      { id: "pl-6", name: "Фикус Лирата", latin: "Ficus lyrata", sun: "bright", sunRu: "Яркое солнце", water: "Раз в 8 дней", pet: false, soil: [55, 25, 20], soilText: "Торф 55% · Кора 25% · Цеолит 20%", art: "<svg width='110' height='110' viewBox='0 0 110 110'><line x1='55' y1='96' x2='55' y2='42' stroke='#5e4736' stroke-width='4'/><path d='M55 20c14 0 22 10 16 24-4 8-2 16 2 22-5 6-12 8-18 8s-13-2-18-8c4-6 6-14 2-22-6-14 2-24 16-24z' fill='#2d6346'/><line x1='55' y1='26' x2='55' y2='70' stroke='#8bc4a3' stroke-width='1.6'/></svg>" }
+    ];
+
+    const savedKey = "list_moh_water_v1";
+    let sunFilter = "all";
+    let petOnly = false;
+    let pickedIds = [];
+    try { pickedIds = JSON.parse(localStorage.getItem(savedKey) || "[]"); } catch (e) { pickedIds = []; }
+
+    function syncSchedule() {
+      const box = document.getElementById("mySchedule");
+      if (!pickedIds.length) {
+        box.textContent = "Добавьте растения из карточек ниже, чтобы сохранить напоминания.";
+        return;
+      }
+      box.innerHTML = pickedIds.map((id) => {
+        const p = flora.find((x) => x.id === id);
+        return p ? `<div>• <strong>${p.name}</strong> — ${p.water.toLowerCase()}</div>` : "";
+      }).join("");
+    }
+
+    function drawFlora() {
+      const visible = flora.filter((p) => (sunFilter === "all" || p.sun === sunFilter) && (!petOnly || p.pet));
+      const wrap = document.getElementById("plantGrid");
+      if (!visible.length) {
+        wrap.innerHTML = "<p style='color:#5a6d62'>Под выбранные фильтры сейчас нет позиций.</p>";
+        return;
+      }
+      wrap.innerHTML = visible.map((p) => {
+        const inList = pickedIds.includes(p.id);
+        return `<article class="bot-card"><div class="bot-art">${p.art}</div><div class="bot-latin">${p.latin}</div><h2>${p.name}</h2><div class="bot-traits"><span>${p.sunRu}</span><span>${p.water}</span>${p.pet ? "<span>Безопасно для питомцев</span>" : ""}</div><div class="bot-soil-label">${p.soilText}</div><div class="bot-soil-bar"><div style="width:${p.soil[0]}%;background:#387556"></div><div style="width:${p.soil[1]}%;background:#8d6e53"></div><div style="width:${p.soil[2]}%;background:#c1623f"></div></div><button class="bot-care-btn ${inList ? "saved" : ""}" data-keep="${p.id}" type="button">${inList ? "В графике полива" : "Добавить в график"}</button></article>`;
+      }).join("\n");
+    }
+
+    document.getElementById("lightBar").addEventListener("click", (e) => {
+      const sunBtn = e.target.closest(".bot-lbtn");
+      if (!sunBtn) return;
+      sunFilter = sunBtn.dataset.sun;
+      document.querySelectorAll(".bot-lbtn").forEach((el) => el.classList.toggle("picked", el === sunBtn));
+      drawFlora();
+    });
+
+    document.getElementById("petSafe").addEventListener("change", (e) => {
+      petOnly = e.target.checked;
+      drawFlora();
+    });
+
+    document.getElementById("plantGrid").addEventListener("click", (e) => {
+      const k = e.target.closest("[data-keep]");
+      if (!k) return;
+      const id = k.dataset.keep;
+      if (pickedIds.includes(id)) pickedIds = pickedIds.filter((x) => x !== id);
+      else pickedIds.push(id);
+      try { localStorage.setItem(savedKey, JSON.stringify(pickedIds)); } catch (err) {}
+      syncSchedule();
+      drawFlora();
+    });
+
+    syncSchedule();
+    drawFlora();
+  </script>
+</body>
+</html>

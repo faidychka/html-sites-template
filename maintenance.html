@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scheduled maintenance</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f3e4e'/%3E%3Cpath d='M40 14a12 12 0 0 0-11 16L12 47l5 5 17-17a12 12 0 0 0 16-11l-8 8-6-2-2-6z' fill='%23ffc857'/%3E%3C/svg%3E">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(135deg,#2f3e4e,#1d2733);color:#eaf0f6;font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+.mt-p{width:min(600px,92vw);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:40px 36px}
+.mt-p h1{margin:0 0 10px;font-size:30px}
+.mt-p p{margin:0 0 22px;color:#b9c6d4}
+.mt-trk{height:10px;border-radius:5px;background:rgba(255,255,255,.14);overflow:hidden}
+.mt-trk i{display:block;height:100%;width:0;background:#ffc857;transition:width 1s linear}
+.mt-row{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:#9fb0c1}
+.mt-time{font-size:42px;font-weight:700;margin:24px 0 4px;font-variant-numeric:tabular-nums;color:#ffc857}
+.mt-f{margin-top:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;color:#9fb0c1}
+.mt-f a{color:#ffc857}
+</style></head><body>
+<main class="mt-p"><h1>We're upgrading our systems</h1>
+<p>Our platform is temporarily unavailable while we carry out planned maintenance. Your data is safe and nothing needs to be done on your side.</p>
+<div class="mt-trk"><i id="b"></i></div>
+<div class="mt-row"><span id="a"></span><span id="z"></span></div>
+<div class="mt-time" id="l">--:--:--</div><div style="color:#9fb0c1;font-size:14px">estimated time remaining</div>
+<div class="mt-f">Updates are posted on our <a href="#">status page</a>. Questions? Write to support@northwind-hosting.eu</div></main>
+<script>
+var n=new Date(),e=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),5,0,0));
+if(e<=n)e=new Date(e.getTime()+864e5);
+var s=new Date(e.getTime()-3*36e5);
+function f(d){return d.toISOString().slice(11,16)+' UTC'}
+document.getElementById('a').textContent='Started '+f(s);document.getElementById('z').textContent='Expected end '+f(e);
+function p(x){return String(x).padStart(2,'0')}
+(function t(){var r=Math.max(0,e-Date.now()),q=Math.floor(r/1000);
+ document.getElementById('l').textContent=p(Math.floor(q/3600))+':'+p(Math.floor(q%3600/60))+':'+p(q%60);
+ document.getElementById('b').style.width=Math.min(100,Math.max(3,(Date.now()-s)/(e-s)*100))+'%';setTimeout(t,1000)})();
+</script></body></html>

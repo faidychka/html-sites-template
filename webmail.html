@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kestrel Webmail</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23e8ecef'/%3E%3Crect x='8' y='16' width='48' height='32' rx='3' fill='%23324a5e'/%3E%3Cpath d='M8 20l24 18 24-18' fill='none' stroke='%23e8ecef' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#d9dfe4;font:14px/1.5 Tahoma,Verdana,Arial,sans-serif;color:#223}
+.wm-head{background:#324a5e;color:#fff;padding:14px 22px;font-size:19px;letter-spacing:.5px}
+.wm-head span{color:#9fc0d8;font-size:13px;margin-left:12px}
+.wm-box{width:340px;max-width:92vw;margin:70px auto 0;background:#fff;border:1px solid #b6c1ca;border-top:4px solid #324a5e;padding:26px 28px}
+.wm-box h1{margin:0 0 18px;font-size:18px;font-weight:600}
+.wm-box table{width:100%;border-collapse:collapse}
+.wm-box td{padding:6px 0}
+.wm-box td:first-child{width:90px;color:#556}
+.wm-box input[type=text],.wm-box input[type=password],.wm-box select{width:100%;box-sizing:border-box;padding:7px;border:1px solid #9aa8b3;font:inherit}
+.wm-box input:focus,.wm-box select:focus{outline:2px solid #6a98bb}
+.wm-box .act{padding-top:14px}
+.wm-box button{background:#324a5e;color:#fff;border:0;padding:8px 24px;font:inherit;cursor:pointer}
+.wm-box button:hover{background:#243846}
+.wm-msg{margin-top:14px;color:#a8321f;min-height:18px;font-size:13px}
+.wm-lnk{text-align:center;margin-top:16px;font-size:12px;color:#667}
+.wm-lnk a{color:#2b6a9a}
+.wm-ft{text-align:center;margin-top:40px;font-size:12px;color:#667}
+</style></head><body>
+<div class="wm-head">Kestrel Webmail<span>Hosted in Finland</span></div>
+<form class="wm-box" id="f"><h1>Log in to your mailbox</h1>
+<table><tr><td><label for="a">Username</label></td><td><input type="text" id="a" autocomplete="username"></td></tr>
+<tr><td><label for="b">Password</label></td><td><input type="password" id="b" autocomplete="current-password"></td></tr>
+<tr><td><label for="c">Language</label></td><td><select id="c"><option>English</option><option>Suomi</option><option>Deutsch</option><option>Français</option><option>Svenska</option></select></td></tr>
+<tr><td></td><td class="act"><button type="submit">Log in</button></td></tr></table>
+<div class="wm-msg" id="m" role="alert"></div>
+<div class="wm-lnk"><a href="#">Forgot your password?</a></div></form>
+<div class="wm-ft">Kestrel Hosting Oy &middot; Terms of use &middot; Privacy &middot; Version 4.12.3</div>
+<script>
+document.getElementById('f').onsubmit=function(e){e.preventDefault();var m=document.getElementById('m');
+ if(!document.getElementById('a').value||!document.getElementById('b').value){m.textContent='Enter your username and password.';return}
+ m.style.color='#556';m.textContent='Checking…';
+ setTimeout(function(){m.style.color='#a8321f';m.textContent='Login failed. Check your username and password.';document.getElementById('b').value=''},1100)};
+</script></body></html>

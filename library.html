@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stadtbibliothek Lindenau | Public library</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23dfe6ee'/%3E%3Crect x='12' y='14' width='10' height='36' fill='%23375a7f'/%3E%3Crect x='25' y='14' width='10' height='36' fill='%23547aa5'/%3E%3Cpath d='M39 18l10-3 6 33-10 3z' fill='%23375a7f'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#eef2f6;color:#1f2c3a;font:16px/1.55 Verdana,Geneva,sans-serif}
+.bb-a{background:#375a7f;color:#fff;padding:12px 5vw;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.bb-t{background:#fff;padding:26px 5vw;border-bottom:3px solid #375a7f}
+.bb-t h1{margin:0;font-size:28px;color:#375a7f}
+.bb-s{max-width:760px;margin:30px auto 10px;padding:0 16px;display:flex;gap:8px}
+.bb-s input{flex:1;padding:14px;border:2px solid #375a7f;border-radius:4px;font:inherit}
+.bb-s input:focus{outline:3px solid #9fbbd8}
+.bb-r{max-width:760px;margin:0 auto;padding:0 16px}
+.bb-r article{background:#fff;border-left:5px solid #547aa5;padding:12px 16px;margin-top:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bb-r h3{margin:0;font-size:17px}
+.bb-r p{margin:2px 0 0;color:#566677;font-size:14px}
+.bb-r mark{background:#ffe9a8}
+.bb-r .st{align-self:center;font-size:13px;font-weight:700}
+.on{color:#217a3c}.out{color:#a2492a}
+.bb-g{max-width:760px;margin:44px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.bb-g div{background:#fff;padding:18px;border-radius:4px}
+.bb-g h2{margin:0 0 8px;font-size:17px;color:#375a7f}
+.bb-f{background:#1f2c3a;color:#b8c5d3;padding:22px 5vw;font-size:13px}
+</style></head><body>
+<div class="bb-a"><span>Stadtbibliothek Lindenau</span><span>Today: <b id="hr"></b></span></div>
+<header class="bb-t"><h1>Search the catalogue</h1></header>
+<div class="bb-s"><input id="q" type="search" aria-label="Title, author or subject" autocomplete="off"></div>
+<section class="bb-r" id="o"></section>
+<section class="bb-g"><div><h2>Opening hours</h2>Mon–Fri 10:00–19:00<br>Saturday 10:00–15:00<br>Closed on Sundays</div><div><h2>Membership</h2>Free for residents. Bring a photo ID and proof of address. Annual fee for visitors: € 15.</div><div><h2>Visit</h2>Lindenauer Markt 4<br>04177 Leipzig<br>+49 341 555 0161</div></section>
+<footer class="bb-f">Stadt Leipzig, Amt für Bibliotheken &middot; Imprint &middot; Data protection &middot; Accessibility statement</footer>
+<script>
+var B=[["The Remains of the Day","Kazuo Ishiguro","Fiction",1],["Austerlitz","W. G. Sebald","Fiction",1],["Europe: A Natural History","Tim Flannery","Nature",0],["The Shadow of the Wind","Carlos Ruiz Zafón","Fiction",1],["Bread, Wine, Chocolate","Simran Sethi","Food",1],["A Short History of Europe","Simon Jenkins","History",0],["Cycling the Danube","Brian Dunne","Travel",1],["The Gardens of Leipzig","Anke Rother","Local interest",1],["Introduction to Statistics","D. Freedman","Science",0],["Letters from the Baltic","Marta Kask","Travel",1]];
+var q=document.getElementById('q'),o=document.getElementById('o');
+var h={0:["Closed","Closed","Closed"],1:["Closed","Closed","Closed"]};
+var hrs=["Closed","10:00–19:00","10:00–19:00","10:00–19:00","10:00–19:00","10:00–19:00","10:00–15:00"];
+document.getElementById('hr').textContent=hrs[new Date().getDay()];
+function hl(s,w){if(!w)return s;var i=s.toLowerCase().indexOf(w);return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+w.length)+'</mark>'+s.slice(i+w.length)}
+function go(){var w=q.value.trim().toLowerCase();
+ var l=B.filter(function(b){return(b[0]+' '+b[1]+' '+b[2]).toLowerCase().indexOf(w)>-1});
+ o.innerHTML=l.map(function(b){return '<article><div><h3>'+hl(b[0],w)+'</h3><p>'+hl(b[1],w)+' · '+b[2]+'</p></div><span class="st '+(b[3]?'on">Available':'out">On loan until 30 Dec')+'</span></article>'}).join('')||'<p>No results. Try a different spelling or fewer words.</p>'}
+q.oninput=go;go();
+</script></body></html>

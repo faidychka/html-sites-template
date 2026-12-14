@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lingua Praha | Czech and English courses in Prague</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7263d'/%3E%3Cpath d='M12 16h40v26H30l-10 10v-10h-8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#fffaf5;color:#2a1d1f;font:17px/1.6 Tahoma,Verdana,sans-serif}
+.ls-hd{background:#d7263d;color:#fff;padding:50px 6vw 60px}
+.ls-hd h1{margin:0 0 10px;font-size:clamp(32px,5vw,50px)}
+.ls-hd p{margin:0;max-width:34em;opacity:.92}
+.ls-box{max-width:860px;margin:-30px auto 0;background:#fff;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.12);padding:26px;box-sizing:border-box;width:calc(100% - 32px)}
+.ls-lv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.ls-lv button{flex:1;min-width:54px;padding:12px 0;border:2px solid #f0c9ce;background:#fff;border-radius:8px;font:700 16px inherit;cursor:pointer}
+.ls-lv button.on{background:#d7263d;border-color:#d7263d;color:#fff}
+.ls-box h2{margin:0 0 6px}
+.ls-box ul{margin:10px 0 0;padding-left:20px;color:#5b4549}
+.ls-pr{display:flex;gap:30px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid #f0e0e2}
+.ls-pr b{font-size:24px;color:#d7263d;display:block}
+.ls-info{max-width:860px;margin:40px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.ls-info h3{margin:0 0 6px}
+.ls-info p{margin:0;color:#5b4549}
+.ls-ft{text-align:center;padding:26px;color:#7d6568;font-size:14px;border-top:1px solid #f0e0e2}
+</style></head><body>
+<header class="ls-hd"><h1>Lingua Praha</h1><p>Small-group Czech and English courses for adults, in the centre of Prague and online.</p></header>
+<section class="ls-box"><div class="ls-lv" id="l"></div><div id="o"></div></section>
+<section class="ls-info"><div><h3>Schedule</h3><p>Morning, afternoon and evening groups. Ten weeks per term, two lessons a week.</p></div><div><h3>Group size</h3><p>Between four and ten students, matched by placement test.</p></div><div><h3>Certificates</h3><p>Preparation for A2 Czech citizenship exam and Cambridge B2 and C1.</p></div></section>
+<footer class="ls-ft">Lingua Praha s.r.o. &middot; Vinohradská 40, 120 00 Praha 2 &middot; info@lingua-praha.cz &middot; Privacy &middot; Terms</footer>
+<script>
+var C={A1:["Beginner","Greetings, numbers, everyday phrases and simple questions.","Day-to-day survival Czech","4 200 Kč"],A2:["Elementary","Shopping, travel, work routines, past and future in simple form.","Everyday conversations","4 600 Kč"],B1:["Intermediate","Opinions, stories, plans and clear writing about familiar topics.","Work and social situations","5 100 Kč"],B2:["Upper intermediate","Fluent discussion, formal e-mails and understanding native speed.","Professional communication","5 400 Kč"],C1:["Advanced","Complex texts, nuance, presentations and exam preparation.","Academic and business","5 800 Kč"],C2:["Proficiency","Near-native precision, idioms, translation and style.","Specialised language","6 200 Kč"]};
+var l=document.getElementById('l'),o=document.getElementById('o');
+function pick(k){[].forEach.call(l.children,function(b){b.className=b.textContent===k?'on':''});var c=C[k];
+ o.innerHTML='<h2>'+k+' · '+c[0]+'</h2><p>'+c[1]+'</p><ul><li>Focus: '+c[2]+'</li><li>20 lessons of 90 minutes</li><li>Course book included</li></ul><div class="ls-pr"><div><b>'+c[3]+'</b>per term, in class</div><div><b>'+c[3].replace(/^(\d) (\d{3})/,function(a,x,y){return (x+y)*0.85|0}).replace(/^(\d)(\d{3})/,'$1 $2')+'</b>per term, online</div></div>'}
+Object.keys(C).forEach(function(k){var b=document.createElement('button');b.textContent=k;b.onclick=function(){pick(k)};l.appendChild(b)});pick('A1');
+</script></body></html>

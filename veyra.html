@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <meta name="description" content="Veyra — безопасный вход в личное пространство.">
+  <title>Вход — Veyra</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%231b1b32'/%3E%3Cpath d='M13 17 29 47h7l16-30H41L32.5 35 24 17Z' fill='%23aaa0ff'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:dark;--bg:#090b14;--card:#141725;--text:#f4f3ff;--muted:#9297b3;--line:#2b2f46;--accent:#a89aff}
+    *{box-sizing:border-box}html{min-height:100%}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse 55% 40% at 50% 4%,#24234b 0%,transparent 80%),radial-gradient(ellipse 30% 35% at 95% 90%,#14162d 0%,transparent 85%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased}
+    .shell{width:min(100% - 36px,420px);padding:54px 0 34px}.brand{display:flex;align-items:center;justify-content:center;gap:11px;margin-bottom:32px;text-decoration:none;color:var(--text);font-size:23px;font-weight:760;letter-spacing:-1.1px}.mark{width:38px;height:38px;border:1px solid #48416d;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#35305a,#1c1c35);box-shadow:0 8px 24px #0003}.mark svg{width:23px;height:23px}.dot{color:var(--accent)}
+    .panel{position:relative;overflow:hidden;border:1px solid #303349;border-radius:23px;padding:36px 33px 32px;background:linear-gradient(150deg,#1b1e30 0%,#131624 65%,#121522 100%);box-shadow:0 24px 90px #0006, inset 0 1px #ffffff08}.panel:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#a99aff55,transparent)}.eyebrow{display:inline-flex;gap:7px;align-items:center;font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#b6aaff;margin-bottom:15px}.eyebrow:before{content:"";width:6px;height:6px;border-radius:50%;background:#b6aaff;box-shadow:0 0 12px #a89aff}h1{font-size:28px;letter-spacing:-1.2px;line-height:1.15;margin:0 0 10px;font-weight:760}.sub{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 32px}.field{margin-bottom:20px}.field label{display:block;font-size:12px;font-weight:650;margin-bottom:9px;color:#d9daec}.input-wrap{position:relative}.input-wrap input{width:100%;height:48px;padding:0 15px;border-radius:11px;background:#0c0f1b;border:1px solid #2d3149;color:var(--text);font:inherit;font-size:13px;outline:none;transition:border-color .2s,box-shadow .2s}.input-wrap input::placeholder{color:#69708f}.input-wrap input:focus{border-color:#9889f4;box-shadow:0 0 0 3px #9889f421}.password input{padding-right:77px}.show{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#aaa1ed;font-size:11px;font-weight:600;cursor:pointer;padding:7px 2px}.show:hover,.forgot:hover{color:#d1caff}.extras{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 26px}.remember{display:flex;align-items:center;gap:9px;font-size:12px;color:#aeb2ca;cursor:pointer}.remember input{accent-color:#a89aff;width:15px;height:15px;margin:0}.forgot{font-size:12px;color:#aaa1ed;text-decoration:none;transition:color .2s}.submit{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;height:49px;border:0;border-radius:11px;background:linear-gradient(110deg,#b3a6ff,#8e85ef);color:#101124;font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;box-shadow:0 8px 25px #9285ef22}.submit:hover{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 10px 30px #9285ef44}.submit:active{transform:translateY(0)}.note{margin:20px 0 0;text-align:center;color:#717894;font-size:11px;line-height:1.6}.footer{text-align:center;margin-top:27px;color:#6e7592;font-size:11px}.status{min-height:18px;margin-top:12px;text-align:center;font-size:12px;color:#e7a6ad}@media(max-width:440px){.shell{padding:32px 0}.panel{padding:30px 23px 26px}h1{font-size:26px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <a class="brand" href="/" aria-label="Veyra — главная"><span class="mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M9 13 27 51h10l18-38H42L32 36 22 13Z" fill="#b2a5ff"/></svg></span><span>veyra<span class="dot">.</span></span></a>
+    <section class="panel" aria-labelledby="heading">
+      <div class="eyebrow">Личное пространство</div>
+      <h1 id="heading">Рады видеть снова.</h1>
+      <p class="sub">Войдите в свой аккаунт, чтобы продолжить работу.</p>
+      <form id="loginForm" action="/login" method="post">
+        <div class="field"><label for="login">Логин</label><div class="input-wrap"><input id="login" name="login" type="text" placeholder="Ваш логин" autocomplete="username" required maxlength="128"></div></div>
+        <div class="field"><label for="password">Пароль</label><div class="input-wrap password"><input id="password" name="password" type="password" placeholder="Введите пароль" autocomplete="current-password" required><button class="show" type="button" id="togglePassword" aria-label="Показать пароль" aria-pressed="false">Показать</button></div></div>
+        <div class="extras"><label class="remember"><input type="checkbox" name="remember" value="1">Запомнить меня</label><a class="forgot" href="/forgot-password">Забыли пароль?</a></div>
+        <button class="submit" type="submit">Продолжить <span aria-hidden="true">↗</span></button>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+      <p class="note">Ваше пространство. Ваши правила.</p>
+    </section>
+    <footer class="footer">© <span id="year">2026</span> Veyra. Все права защищены.</footer>
+  </main>
+  <script>
+    const password = document.getElementById('password');
+    const toggle = document.getElementById('togglePassword');
+    toggle.addEventListener('click', () => {
+      const visible = password.type === 'password';
+      password.type = visible ? 'text' : 'password';
+      toggle.textContent = visible ? 'Скрыть' : 'Показать';
+      toggle.setAttribute('aria-label', visible ? 'Скрыть пароль' : 'Показать пароль');
+      toggle.setAttribute('aria-pressed', String(visible));
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru" class="litera-doc">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Типография «Литера» — Цифровая и офсетная печать</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' fill='%23161616'/%3E%3Ccircle cx='24' cy='24' r='11' fill='none' stroke='%23d9381e' stroke-width='3'/%3E%3Cline x1='24' y1='6' x2='24' y2='42' stroke='%23f7f4ee' stroke-width='2.5'/%3E%3Cline x1='6' y1='24' x2='42' y2='24' stroke='%23f7f4ee' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>
+  :root { --ink-bg: #f6f3ec; --ink-black: #161616; --ink-red: #d9381e; --ink-gray: #59554e; --ink-white: #ffffff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink-bg); color: var(--ink-black); font-family: Verdana, Tahoma, sans-serif; font-size: 14px; line-height: 1.55; }
+  .prn-frame { max-width: 1120px; margin: 0 auto; padding: 0 20px 60px; }
+  .prn-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding: 20px 0; border-bottom: 2px solid var(--ink-black); }
+  .prn-mark { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+  .prn-mark-sq { width: 14px; height: 14px; background: var(--ink-red); display: inline-block; }
+  .prn-schedule { font-size: 12px; color: var(--ink-gray); text-align: right; }
+  .prn-banner { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; padding: 36px 0; border-bottom: 2px solid var(--ink-black); }
+  .prn-banner h1 { margin: 0 0 14px; font-size: 36px; line-height: 1.15; letter-spacing: -0.02em; }
+  .prn-banner p { margin: 0; color: var(--ink-gray); max-width: 560px; }
+  .prn-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; align-content: start; }
+  .prn-fact { background: var(--ink-white); border: 1.5px solid var(--ink-black); padding: 14px; }
+  .prn-fact strong { display: block; font-size: 22px; color: var(--ink-red); }
+  .prn-calc-sec { padding: 36px 0; border-bottom: 2px solid var(--ink-black); }
+  .prn-sec-title { margin: 0 0 22px; font-size: 22px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .prn-calc-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start; }
+  .prn-form { background: var(--ink-white); border: 2px solid var(--ink-black); padding: 24px; display: grid; gap: 18px; }
+  .prn-field label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+  .prn-select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--ink-black); background: var(--ink-bg); font-family: inherit; font-size: 14px; }
+  .prn-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prn-chip { border: 1.5px solid var(--ink-black); background: var(--ink-white); color: var(--ink-black); padding: 7px 14px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .prn-chip.selected { background: var(--ink-black); color: var(--ink-white); }
+  .prn-checks { display: flex; flex-wrap: wrap; gap: 18px; }
+  .prn-checks label { display: inline-flex; align-items: center; gap: 8px; margin: 0; text-transform: none; letter-spacing: 0; font-size: 13px; cursor: pointer; }
+  .prn-summary { background: var(--ink-black); color: var(--ink-white); padding: 26px; }
+  .prn-sum-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #b5b0a6; }
+  .prn-sum-price { font-size: 38px; font-weight: 700; margin: 8px 0 4px; color: #fff; }
+  .prn-sum-unit { font-size: 13px; color: #d6d1c7; margin-bottom: 18px; }
+  .prn-sum-rows { border-top: 1px solid #383632; padding-top: 14px; margin-bottom: 20px; font-size: 13px; display: grid; gap: 8px; }
+  .prn-sum-row { display: flex; justify-content: space-between; gap: 12px; }
+  .prn-order-btn { width: 100%; border: 0; background: var(--ink-red); color: #fff; padding: 13px; font-family: inherit; font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; cursor: pointer; }
+  .prn-confirm { margin-top: 10px; font-size: 12px; color: #a7f3d0; min-height: 18px; }
+  .prn-specs { padding-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .prn-spec-box { border: 1.5px solid var(--ink-black); background: var(--ink-white); padding: 18px; }
+  .prn-spec-box h3 { margin: 0 0 8px; font-size: 15px; text-transform: uppercase; }
+  .prn-spec-box p { margin: 0; font-size: 13px; color: var(--ink-gray); }
+  @media (max-width: 820px) { .prn-banner, .prn-calc-grid, .prn-specs { grid-template-columns: 1fr; } .prn-banner h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<div class="prn-frame">
+  <header class="prn-head">
+    <div class="prn-mark"><span class="prn-mark-sq"></span><span>Типография «Литера»</span></div>
+    <div class="prn-schedule">Пн–Сб 09:00–20:00 · Москва, ул. Правды, 24<br>Приём макетов: print@litera-press.ru</div>
+  </header>
+
+  <section class="prn-banner">
+    <div>
+      <h1>Офсетная и цифровая печать для бизнеса и издательств</h1>
+      <p>Печатаем каталоги, деловую полиграфию, упаковку и малотиражные книги на машинах Heidelberg и Konica Minolta. Контроль цветопередачи по стандарту ISO 12647-2.</p>
+    </div>
+    <div class="prn-facts">
+      <div class="prn-fact"><strong>от 2 ч</strong>цифровые тиражи</div>
+      <div class="prn-fact"><strong>300 dpi</strong>проверка макетов</div>
+      <div class="prn-fact"><strong>42 вида</strong>дизайнерских бумаг</div>
+      <div class="prn-fact"><strong>0%</strong>скрытых доплат</div>
+    </div>
+  </section>
+
+  <section class="prn-calc-sec">
+    <h2 class="prn-sec-title">Расчёт стоимости тиража</h2>
+    <div class="prn-calc-grid">
+      <div class="prn-form">
+        <div class="prn-field">
+          <label for="prnKind">Вид продукции</label>
+          <select id="prnKind" class="prn-select">
+            <option value="cards">Визитки 90×50 мм</option>
+            <option value="flyers">Листовки А5 (148×210 мм)</option>
+            <option value="booklets">Евробуклеты А4 (2 фальца)</option>
+            <option value="stickers">Стикеры с плоттерной резкой</option>
+          </select>
+        </div>
+        <div class="prn-field">
+          <label for="prnPaper">Материал и плотность</label>
+          <select id="prnPaper" class="prn-select">
+            <option value="1">Мелованная матовая 170 г/м²</option>
+            <option value="1.22">Мелованная плотная 300 г/м²</option>
+            <option value="1.55">Дизайнерский картон Touch Cover</option>
+          </select>
+        </div>
+        <div class="prn-field">
+          <label>Тираж (экземпляров)</label>
+          <div id="qtyChips" class="prn-chips">
+            <button class="prn-chip selected" data-qty="100" type="button">100</button>
+            <button class="prn-chip" data-qty="300" type="button">300</button>
+            <button class="prn-chip" data-qty="500" type="button">500</button>
+            <button class="prn-chip" data-qty="1000" type="button">1 000</button>
+            <button class="prn-chip" data-qty="3000" type="button">3 000</button>
+          </div>
+        </div>
+        <div class="prn-field">
+          <label>Дополнительные параметры</label>
+          <div class="prn-checks">
+            <label><input id="prnDuplex" type="checkbox" checked> Двусторонняя печать (4+4)</label>
+            <label><input id="prnLam" type="checkbox"> Матовая ламинация</label>
+            <label><input id="prnRush" type="checkbox"> Срочно за 24 часа</label>
+          </div>
+        </div>
+      </div>
+
+      <aside class="prn-summary">
+        <div class="prn-sum-k">Ориентировочная стоимость</div>
+        <div id="prnTotal" class="prn-sum-price">0 ₽</div>
+        <div id="prnUnit" class="prn-sum-unit">0 ₽ за экземпляр</div>
+        <div class="prn-sum-rows">
+          <div class="prn-sum-row"><span>Технология</span><strong id="prnTech">Цифровая</strong></div>
+          <div class="prn-sum-row"><span>Срок готовности</span><strong id="prnLead">1–2 рабочих дня</strong></div>
+          <div class="prn-sum-row"><span>Цветность</span><strong id="prnColor">4+4 (CMYK)</strong></div>
+        </div>
+        <button id="prnOrder" class="prn-order-btn" type="button">Зафиксировать расчёт</button>
+        <div id="prnNotice" class="prn-confirm"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="prn-specs">
+    <article class="prn-spec-box">
+      <h3>Требования к макетам</h3>
+      <p>Принимаем PDF/X-1a, TIFF и AI. Цветовая модель CMYK, шрифты переведены в кривые, вылеты под обрез не менее 2 мм с каждой стороны.</p>
+    </article>
+    <article class="prn-spec-box">
+      <h3>Цветопроба</h3>
+      <p>Для тиражей от 10 000 ₽ делаем бесплатный сигнальный оттиск на выбранной бумаге перед запуском основного прогона.</p>
+    </article>
+    <article class="prn-spec-box">
+      <h3>Доставка и упаковка</h3>
+      <p>Готовая продукция упаковывается в крафт и гофрокороба. Курьерская доставка по Москве и отправка транспортными компаниями по РФ.</p>
+    </article>
+  </section>
+</div>
+
+<script>
+  const rateTable = { cards: { base: 7.4, setup: 420 }, flyers: { base: 14.5, setup: 680 }, booklets: { base: 29.0, setup: 1150 }, stickers: { base: 11.8, setup: 760 } };
+  let chosenQty = 100;
+
+  function recalcOrder() {
+    const kind = document.getElementById("prnKind").value;
+    const paperMul = parseFloat(document.getElementById("prnPaper").value);
+    const duplex = document.getElementById("prnDuplex").checked;
+    const lam = document.getElementById("prnLam").checked;
+    const rush = document.getElementById("prnRush").checked;
+    const cfg = rateTable[kind];
+    const volumeDiscount = chosenQty >= 3000 ? 0.56 : chosenQty >= 1000 ? 0.68 : chosenQty >= 500 ? 0.8 : chosenQty >= 300 ? 0.9 : 1;
+    let sum = cfg.setup + chosenQty * cfg.base * paperMul * volumeDiscount;
+    if (duplex) sum *= 1.28;
+    if (lam) sum += chosenQty * 3.2;
+    if (rush) sum *= 1.35;
+    const finalSum = Math.round(sum / 10) * 10;
+    const perItem = (finalSum / chosenQty).toFixed(2);
+    document.getElementById("prnTotal").textContent = finalSum.toLocaleString("ru-RU") + " ₽";
+    document.getElementById("prnUnit").textContent = perItem.replace(".", ",") + " ₽ за экземпляр";
+    document.getElementById("prnTech").textContent = chosenQty >= 1000 ? "Офсетная" : "Цифровая";
+    document.getElementById("prnColor").textContent = duplex ? "4+4 (CMYK)" : "4+0 (CMYK)";
+    document.getElementById("prnLead").textContent = rush ? "До 24 часов" : (chosenQty >= 1000 ? "3–4 рабочих дня" : "1–2 рабочих дня");
+  }
+
+  document.getElementById("qtyChips").addEventListener("click", (ev) => {
+    const chip = ev.target.closest(".prn-chip");
+    if (!chip) return;
+    chosenQty = Number(chip.dataset.qty);
+    document.querySelectorAll(".prn-chip").forEach((c) => c.classList.toggle("selected", c === chip));
+    recalcOrder();
+  });
+
+  ["prnKind", "prnPaper", "prnDuplex", "prnLam", "prnRush"].forEach((id) => document.getElementById(id).addEventListener("change", recalcOrder));
+
+  document.getElementById("prnOrder").addEventListener("click", () => {
+    const code = "LT-" + Math.floor(10000 + Math.random() * 89999);
+    document.getElementById("prnNotice").textContent = "Расчёт " + code + " сохранён. Укажите этот номер в письме с макетом.";
+  });
+
+  recalcOrder();
+</script>
+</body>
+</html>

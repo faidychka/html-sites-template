@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Авторизация | Sovereign Access</title>
+    <!-- Embedded Custom SVG Favicon (Luxury Golden Shield with Lock Keyhole) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FDE047'/%3E%3Cstop offset='50%25' stop-color='%23D97706'/%3E%3Cstop offset='100%25' stop-color='%2378350F'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-5.45 9-12V7l-9-5z' fill='url(%23gold)'/%3E%3Cpath d='M12 9a2 2 0 00-2 2v1h-1v4h6v-4h-1v-1a2 2 0 00-2-2zm1 3h-2v-1a1 1 0 012 0v1z' fill='%230F172A'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            100: '#FEF08A',
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#D97706',
+                            700: '#B45309',
+                            800: '#92400E',
+                            900: '#78350F'
+                        }
+                    },
+                    animation: {
+                        'mesh-glow': 'mesh 12s ease-in-out infinite alternate',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite'
+                    },
+                    keyframes: {
+                        mesh: {
+                            '0%': { transform: 'scale(1) translate(0px, 0px) rotate(0deg)' },
+                            '50%': { transform: 'scale(1.15) translate(30px, -20px) rotate(5deg)' },
+                            '100%': { transform: 'scale(0.95) translate(-20px, 20px) rotate(-5deg)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #030712;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FFF5C0 0%, #FACC15 35%, #D97706 70%, #92400E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-gradient {
+            border-image: linear-gradient(to bottom right, rgba(250, 204, 21, 0.4), rgba(217, 119, 6, 0.1), rgba(250, 204, 21, 0.2)) 1;
+        }
+        .gold-button-gradient {
+            background: linear-gradient(135deg, #FACC15 0%, #D97706 50%, #B45309 100%);
+            background-size: 200% 100%;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gold-button-gradient:hover {
+            background-position: 100% 0;
+            box-shadow: 0 0 25px rgba(217, 119, 6, 0.4);
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(250, 204, 21, 0.18);
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 flex items-center justify-center p-4 relative overflow-x-hidden antialiased selection:bg-gold-500 selection:text-slate-950">
+
+    <!-- Animated Luxury Ambient Background Mesh -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="absolute -top-[20%] -left-[10%] w-[60vw] h-[60vw] rounded-full bg-gradient-to-br from-gold-600/15 via-gold-900/10 to-transparent blur-[120px] animate-mesh-glow"></div>
+        <div class="absolute -bottom-[20%] -right-[10%] w-[50vw] h-[50vw] rounded-full bg-gradient-to-tl from-amber-700/15 via-yellow-900/10 to-transparent blur-[140px] animate-mesh-glow" style="animation-delay: -6s;"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#030712_100%)] opacity-80"></div>
+        <!-- Fine Grid Texture Overlay -->
+        <div class="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#FACC15_1px,transparent_1px),linear-gradient(to_bottom,#FACC15_1px,transparent_1px)] bg-[size:3rem_3rem]"></div>
+    </div>
+
+    <!-- Notification Toast System -->
+    <div id="toast" class="fixed top-6 right-6 z-50 hidden max-w-md p-4 rounded-xl text-xs font-semibold shadow-2xl transition-all duration-300 transform -translate-y-4 opacity-0 flex items-center gap-3.5 border bg-slate-900/95 border-gold-500/40 text-gold-300 backdrop-blur-2xl">
+        <div class="p-2 rounded-lg bg-gold-500/10 text-gold-400">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </div>
+        <span id="toast-msg" class="tracking-wide text-slate-200"></span>
+    </div>
+
+    <!-- MAIN LOGIN CONTAINER -->
+    <main class="w-full max-w-md relative z-10 my-8">
+        <div class="glass-card rounded-3xl p-8 sm:p-10 shadow-[0_0_50px_rgba(0,0,0,0.8)] relative overflow-hidden transition-all duration-500 hover:border-gold-500/30">
+            <!-- Subtle Gold Accent Header Line -->
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold-400/80 to-transparent"></div>
+
+            <!-- Brand Header -->
+            <div class="text-center mb-9">
+                <div class="inline-flex p-3.5 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border border-gold-500/30 shadow-[0_0_20px_rgba(250,204,21,0.1)] mb-4 group transition-transform duration-300 hover:scale-105">
+                    <svg class="w-8 h-8 text-gold-400 transition-transform duration-500 group-hover:rotate-12" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                        <defs>
+                            <linearGradient id="iconGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FDE047"/>
+                                <stop offset="100%" stop-color="#D97706"/>
+                            </linearGradient>
+                        </defs>
+                        <path stroke="url(#iconGold)" stroke-linecap="round" stroke-linejoin="round" d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-5.45 9-12V7l-9-5z"/>
+                        <path stroke="url(#iconGold)" stroke-linecap="round" stroke-linejoin="round" d="M12 11a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM12 11v4"/>
+                    </svg>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight gold-gradient-text">SOVEREIGN</h1>
+                <p class="text-xs uppercase tracking-[0.25em] text-slate-400 font-medium mt-1.5">Закрытый портал авторизации</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleAuth(event)" class="space-y-5">
+                <!-- User Identifier Field -->
+                <div>
+                    <label for="login-id" class="block text-xs font-semibold text-slate-300 tracking-wider uppercase mb-2">Логин или Электронная почта</label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 group-focus-within:text-gold-400 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        </div>
+                        <input type="text" id="login-id" required autocomplete="username" placeholder="идентификатор_доступа" class="w-full pl-11 pr-4 py-3.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-gold-500/80 focus:ring-1 focus:ring-gold-500/50 transition-all duration-300">
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="login-pass" class="block text-xs font-semibold text-slate-300 tracking-wider uppercase">Ключ авторизации</label>
+                        <button type="button" onclick="openForgotModal()" class="text-xs text-gold-400/90 hover:text-gold-300 font-medium transition-colors hover:underline">Забыли ключ?</button>
+                    </div>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 group-focus-within:text-gold-400 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                        </div>
+                        <input type="password" id="login-pass" required autocomplete="current-password" placeholder="••••••••••••" class="w-full pl-11 pr-11 py-3.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-gold-500/80 focus:ring-1 focus:ring-gold-500/50 transition-all duration-300">
+                        <button type="button" onclick="togglePassVisibility('login-pass', 'pass-icon')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 hover:text-slate-300 transition-colors">
+                            <svg id="pass-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Security Policy Checkbox -->
+                <div class="flex items-center justify-between pt-1">
+                    <label class="inline-flex items-center cursor-pointer select-none group">
+                        <input type="checkbox" id="remember-me" class="sr-only peer">
+                        <div class="w-4 h-4 rounded border border-slate-700 bg-slate-950/60 peer-checked:bg-gold-500 peer-checked:border-gold-400 flex items-center justify-center transition-all duration-200 group-hover:border-slate-500">
+                            <svg class="w-3 h-3 text-slate-950 opacity-0 peer-checked:opacity-100 transition-opacity stroke-[3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                        </div>
+                        <span class="ml-2.5 text-xs text-slate-400 group-hover:text-slate-300 transition-colors">Запомнить сессию</span>
+                    </label>
+                    <span class="text-[11px] text-slate-500 uppercase tracking-widest font-mono">256-BIT SSL</span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="w-full mt-2 py-4 gold-button-gradient text-slate-950 font-bold text-xs uppercase tracking-[0.15em] rounded-xl shadow-lg transition-all duration-300 transform active:scale-[0.98] cursor-pointer flex items-center justify-center gap-2">
+                    <span>Подтвердить вход</span>
+                    <svg class="w-4 h-4 stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t border-slate-800/60 text-center">
+                <p class="text-xs text-slate-500">Для получения персонального доступа свяжитесь с персональным менеджером</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- FORGOT PASSWORD MODAL DIALOG -->
+    <div id="forgot-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <div id="modal-box" class="w-full max-w-md p-8 sm:p-10 rounded-3xl glass-card border-gold-500/30 shadow-[0_0_60px_rgba(0,0,0,0.9)] relative transform scale-95 transition-all duration-300">
+            <!-- Close Button -->
+            <button type="button" onclick="closeForgotModal()" class="absolute top-6 right-6 text-slate-500 hover:text-gold-400 p-1 rounded-lg transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="text-center mb-7">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-b from-slate-800 to-slate-900 border border-gold-500/30 text-gold-400 flex items-center justify-center mx-auto mb-4 shadow-md">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold gold-gradient-text">Восстановление ключа</h3>
+                <p class="text-xs text-slate-400 mt-1.5">Введите подтвержденный адрес электронной почты для получения токена сброса</p>
+            </div>
+
+            <!-- Recovery Form -->
+            <form onsubmit="handleRecovery(event)" class="space-y-5">
+                <div>
+                    <label for="recovery-email" class="block text-xs font-semibold text-slate-300 tracking-wider uppercase mb-2">Корпоративный Email</label>
+                    <div class="relative group">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 group-focus-within:text-gold-400 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <input type="email" id="recovery-email" required placeholder="vip@sovereign.com" class="w-full pl-11 pr-4 py-3.5 bg-slate-950/60 border border-slate-800 rounded-xl text-slate-100 placeholder-slate-600 text-sm focus:outline-none focus:border-gold-500/80 focus:ring-1 focus:ring-gold-500/50 transition-all duration-300">
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-4 gold-button-gradient text-slate-950 font-bold text-xs uppercase tracking-[0.15em] rounded-xl shadow-lg transition-all duration-300 transform active:scale-[0.98] cursor-pointer">
+                    Запросить сброс
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- CLIENT INTERACTION SCRIPT -->
+    <script>
+        // Toast Notification Trigger
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            
+            toast.classList.remove('hidden', '-translate-y-4', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('-translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 4000);
+        }
+
+        // Toggle Password Input Visibility
+        function togglePassVisibility(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858-5.908a10.023 10.023 0 011.83-.223c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21M3 3l18 18"/>';
+            } else {
+                input.type = 'password';
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>';
+            }
+        }
+
+        // Authentication Handler
+        function handleAuth(e) {
+            e.preventDefault();
+            const id = document.getElementById('login-id').value;
+            showToast(`Безопасная сессия инициирована для: ${id}`);
+        }
+
+        // Modal Open / Close Logic
+        function openForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+        }
+
+        function closeForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+        }
+
+        // Recovery Form Handler
+        function handleRecovery(e) {
+            e.preventDefault();
+            const email = document.getElementById('recovery-email').value;
+            closeForgotModal();
+            showToast(`Инструкции по восстановлению отправлены на ${email}`);
+        }
+
+        // Close Modal on Backdrop Click
+        window.onclick = function(e) {
+            const modal = document.getElementById('forgot-modal');
+            if (e.target === modal) {
+                closeForgotModal();
+            }
+        }
+    </script>
+</body>
+</html>

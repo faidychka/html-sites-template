@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaffeehaus Brandt | Coffee and cake in Vienna</title>
+<meta name="description" content="Traditional coffee house in the 7th district of Vienna. Fresh pastry baked every morning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f2a2e'/%3E%3Cpath d='M16 26h28v10a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z' fill='%23f2c14e'/%3E%3Cpath d='M44 29h4a5 5 0 0 1 0 10h-4' fill='none' stroke='%23f2c14e' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{--deep:#1f2a2e;--mid:#2b3a3f;--gold:#f2c14e;--milk:#f4efe6;--fade:#9fb0b4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--deep);color:var(--milk);font:17px/1.6 Georgia,"Palatino Linotype",serif}
+a{color:var(--gold)}
+.hero{min-height:62vh;display:flex;flex-direction:column;justify-content:flex-end;padding:40px 6vw;background:linear-gradient(160deg,#2b3a3f 0%,#1f2a2e 60%)}
+.hero h1{font-size:clamp(40px,8vw,88px);line-height:1;font-weight:400;letter-spacing:-1px}
+.hero p{max-width:30em;margin-top:18px;color:var(--fade);font-size:19px}
+.hero nav{position:absolute;top:22px;right:6vw;display:flex;gap:24px;font:15px system-ui,Arial,sans-serif}
+.hero nav a{color:var(--milk);text-decoration:none}
+.hero nav a:hover{color:var(--gold)}
+.block{padding:56px 6vw;max-width:1100px;margin:0 auto}
+.block h2{font-size:30px;font-weight:400;margin-bottom:26px;color:var(--gold)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px}
+.cols h3{font:600 14px system-ui,Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;color:var(--fade);margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dotted #46585d}
+.row span:last-child{font-variant-numeric:tabular-nums;color:var(--gold)}
+.times{width:100%;max-width:420px;border-collapse:collapse;font-family:system-ui,Arial,sans-serif;font-size:16px}
+.times td{padding:8px 0;border-bottom:1px solid #35464b}
+.times td:last-child{text-align:right}
+.times tr.now td{color:var(--gold);font-weight:600}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px;align-items:start}
+address{font-style:normal}
+.legal{padding:30px 6vw 90px;text-align:center;color:var(--fade);font:14px system-ui,Arial,sans-serif}
+.legal a{margin:0 10px}
+#ck{position:fixed;left:16px;right:16px;bottom:16px;max-width:560px;background:var(--milk);color:#222;padding:16px 18px;border-radius:8px;font:14px/1.5 system-ui,Arial,sans-serif;display:none;gap:14px;align-items:center;box-shadow:0 6px 30px rgba(0,0,0,.4)}
+#ck button{background:#1f2a2e;color:#fff;border:0;padding:9px 16px;border-radius:5px;cursor:pointer;white-space:nowrap}
+#ck a{color:#1f2a2e}
+</style>
+</head>
+<body>
+<header class="hero">
+<nav><a href="#menu">Menu</a><a href="#hours">Opening hours</a><a href="#visit">Visit us</a></nav>
+<h1>Kaffeehaus Brandt</h1>
+<p>A quiet corner in the 7th district. Coffee roasted in Austria, cake baked every morning, newspapers on the rack.</p>
+</header>
+<main>
+<section class="block" id="menu"><h2>Menu</h2><div class="cols" id="cards"></div></section>
+<section class="block" id="hours"><h2>Opening hours</h2>
+<table class="times" id="tbl"></table></section>
+<section class="block" id="visit"><h2>Visit us</h2>
+<div class="find">
+<address>Kaffeehaus Brandt<br>Neubaugasse 41<br>1070 Vienna, Austria</address>
+<p>Phone: <a href="tel:+4315550142">+43 1 555 01 42</a><br>Mail: <a href="mailto:hallo@kaffeehaus-brandt.at">hallo@kaffeehaus-brandt.at</a></p>
+<p>Tables for groups of six or more can be reserved by phone. All prices include VAT.</p>
+</div></section>
+</main>
+<footer class="legal"><a href="#">Imprint</a><a href="#">Privacy policy</a><a href="#">Allergen information</a><p style="margin-top:14px">&copy; 2026 Kaffeehaus Brandt GmbH</p></footer>
+<div id="ck" role="dialog" aria-label="Cookie notice"><span>This site stores a single preference cookie so we can remember your choice. Details in our <a href="#">privacy policy</a>.</span><button type="button" id="ckok">Understood</button></div>
+<script>
+(function(){
+var menu={
+"Coffee":[["Espresso",3.2],["Melange",4.6],["Einspänner",5.2],["Verlängerter",4.4],["Filter coffee",3.9]],
+"Pastry":[["Sachertorte",6.8],["Apple strudel",5.9],["Butter croissant",2.9],["Kaiserschmarrn",11.5],["Marillenknödel",8.2]],
+"Savoury":[["Ham and cheese toast",6.9],["Goulash soup",8.4],["Egg and chives on rye",7.5],["Cheese plate",12.9]]
+};
+var host=document.getElementById('cards');
+Object.keys(menu).forEach(function(k){
+  var d=document.createElement('div'),h='<h3>'+k+'</h3>';
+  menu[k].forEach(function(i){h+='<div class="row"><span>'+i[0]+'</span><span>'+i[1].toFixed(2).replace('.',',')+' €</span></div>'});
+  d.innerHTML=h;host.appendChild(d);
+});
+var days=[["Sunday","09:00 – 18:00"],["Monday","08:00 – 19:00"],["Tuesday","08:00 – 19:00"],["Wednesday","08:00 – 19:00"],["Thursday","08:00 – 21:00"],["Friday","08:00 – 22:00"],["Saturday","09:00 – 22:00"]];
+var today=new Date().getDay(),order=[1,2,3,4,5,6,0],t='';
+order.forEach(function(n){t+='<tr'+(n===today?' class="now"':'')+'><td>'+days[n][0]+'</td><td>'+days[n][1]+'</td></tr>'});
+document.getElementById('tbl').innerHTML=t;
+var bar=document.getElementById('ck'),seen=false;
+try{seen=localStorage.getItem('kb-ok')==='1'}catch(e){}
+if(!seen)bar.style.display='flex';
+document.getElementById('ckok').onclick=function(){bar.style.display='none';try{localStorage.setItem('kb-ok','1')}catch(e){}};
+})();
+</script>
+</body>
+</html>

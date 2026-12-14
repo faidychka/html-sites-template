@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10110f">
+<meta name="description" content="KoolsCity — Minecraft-сервер, где начинается твоя история.">
+<title>KoolsCity — Minecraft сервер</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#10110f;--panel:#171916;--text:#f3f4ec;--muted:#a1a69a;--accent:#c8f169;--line:rgba(239,244,228,.12);--max:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;color:var(--text);background:var(--bg);font-family:'DM Sans',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.15;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:56px 56px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:'Manrope',system-ui,sans-serif}
+h1{font-size:clamp(40px,4.5vw,62px);line-height:1.08;letter-spacing:-.055em;margin:24px 0 20px;font-weight:800}
+h2{font-size:clamp(36px,4.3vw,56px);line-height:1.12;letter-spacing:-.05em;margin:20px 0 0;font-weight:800}
+.grad{background:linear-gradient(100deg,#d5ff86,#9de58a 55%,#6dcfa2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.accent{color:var(--accent)}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.16em}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,241,105,.45)}100%{box-shadow:0 0 0 11px rgba(200,241,105,0)}}
+
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),#6dcfa2);z-index:60}
+.header{position:sticky;top:0;z-index:50;border-bottom:1px solid transparent;transition:.25s}
+.header.scrolled{background:rgba(16,17,15,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.header .wrap{height:78px;display:flex;align-items:center;justify-content:space-between;position:relative}
+.brand{display:inline-flex;align-items:center;gap:11px;font:800 17px 'Manrope',sans-serif;letter-spacing:.09em}
+.mark{width:34px;height:34px;display:grid;place-items:center;background:var(--accent);color:#171a12;border-radius:10px 3px;letter-spacing:0;box-shadow:0 0 26px rgba(200,241,105,.2)}
+.nav{display:flex;align-items:center;gap:30px;font-size:13px;color:#c0c4b9}
+.nav a{transition:color .2s}.nav a:hover,.nav a.active{color:var(--accent)}
+.nav .cta{padding:11px 18px;border:1px solid rgba(200,241,105,.45);color:var(--accent);border-radius:7px}
+.burger{display:none;width:42px;height:42px;background:none;border:1px solid var(--line);border-radius:7px;font-size:18px}
+
+.hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:24px;align-items:center;padding-block:46px 40px;min-height:640px}
+.lead{max-width:450px;color:var(--muted);font-size:16px;line-height:1.8}
+.type{display:inline-block;color:var(--text);border-right:2px solid var(--accent);padding-right:3px;min-height:1.4em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 20px;min-height:50px;border-radius:7px;font-size:13px;font-weight:700;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--accent);color:#171a12;box-shadow:0 8px 30px rgba(200,241,105,.14)}
+.primary:hover{background:#d9ff91}
+.ghost{border-color:var(--line);background:rgba(255,255,255,.02)}.ghost:hover{border-color:rgba(200,241,105,.5)}
+.note{margin:30px 0 0;color:#8e9487;font-size:12px}
+
+.builder{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(#1b2418,#131712);min-width:0}
+.builder::before{content:"";position:absolute;inset:0;background:linear-gradient(#35553f,#18221a);transition:opacity .8s;opacity:0}
+.builder.day::before{opacity:1}
+.stage{position:relative;height:470px}
+#world{position:absolute;inset:0;width:100%;height:100%;touch-action:manipulation;cursor:crosshair}
+.tools{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:12px;border-top:1px solid var(--line);background:rgba(10,12,9,.6)}
+.tool{min-width:40px;height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;font-size:12px;transition:.15s}
+.tool:hover{border-color:rgba(200,241,105,.5)}
+.tool[aria-pressed="true"]{border-color:var(--accent);background:rgba(200,241,105,.14)}
+.swatch{width:18px;height:18px;border-radius:3px}
+.sep{width:1px;height:26px;background:var(--line);margin-inline:3px}
+.hud{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#c5cbbb;pointer-events:none;z-index:2}
+.hud span{background:rgba(10,12,9,.55);padding:6px 10px;border-radius:6px}
+
+.ticker{border-block:1px solid var(--line);overflow:hidden;padding:15px 0;background:rgba(200,241,105,.025)}
+.track{display:flex;width:max-content;animation:run 30s linear infinite}
+.track span{font:700 12px 'Manrope',sans-serif;letter-spacing:.22em;color:#858d79;padding-right:42px;white-space:nowrap}
+.track span::after{content:"✦";color:var(--accent);margin-left:42px}
+@keyframes run{to{transform:translateX(-50%)}}
+
+.strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px;padding:24px 28px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(255,255,255,.05),rgba(255,255,255,.012));border-radius:12px;margin-top:48px}
+.label{display:block;color:#858d7c;font-size:10px;font-weight:700;letter-spacing:.14em;margin-bottom:7px}
+.strip strong{font-size:14px;font-weight:600}
+.copy{border:1px solid rgba(200,241,105,.3);background:rgba(200,241,105,.07);color:var(--accent);padding:12px 16px;border-radius:7px;font-size:12px}
+.copy:hover{background:rgba(200,241,105,.15)}
+.state::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#e2b46a;margin-right:8px}
+.state.online::before{background:#8be38a}
+.countdown{display:none;gap:10px;width:100%;border-top:1px solid var(--line);padding-top:20px}
+.countdown div{flex:1;text-align:center;background:rgba(0,0,0,.2);border-radius:8px;padding:12px}
+.countdown b{display:block;font:800 26px 'Manrope',sans-serif;color:var(--accent)}
+.countdown small{color:var(--muted);font-size:11px}
+
+section.block{padding-top:130px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:90px}
+.large{font:600 22px/1.55 'Manrope',sans-serif;letter-spacing:-.025em;padding-top:30px}
+.body{color:var(--muted);font-size:14px;line-height:1.9}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:42px}
+.head>p{color:var(--muted);max-width:290px;font-size:13px;line-height:1.8;margin:0}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.card{--x:50%;--y:50%;position:relative;grid-column:span 2;min-height:250px;padding:28px;border:1px solid var(--line);border-radius:12px;background:radial-gradient(360px circle at var(--x) var(--y),rgba(200,241,105,.1),transparent 50%),rgba(255,255,255,.018);transition:transform .25s,border-color .25s;overflow:hidden}
+.card.wide{grid-column:span 3}
+.card:hover{transform:translateY(-5px);border-color:rgba(200,241,105,.35)}
+.icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(200,241,105,.22);background:rgba(200,241,105,.07);color:var(--accent);font-size:23px;border-radius:11px;margin-bottom:30px}
+.card h3{font-size:18px;margin-bottom:11px}
+.card p{color:var(--muted);font-size:13px;line-height:1.75;max-width:340px;margin:0}
+.num{position:absolute;right:24px;top:26px;color:#737b6a;font-size:11px}
+
+.paths{display:grid;grid-template-columns:300px 1fr;gap:16px}
+.tabs{display:flex;flex-direction:column;gap:10px}
+.tab{text-align:left;padding:18px 20px;background:rgba(255,255,255,.018);border:1px solid var(--line);border-radius:10px;font:700 15px 'Manrope',sans-serif;transition:.2s}
+.tab[aria-selected="true"]{background:var(--accent);color:#171a12;border-color:var(--accent);transform:translateX(6px)}
+.pane{border:1px solid rgba(200,241,105,.2);border-radius:12px;padding:40px;background:radial-gradient(ellipse at 90% 0,rgba(151,210,91,.14),transparent 55%),var(--panel);min-width:0}
+.pane h3{font-size:30px;letter-spacing:-.03em}
+.pane p{color:var(--muted);line-height:1.8;max-width:560px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{padding:8px 12px;border:1px solid var(--line);border-radius:30px;font-size:12px}
+.quest{margin-top:26px;border-top:1px dashed var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.quest div{font-size:13px;max-width:430px;line-height:1.6}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{text-align:left;padding:26px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.018);transition:.2s}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:9px;border:1px solid var(--accent);color:var(--accent);font:800 16px 'Manrope',sans-serif;margin-bottom:24px}
+.step h3{font-size:17px}.step p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.step[aria-pressed="true"]{border-color:rgba(200,241,105,.5);background:rgba(200,241,105,.07)}
+.step[aria-pressed="true"]::before{content:"✓";background:var(--accent);color:#171a12}
+.meter{height:6px;background:rgba(255,255,255,.07);border-radius:9px;overflow:hidden;margin-top:24px}
+.meter i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.meter-text{font-size:12px;color:var(--muted);margin-top:11px}
+
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:23px 0;font:700 16px 'Manrope',sans-serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--accent);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);font-size:14px;line-height:1.8;padding-bottom:10px}
+
+.join{position:relative;overflow:hidden;border:1px solid rgba(200,241,105,.2);border-radius:16px;padding:70px;background:radial-gradient(ellipse at 80% 10%,rgba(151,210,91,.16),transparent 45%),linear-gradient(110deg,#1a1e17,#141612)}
+.join canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.join>:not(canvas){position:relative}
+.join p{color:var(--muted);margin:18px 0 26px}
+.footer{margin-top:90px;min-height:100px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-block:24px;font-size:11px;color:#818878}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);padding:13px 19px;background:var(--accent);color:#171a12;border-radius:7px;font-size:13px;font-weight:700;opacity:0;visibility:hidden;transition:.25s;z-index:70;width:max-content;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.js .reveal{opacity:0;translate:0 28px;transition:opacity .7s,translate .7s,transform .25s}
+.js .reveal.in{opacity:1;translate:0 0}
+
+@media(max-width:960px){
+.hero{grid-template-columns:minmax(0,1fr);gap:40px}
+.about,.faq{grid-template-columns:1fr;gap:20px}
+.card,.card.wide{grid-column:span 3}.card:last-child{grid-column:span 6}
+.paths{grid-template-columns:minmax(0,1fr)}.tab[aria-selected="true"]{transform:none}
+}
+@media(max-width:680px){
+.wrap{width:calc(100% - 32px)}
+.burger{display:block}
+.nav{position:absolute;top:70px;left:0;right:0;padding:14px;flex-direction:column;align-items:stretch;gap:0;background:#171916;border:1px solid var(--line);border-radius:10px;opacity:0;visibility:hidden;transition:.2s}
+.nav.open{opacity:1;visibility:visible}.nav a{padding:13px 8px}.nav .cta{text-align:center;margin-top:6px}
+.hero{padding-top:30px}
+.stage{height:340px}.sep{display:none}.hud span:last-child{display:none}
+.steps{grid-template-columns:1fr}
+.card,.card.wide,.card:last-child{grid-column:span 6;min-height:220px}
+.head{display:block}.head>p{margin-top:20px}
+section.block{padding-top:90px}
+.pane,.join{padding:30px 22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="header" id="header"><div class="wrap">
+  <a class="brand" href="#home" aria-label="KoolsCity — главная"><span class="mark">K</span><span>KOOLS<span class="accent">CITY</span></span></a>
+  <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">≡</button>
+  <nav class="nav" id="nav">
+    <a href="#about">О сервере</a><a href="#features">Возможности</a><a href="#paths">Твой путь</a><a href="#start">Как начать</a><a href="#faq">FAQ</a>
+    <a class="cta" href="#server">Играть ↗</a>
+  </nav>
+</div></header>
+
+<main>
+<section class="wrap hero" id="home">
+  <div>
+    <div class="eyebrow"><span class="dot"></span>ТВОЙ МИР. ТВОЯ ИСТОРИЯ.</div>
+    <h1>Время создать<br>свою <span class="grad">легенду.</span></h1>
+    <p class="lead">KoolsCity — место, где приключения становятся историями. Здесь ты можешь <span class="type" id="type">строить</span></p>
+    <div class="actions">
+      <a class="btn primary" href="#server">Начать играть <span>→</span></a>
+      <a class="btn ghost" href="#about">Узнать больше <span>↓</span></a>
+    </div>
+    <p class="note"><span class="accent">✦</span> А пока ждёшь открытия — построй что-нибудь на острове.</p>
+  </div>
+  <div class="builder" id="builder">
+    <div class="stage">
+      <div class="hud"><span>Блоков: <b id="count">0</b></span><span>Клик — действие · правый клик — сломать</span></div>
+      <canvas id="world" aria-label="Мини-строитель: нажимай на блоки, чтобы строить и ломать"></canvas>
+    </div>
+    <div class="tools" id="tools">
+      <span id="palette" style="display:contents"></span>
+      <span class="sep"></span>
+      <button class="tool" id="break" aria-pressed="false">⛏ Ломать</button>
+      <button class="tool" id="rotate" aria-label="Повернуть остров" title="Повернуть">⟳</button>
+      <button class="tool" id="daynight" aria-label="Сменить день и ночь" title="День / ночь">☾</button>
+      <button class="tool" id="regen" title="Сгенерировать новый остров">Новый мир</button>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<div class="wrap strip" id="server">
+  <div><span class="label">АДРЕС СЕРВЕРА</span><strong id="address"></strong></div>
+  <button class="copy" data-copy>Копировать IP ▣</button>
+  <div><span class="label">ВЕРСИЯ</span><strong id="version"></strong></div>
+  <div><span class="label">СТАТУС</span><strong class="state" id="state">Скоро открытие</strong></div>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<section class="wrap block about reveal" id="about">
+  <div><div class="eyebrow">01 / О ПРОЕКТЕ</div><h2>Больше, чем<br><span class="grad">просто сервер.</span></h2></div>
+  <div><p class="large">Каждый мир начинается с первого блока. На KoolsCity ты сам выбираешь, каким будет твой путь.</p>
+  <p class="body">Строй, исследуй, объединяйся с друзьями и создавай собственную историю. Мы готовим пространство для тех, кто любит Minecraft и хочет найти своё комьюнити.</p></div>
+</section>
+
+<section class="wrap block" id="features">
+  <div class="head reveal"><div><div class="eyebrow">02 / ПОЧЕМУ KOOLSCITY</div><h2>Твой стиль.<br><span class="grad">Твои правила.</span></h2></div><p>Всё, что нужно для новых приключений — в одном месте.</p></div>
+  <div class="bento">
+    <article class="card wide reveal"><span class="num">01</span><div class="icon">◈</div><h3>Открытый мир</h3><p>Исследуй новые места, находи ресурсы и создавай то, чем захочется гордиться.</p></article>
+    <article class="card wide reveal"><span class="num">02</span><div class="icon">⌘</div><h3>Игра с друзьями</h3><p>Собирай команду, стройте вместе и превращайте большие идеи в реальность.</p></article>
+    <article class="card reveal"><span class="num">03</span><div class="icon">✧</div><h3>Своя история</h3><p>Выбирай собственный путь и оставляй след в мире KoolsCity.</p></article>
+    <article class="card reveal"><span class="num">04</span><div class="icon">▦</div><h3>Простор для стройки</h3><p>От первой землянки до огромного города — масштаб задаёшь ты.</p></article>
+    <article class="card reveal"><span class="num">05</span><div class="icon">♥</div><h3>Комьюнити</h3><p>Находи напарников, делись идеями и становись частью общей истории.</p></article>
+  </div>
+</section>
+
+<section class="wrap block reveal" id="paths">
+  <div class="head"><div><div class="eyebrow">03 / ТВОЙ ПУТЬ</div><h2>Кем ты будешь<br><span class="grad">в этом мире?</span></h2></div><p>Выбери стиль игры и получи идею для первого дня.</p></div>
+  <div class="paths">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="pane" role="tabpanel" aria-live="polite">
+      <h3 id="p-title"></h3><p id="p-text"></p><div class="chips" id="p-chips"></div>
+      <div class="quest"><div><span class="label">ИДЕЯ ДЛЯ ПЕРВОГО ДНЯ</span><span id="p-quest"></span></div><button class="btn ghost" id="p-next">Другая идея ⟳</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block reveal" id="start">
+  <div class="head"><div><div class="eyebrow">04 / КАК НАЧАТЬ</div><h2>Три шага<br><span class="grad">до приключения.</span></h2></div><p>Нажимай на шаг, когда выполнишь его.</p></div>
+  <div class="steps" id="steps">
+    <button class="step" aria-pressed="false"><h3>Подготовь игру</h3><p>Понадобится Minecraft: Java Edition. Точную версию сервера объявим перед открытием.</p></button>
+    <button class="step" aria-pressed="false"><h3>Сохрани адрес</h3><p>Скопируй IP, открой «Сетевая игра» → «Добавить сервер» и вставь его.</p></button>
+    <button class="step" aria-pressed="false"><h3>Заходи после старта</h3><p>Когда сервер откроется, выбери KoolsCity в списке и начинай свою историю.</p></button>
+  </div>
+  <div class="meter"><i id="bar"></i></div><div class="meter-text" id="bar-text" aria-live="polite"></div>
+</section>
+
+<section class="wrap block faq reveal" id="faq">
+  <div><div class="eyebrow">05 / ВОПРОСЫ</div><h2>Коротко<br><span class="grad">о главном.</span></h2></div>
+  <div>
+    <details name="faq" open><summary>Когда откроется сервер?</summary><p>Скоро. Точную дату пока уточняем.</p></details>
+    <details name="faq"><summary>Какая нужна версия Minecraft?</summary><p>Java Edition. Номер версии объявим перед открытием.</p></details>
+    <details name="faq"><summary>Как подключиться?</summary><p>В игре открой «Сетевая игра», нажми «Добавить сервер», вставь адрес и сохрани. Подключиться получится после открытия.</p></details>
+    <details name="faq"><summary>Можно играть с друзьями?</summary><p>Конечно. Отправь им адрес сервера и собирайте команду к старту.</p></details>
+    <details name="faq"><summary>Это официальный проект Minecraft?</summary><p>Нет. KoolsCity — неофициальный проект, не связанный с Mojang и Microsoft.</p></details>
+  </div>
+</section>
+
+<section class="wrap block reveal">
+  <div class="join"><canvas id="particles"></canvas>
+    <div class="eyebrow"><span class="dot"></span>ТВОЁ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+    <h2>Увидимся<br><span class="grad">в игре.</span></h2>
+    <p>Сохрани адрес сервера и будь готов к старту.</p>
+    <button class="btn primary" data-copy>Скопировать IP <span>↗</span></button>
+  </div>
+</section>
+</main>
+
+<footer class="wrap footer">
+  <a class="brand" href="#home"><span class="mark">K</span><span>KOOLS<span class="accent">CITY</span></span></a>
+  <span>© <span id="year"></span> KoolsCity. Неофициальный проект Minecraft.</span>
+  <a href="#home">Наверх ↑</a>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== НАСТРОЙКИ — меняй здесь ===== */
+const CONFIG = {
+  address: "play.soultime.ru",  // настоящий IP или домен
+  version: "Java Edition · уточняется",
+  openDate: "",                 // например "2027-01-15T18:00:00+03:00" — появится таймер
+  liveStatus: false             // true — показывать онлайн (api.mcsrvstat.us), только на своём хостинге
+};
+
+const $ = s => document.querySelector(s);
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store = {
+  get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
+};
+$("#address").textContent = CONFIG.address;
+$("#version").textContent = CONFIG.version;
+$("#year").textContent = new Date().getFullYear();
+
+/* Копирование */
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2400)}
+async function copyIP(){
+  let ok=false;
+  try{await navigator.clipboard.writeText(CONFIG.address);ok=true}catch{
+    const a=document.createElement("textarea");a.value=CONFIG.address;a.style.cssText="position:fixed;opacity:0";
+    document.body.appendChild(a);a.select();try{ok=document.execCommand("copy")}catch{}a.remove();
+  }
+  toast(ok?"IP сервера скопирован!":"Адрес сервера: "+CONFIG.address);
+}
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",copyIP));
+
+/* Таймер и статус */
+if(CONFIG.openDate){
+  const end=new Date(CONFIG.openDate).getTime(),box=$("#countdown");
+  const tick=()=>{
+    const left=end-Date.now();
+    if(!(left>0)){box.style.display="none";return}
+    const v=[left/864e5,left/36e5%24,left/6e4%60,left/1e3%60].map(Math.floor);
+    box.style.display="flex";
+    box.innerHTML=["дней","часов","минут","секунд"].map((n,i)=>`<div><b>${String(v[i]).padStart(2,"0")}</b><small>${n}</small></div>`).join("");
+  };tick();setInterval(tick,1000);
+}
+if(CONFIG.liveStatus){
+  const check=async()=>{
+    try{
+      const d=await (await fetch("https://api.mcsrvstat.us/3/"+encodeURIComponent(CONFIG.address))).json();
+      $("#state").textContent=d.online?`Онлайн: ${d.players?.online??0} / ${d.players?.max??"?"}`:"Сервер офлайн";
+      $("#state").classList.toggle("online",!!d.online);
+    }catch{$("#state").textContent="Статус недоступен"}
+  };check();setInterval(check,60000);
+}
+
+/* Меню, прогресс, активный раздел */
+const burger=$("#burger"),nav=$("#nav");
+function menu(open){nav.classList.toggle("open",open);burger.setAttribute("aria-expanded",open)}
+burger.onclick=()=>menu(!nav.classList.contains("open"));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape")menu(false)});
+const links=[...nav.querySelectorAll("a:not(.cta)")];
+function onScroll(){
+  const max=document.documentElement.scrollHeight-innerHeight;
+  $("#progress").style.transform=`scaleX(${max>0?scrollY/max:0})`;
+  $("#header").classList.toggle("scrolled",scrollY>10);
+  let cur=null;links.forEach(a=>{if($(a.hash).getBoundingClientRect().top<innerHeight*.4)cur=a});
+  links.forEach(a=>a.classList.toggle("active",a===cur));
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+/* Появление блоков и подсветка карточек */
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}
+document.querySelectorAll(".card").forEach(c=>c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect();c.style.setProperty("--x",e.clientX-r.left+"px");c.style.setProperty("--y",e.clientY-r.top+"px")}));
+
+/* Печатающийся текст и бегущая строка */
+const words=["строить города.","исследовать мир.","собирать команду.","писать свою историю."];
+if(reduced)$("#type").textContent=words[0];else{
+  let w=0,n=0,del=false;
+  (function type(){
+    n+=del?-1:1;$("#type").textContent=words[w].slice(0,n);
+    let wait=del?35:75;
+    if(!del&&n===words[w].length){del=true;wait=1800}
+    else if(del&&n===0){del=false;w=(w+1)%words.length;wait=300}
+    setTimeout(type,wait);
+  })();
+}
+$("#track").innerHTML=["СТРОЙ","ИССЛЕДУЙ","ОБЪЕДИНЯЙСЯ","СОЗДАВАЙ","KOOLSCITY"].map(t=>`<span>${t}</span>`).join("").repeat(4);
+
+/* Выбор пути */
+const PATHS=[
+ {tab:"⚒ Строитель",title:"Создавай то, что запомнят",text:"Тебе нравится превращать пустую равнину в место, куда хочется возвращаться.",chips:["Архитектура","Декор","Большие проекты"],quests:["Построй дом, который не похож на обычную коробку.","Проложи красивую дорогу от своей базы.","Сделай смотровую башню на самом высоком холме."]},
+ {tab:"🧭 Исследователь",title:"Иди дальше горизонта",text:"Новые биомы, пещеры и находки — лучшая часть игры начинается за поворотом.",chips:["Путешествия","Пещеры","Редкие находки"],quests:["Найди три разных биома и запиши координаты.","Спустись в пещеру и вернись с железом.","Составь карту окрестностей своей базы."]},
+ {tab:"🤝 Командный игрок",title:"Вместе получается больше",text:"Распредели роли, помоги новичку и построй то, что в одиночку заняло бы вечность.",chips:["Друзья","Общая база","Взаимопомощь"],quests:["Позови друга и выберите место для общей базы.","Организуйте общий склад с понятными сундуками.","Помоги другому игроку с его постройкой."]}
+];
+let path=0,quest=0;
+function showPath(){
+  const p=PATHS[path];$("#p-title").textContent=p.title;$("#p-text").textContent=p.text;
+  $("#p-chips").innerHTML=p.chips.map(c=>`<span>${c}</span>`).join("");$("#p-quest").textContent=p.quests[quest];
+  document.querySelectorAll(".tab").forEach((t,i)=>t.setAttribute("aria-selected",i===path));
+}
+PATHS.forEach((p,i)=>{const b=document.createElement("button");b.className="tab";b.role="tab";b.textContent=p.tab;b.onclick=()=>{path=i;quest=0;showPath()};$("#tabs").appendChild(b)});
+$("#p-next").onclick=()=>{quest=(quest+1)%3;showPath()};showPath();
+
+/* Чек-лист */
+const steps=[...document.querySelectorAll(".step")];
+const saved=store.get("st-steps")||[];
+function progressSteps(){
+  const done=steps.map(s=>s.getAttribute("aria-pressed")==="true"),n=done.filter(Boolean).length;
+  $("#bar").style.width=n/3*100+"%";$("#bar-text").textContent=n===3?"Всё готово — увидимся в игре! ✦":`Выполнено ${n} из 3`;
+  store.set("st-steps",done);
+}
+steps.forEach((s,i)=>{s.setAttribute("aria-pressed",!!saved[i]);s.onclick=()=>{s.setAttribute("aria-pressed",s.getAttribute("aria-pressed")!=="true");progressSteps()}});
+progressSteps();
+
+/* ===== Воксельный остров ===== */
+const SIZE=9,MAXH=8;
+const BLOCKS=[ // верх, левая грань, правая грань
+ {name:"Трава",c:["#a9d86a","#6b5238","#54402c"]},
+ {name:"Камень",c:["#a2a89c","#767c71","#5c6158"]},
+ {name:"Дерево",c:["#c99b61","#8d6538","#6f4e2b"]},
+ {name:"Листва",c:["#62a850","#427a38","#33602c"]},
+ {name:"Вода",c:["#68bfd0","#3f8fa8","#327389"]},
+ {name:"Светокамень",c:["#fff0a0","#e8c65c","#c9a53f"]}
+];
+const cv=$("#world"),cx=cv.getContext("2d");
+let vox=new Map(),pick=0,breaking=false,rot=0,night=true,faces=[],hover=null,W=0,H=0;
+const key=(x,y,z)=>x+","+y+","+z;
+function generate(){
+  vox=new Map();const s=Math.random()*9;
+  for(let x=0;x<SIZE;x++)for(let y=0;y<SIZE;y++){
+    const d=Math.hypot(x-4,y-4);if(d>4.7)continue;
+    const h=Math.max(0,Math.round(Math.sin(x*.7+s)+Math.cos(y*.6+s*2)));
+    for(let z=0;z<=h;z++)vox.set(key(x,y,z),z===h?0:1);
+  }
+  const top=(x,y)=>{let z=0;while(vox.has(key(x,y,z)))z++;return z};
+  const tx=2+Math.floor(Math.random()*2),ty=2+Math.floor(Math.random()*2),t=top(tx,ty);
+  for(let i=0;i<3;i++)vox.set(key(tx,ty,t+i),2);
+  for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)vox.set(key(tx+a,ty+b,t+3),3);
+  vox.set(key(tx,ty,t+4),3);
+  [[5,6],[6,6],[6,5]].forEach(([x,y])=>{for(let z=1;z<4;z++)vox.delete(key(x,y,z));vox.set(key(x,y,0),4)});
+  vox.set(key(6,2,top(6,2)),5);
+}
+const turn=(x,y,r)=>{for(let i=0;i<r;i++)[x,y]=[SIZE-1-y,x];return[x,y]};
+function poly(pts,fill){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.closePath();cx.fillStyle=fill;cx.fill()}
+function draw(){
+  cx.clearRect(0,0,W,H);
+  // небо
+  if(night){cx.fillStyle="#e9f5cf";for(let i=0;i<55;i++){cx.globalAlpha=.2+(i%5)*.12;cx.fillRect((Math.sin(i*12.9898)*43758.5&1023)/1023*W,(Math.sin(i*78.233)*24634.6&1023)/1023*H*.62,i%9?1.5:3,i%9?1.5:3)}cx.globalAlpha=1}
+  cx.fillStyle=night?"#dfe9c4":"#ffe486";cx.fillRect(W-74,48,34,34);
+  const w=Math.min(W/(SIZE+.6),H/10.5),hw=w/2,hh=w/4,ch=w/2;
+  const ox=W/2,oy=H*.63-(SIZE-1)*hh;
+  const list=[...vox].map(([k,t])=>{const[x,y,z]=k.split(",").map(Number),[a,b]=turn(x,y,rot);return{x,y,z,a,b,t}})
+    .sort((p,q)=>(p.a+p.b+p.z)-(q.a+q.b+q.z)||p.z-q.z);
+  faces=[];
+  const occ=new Set(list.map(v=>key(v.a,v.b,v.z)));
+  for(const v of list){
+    const px=ox+(v.a-v.b)*hw,py=oy+(v.a+v.b)*hh-v.z*ch,c=BLOCKS[v.t].c;
+    const sides=[
+      ["top",[[px,py-hh],[px+hw,py],[px,py+hh],[px-hw,py]],c[0],[v.a,v.b,v.z+1]],
+      ["left",[[px-hw,py],[px,py+hh],[px,py+hh+ch],[px-hw,py+ch]],c[1],[v.a,v.b+1,v.z]],
+      ["right",[[px,py+hh],[px+hw,py],[px+hw,py+ch],[px,py+hh+ch]],c[2],[v.a+1,v.b,v.z]]
+    ];
+    if(v.t===5){cx.shadowColor="#ffe36e";cx.shadowBlur=night?26:8}
+    for(const[side,pts,color,n]of sides){
+      if(occ.has(key(...n)))continue;
+      poly(pts,color);
+      if(night&&v.t!==5){poly(pts,"rgba(10,22,40,.22)")}
+      cx.strokeStyle="rgba(0,0,0,.18)";cx.lineWidth=1;cx.stroke();
+      if(v.t===0&&side!=="top"){const[p,q]=pts;poly([p,q,[q[0],q[1]+ch*.24],[p[0],p[1]+ch*.24]],night?"#6d9449":"#88b955")}
+      faces.push({pts,v,n,side});
+    }
+    cx.shadowBlur=0;
+  }
+  if(hover){cx.beginPath();hover.pts.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.closePath();cx.strokeStyle=breaking?"#ff8f70":"#efffc4";cx.lineWidth=2.5;cx.stroke()}
+  $("#count").textContent=vox.size;
+}
+function hit(e){
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  for(let i=faces.length-1;i>=0;i--){
+    const p=faces[i].pts;let inside=false;
+    for(let a=0,b=p.length-1;a<p.length;b=a++)
+      if((p[a][1]>y)!==(p[b][1]>y)&&x<(p[b][0]-p[a][0])*(y-p[a][1])/(p[b][1]-p[a][1])+p[a][0])inside=!inside;
+    if(inside)return faces[i];
+  }
+  return null;
+}
+function act(f,remove){
+  if(!f)return;
+  if(remove){
+    if(vox.size<2)return;
+    vox.delete(key(f.v.x,f.v.y,f.v.z));
+  }else{
+    const[a,b,z]=f.n,[x,y]=turn(a,b,(4-rot)%4);
+    if(x<0||y<0||x>=SIZE||y>=SIZE||z>=MAXH){toast("Здесь граница острова");return}
+    vox.set(key(x,y,z),pick);
+  }
+  hover=null;store.set("st-world",[...vox]);draw();
+}
+cv.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"){hover=hit(e);draw()}});
+cv.addEventListener("pointerleave",()=>{hover=null;draw()});
+cv.addEventListener("click",e=>act(hit(e),breaking||e.shiftKey));
+cv.addEventListener("contextmenu",e=>{e.preventDefault();act(hit(e),true)});
+function selectTool(){
+  document.querySelectorAll("#palette .tool").forEach((b,i)=>b.setAttribute("aria-pressed",!breaking&&i===pick));
+  $("#break").setAttribute("aria-pressed",breaking);
+}
+BLOCKS.forEach((b,i)=>{
+  const el=document.createElement("button");el.className="tool";el.title=b.name;el.setAttribute("aria-label",b.name);
+  el.innerHTML=`<i class="swatch" style="background:linear-gradient(135deg,${b.c[0]} 55%,${b.c[1]} 55%)"></i>`;
+  el.onclick=()=>{pick=i;breaking=false;selectTool()};$("#palette").appendChild(el);
+});
+$("#break").onclick=()=>{breaking=!breaking;selectTool()};
+$("#rotate").onclick=()=>{rot=(rot+1)%4;hover=null;draw()};
+function sky(){$("#builder").classList.toggle("day",!night);$("#daynight").textContent=night?"☾":"☀";draw()}
+$("#daynight").onclick=()=>{night=!night;sky()};
+$("#regen").onclick=()=>{generate();store.set("st-world",[...vox]);hover=null;draw()};
+function resize(){
+  const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);hover=null;draw();
+}
+const old=store.get("st-world");
+if(Array.isArray(old)&&old.length)vox=new Map(old);else generate();
+selectTool();new ResizeObserver(resize).observe(cv);
+
+/* Частицы */
+(function(){
+  if(reduced)return;
+  const c=$("#particles"),g=c.getContext("2d");
+  const dots=Array.from({length:34},()=>({x:Math.random(),y:Math.random(),s:2+Math.random()*5,v:.0006+Math.random()*.0014}));
+  let on=false,raf;
+  function frame(){
+    if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
+    g.clearRect(0,0,c.width,c.height);g.fillStyle="#c8f169";
+    for(const p of dots){p.y-=p.v;if(p.y<0){p.y=1;p.x=Math.random()}g.globalAlpha=p.y*.4;g.fillRect(p.x*c.width,p.y*c.height,p.s,p.s)}
+    if(on)raf=requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([e])=>{on=e.isIntersecting;cancelAnimationFrame(raf);if(on)frame()}).observe(c);
+})();
+</script>
+</body>
+</html>

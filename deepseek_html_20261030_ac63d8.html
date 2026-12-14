@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход · Костер</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6b35'/%3E%3Cpath d='M16 8c2 4 6 5 6 10a6 6 0 11-12 0c0-5 4-6 6-10z' fill='%23ffffff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --font:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --bg:#121212;--card:#1e1e1e;--text:#f0f0f0;--muted:#9a9a9a;
+  --border:#2e2e2e;--accent:#ff6b35;--accent-hover:#ff8255;--error:#ff5c5c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:var(--font);background:var(--bg);color:var(--text);
+  display:flex;align-items:center;justify-content:center;padding:24px;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  width:100%;max-width:400px;background:var(--card);
+  border:1px solid var(--border);border-radius:16px;
+  padding:44px 34px 34px;box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.logo{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:8px}
+.logo-icon{
+  width:38px;height:38px;border-radius:11px;
+  background:linear-gradient(135deg,#ff6b35,#ff9f1c);
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-icon svg{width:20px;height:20px}
+.logo-text{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.subtitle{text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:30px}
+.group{margin-bottom:18px}
+.group label{display:block;font-size:.76rem;font-weight:600;margin-bottom:7px;letter-spacing:.02em;text-transform:uppercase;color:var(--muted)}
+.group input{
+  width:100%;padding:13px 15px;font-family:var(--font);font-size:.92rem;
+  color:var(--text);background:#161616;border:1px solid var(--border);
+  border-radius:10px;outline:none;transition:.2s;
+}
+.group input::placeholder{color:#5a5a5a}
+.group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,107,53,.15)}
+.group input.bad{border-color:var(--error)}
+.err{display:none;font-size:.72rem;color:var(--error);margin-top:6px}
+.err.show{display:block}
+.row{display:flex;justify-content:flex-end;margin:-4px 0 24px}
+.row a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:.2s}
+.row a:hover{color:var(--accent)}
+.btn{
+  width:100%;padding:13px;font-family:var(--font);font-size:.92rem;font-weight:700;
+  color:#fff;background:var(--accent);border:none;border-radius:10px;cursor:pointer;
+  transition:.2s;letter-spacing:.02em;
+}
+.btn:hover{background:var(--accent-hover)}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.sep{display:flex;align-items:center;gap:12px;margin:26px 0;color:var(--muted);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--border)}
+.bottom{text-align:center;font-size:.82rem;color:var(--muted)}
+.bottom a{color:var(--accent);font-weight:600;text-decoration:none}
+.bottom a:hover{text-decoration:underline}
+@media(max-width:420px){.card{padding:32px 22px;border:none;background:transparent;box-shadow:none}body{background:var(--card);padding:16px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2c1.5 3.5 5 5 5 9a5 5 0 11-10 0c0-4 3.5-5.5 5-9z"/></svg>
+    </div>
+    <span class="logo-text">Костер</span>
+  </div>
+  <p class="subtitle">С возвращением</p>
+
+  <form id="f" novalidate>
+    <div class="group">
+      <label for="e1">Почта</label>
+      <input type="email" id="e1" placeholder="you@example.com" autocomplete="email">
+      <span class="err" id="e1err">Некорректный адрес</span>
+    </div>
+    <div class="group">
+      <label for="p1">Пароль</label>
+      <input type="password" id="p1" placeholder="••••••••" autocomplete="current-password">
+      <span class="err" id="p1err">Минимум 6 символов</span>
+    </div>
+    <div class="row"><a href="#" id="forgot">Забыли пароль?</a></div>
+    <button type="submit" class="btn" id="b1">Войти</button>
+  </form>
+
+  <div class="sep">или</div>
+  <p class="bottom">Нет аккаунта? <a href="#" id="reg">Создать</a></p>
+</main>
+<script>
+(function(){
+  const f=document.getElementById('f'),e=document.getElementById('e1'),p=document.getElementById('p1');
+  const ee=document.getElementById('e1err'),pe=document.getElementById('p1err'),b=document.getElementById('b1');
+  const ok=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  e.addEventListener('input',()=>{if(ok(e.value.trim())){e.classList.remove('bad');ee.classList.remove('show')}});
+  p.addEventListener('input',()=>{if(p.value.length>=6){p.classList.remove('bad');pe.classList.remove('show')}});
+  f.addEventListener('submit',ev=>{
+    ev.preventDefault();let v=true;
+    if(!ok(e.value.trim())){e.classList.add('bad');ee.classList.add('show');v=false}
+    if(p.value.length<6){p.classList.add('bad');pe.classList.add('show');v=false}
+    if(!v){(e.classList.contains('bad')?e:p).focus();return}
+    b.disabled=true;b.textContent='Вход…';
+    setTimeout(()=>{b.disabled=false;b.textContent='Войти';alert('Демо: '+e.value.trim())},600);
+  });
+  document.getElementById('forgot').onclick=ev=>{ev.preventDefault();alert('Восстановление пароля (демо)')};
+  document.getElementById('reg').onclick=ev=>{ev.preventDefault();alert('Регистрация (демо)')};
+})();
+</script>
+</body>
+</html>

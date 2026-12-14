@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ЛинкМетр — Проверка скорости интернет-соединения</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1324'/%3E%3Cpath d='M14 44a20 20 0 1 1 36 0' fill='none' stroke='%231e293b' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M14 44a20 20 0 0 1 28-24' fill='none' stroke='%2306b6d4' stroke-width='6' stroke-linecap='round'/%3E%3Cline x1='32' y1='42' x2='44' y2='24' stroke='%2310b981' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='4' fill='%23e2e8f0'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --lm-bg: #070d19;
+      --lm-panel: #0f172a;
+      --lm-panel-alt: #162036;
+      --lm-line: #23314d;
+      --lm-text: #e2e8f0;
+      --lm-muted: #8b9bb4;
+      --lm-cyan: #06b6d4;
+      --lm-green: #10b981;
+      --lm-amber: #f59e0b;
+      --lm-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --lm-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% -10%, #132342 0%, var(--lm-bg) 55%);
+      color: var(--lm-text);
+      font-family: var(--lm-font);
+      line-height: 1.5;
+    }
+
+    .lm-shell {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    .lm-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--lm-line);
+    }
+
+    .lm-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .lm-brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--lm-cyan);
+      box-shadow: 0 0 14px var(--lm-cyan);
+    }
+
+    .lm-node-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--lm-panel);
+      border: 1px solid var(--lm-line);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .lm-node-label {
+      font-size: 12px;
+      color: var(--lm-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .lm-node-select {
+      background: transparent;
+      border: 0;
+      color: var(--lm-text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .lm-node-select option {
+      background: var(--lm-panel);
+      color: var(--lm-text);
+    }
+
+    .lm-stage {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: stretch;
+    }
+
+    .lm-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid var(--lm-line);
+      border-radius: 18px;
+      padding: 26px;
+    }
+
+    .lm-gauge-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .lm-dial-wrap {
+      position: relative;
+      width: 290px;
+      height: 220px;
+    }
+
+    .lm-dial-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .lm-dial-readout {
+      position: absolute;
+      inset: 76px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .lm-speed-val {
+      font-family: var(--lm-mono);
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .lm-speed-unit {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--lm-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .lm-phase-pill {
+      margin-top: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--lm-panel-alt);
+      color: var(--lm-cyan);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+    }
+
+    .lm-start-btn {
+      margin-top: 16px;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 36px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #04131c;
+      background: linear-gradient(135deg, #22d3ee, #10b981);
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .lm-start-btn:hover { transform: translateY(-1px); }
+    .lm-start-btn:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+    .lm-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .lm-metric {
+      background: var(--lm-panel-alt);
+      border: 1px solid var(--lm-line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .lm-metric-name {
+      font-size: 12px;
+      color: var(--lm-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .lm-metric-num {
+      margin-top: 8px;
+      font-family: var(--lm-mono);
+      font-size: 26px;
+      font-weight: 700;
+    }
+
+    .lm-metric-sub {
+      font-size: 12px;
+      color: var(--lm-muted);
+    }
+
+    .lm-chart-box {
+      margin-top: 16px;
+      background: #0a1120;
+      border: 1px solid var(--lm-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .lm-chart-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--lm-muted);
+      margin-bottom: 8px;
+    }
+
+    .lm-spark {
+      width: 100%;
+      height: 82px;
+      display: block;
+    }
+
+    .lm-info-strip {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .lm-info-cell {
+      background: var(--lm-panel);
+      border: 1px solid var(--lm-line);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .lm-info-k {
+      font-size: 11px;
+      color: var(--lm-muted);
+      text-transform: uppercase;
+    }
+
+    .lm-info-v {
+      margin-top: 4px;
+      font-size: 14px;
+      font-family: var(--lm-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lm-history {
+      margin-top: 24px;
+    }
+
+    .lm-history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .lm-history-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .lm-clear-btn {
+      background: transparent;
+      border: 1px solid var(--lm-line);
+      color: var(--lm-muted);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .lm-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .lm-table th,
+    .lm-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--lm-line);
+    }
+
+    .lm-table th {
+      color: var(--lm-muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .lm-table td.num {
+      font-family: var(--lm-mono);
+    }
+
+    @media (max-width: 820px) {
+      .lm-stage { grid-template-columns: 1fr; }
+      .lm-info-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lm-shell">
+    <header class="lm-topbar">
+      <div class="lm-brand">
+        <span class="lm-brand-dot"></span>
+        <span>ЛинкМетр</span>
+      </div>
+      <div class="lm-node-box">
+        <span class="lm-node-label">Узел</span>
+        <select id="lmNode" class="lm-node-select" aria-label="Сервер измерения">
+          <option value="msk">Москва — М9-IX</option>
+          <option value="spb">Санкт-Петербург — SPB-IX</option>
+          <option value="kzn">Казань — Поволжье-1</option>
+          <option value="ekb">Екатеринбург — Урал-IX</option>
+          <option value="nsk">Новосибирск — Сибирь-2</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="lm-stage">
+      <section class="lm-card lm-gauge-card">
+        <div class="lm-dial-wrap">
+          <svg class="lm-dial-svg" viewBox="0 0 280 210">
+            <path d="M 34 176 A 110 110 0 1 1 246 176" fill="none" stroke="#1e293b" stroke-width="16" stroke-linecap="round"/>
+            <path id="lmArc" d="M 34 176 A 110 110 0 1 1 246 176" fill="none" stroke="url(#lmGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="468" stroke-dashoffset="468"/>
+            <defs>
+              <linearGradient id="lmGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#06b6d4"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="lm-dial-readout">
+            <div id="lmSpeed" class="lm-speed-val">0.0</div>
+            <div class="lm-speed-unit">Мбит/с</div>
+            <div id="lmPhase" class="lm-phase-pill">Готов к замеру</div>
+          </div>
+        </div>
+        <button id="lmRunBtn" class="lm-start-btn" type="button">Начать проверку</button>
+      </section>
+
+      <section class="lm-card">
+        <div class="lm-metrics-grid">
+          <div class="lm-metric">
+            <div class="lm-metric-name">Загрузка</div>
+            <div id="lmDown" class="lm-metric-num">—</div>
+            <div class="lm-metric-sub">Мбит/с</div>
+          </div>
+          <div class="lm-metric">
+            <div class="lm-metric-name">Отдача</div>
+            <div id="lmUp" class="lm-metric-num">—</div>
+            <div class="lm-metric-sub">Мбит/с</div>
+          </div>
+          <div class="lm-metric">
+            <div class="lm-metric-name">Пинг</div>
+            <div id="lmPing" class="lm-metric-num">—</div>
+            <div class="lm-metric-sub">мс (RTT)</div>
+          </div>
+          <div class="lm-metric">
+            <div class="lm-metric-name">Джиттер</div>
+            <div id="lmJitter" class="lm-metric-num">—</div>
+            <div class="lm-metric-sub">мс (отклонение)</div>
+          </div>
+        </div>
+
+        <div class="lm-chart-box">
+          <div class="lm-chart-head">
+            <span>Профиль канала в реальном времени</span>
+            <span id="lmPeak">Пик: —</span>
+          </div>
+          <svg class="lm-spark" viewBox="0 0 360 82" preserveAspectRatio="none">
+            <polyline id="lmLine" fill="none" stroke="#06b6d4" stroke-width="2.5" points="0,78 360,78"/>
+          </svg>
+        </div>
+      </section>
+    </main>
+
+    <section class="lm-info-strip">
+      <div class="lm-info-cell">
+        <div class="lm-info-k">Протокол</div>
+        <div id="lmProto" class="lm-info-v">HTTPS / TLS 1.3</div>
+      </div>
+      <div class="lm-info-cell">
+        <div class="lm-info-k">Узел маршрута</div>
+        <div id="lmRoute" class="lm-info-v">m9-edge-04.ru</div>
+      </div>
+      <div class="lm-info-cell">
+        <div class="lm-info-k">Клиент</div>
+        <div id="lmClient" class="lm-info-v">—</div>
+      </div>
+      <div class="lm-info-cell">
+        <div class="lm-info-k">Статус канала</div>
+        <div id="lmHealth" class="lm-info-v">Ожидание</div>
+      </div>
+    </section>
+
+    <section class="lm-card lm-history">
+      <div class="lm-history-head">
+        <h2 class="lm-history-title">Журнал замеров</h2>
+        <button id="lmClear" class="lm-clear-btn" type="button">Очистить</button>
+      </div>
+      <table class="lm-table">
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Узел</th>
+            <th>Загрузка</th>
+            <th>Отдача</th>
+            <th>Пинг</th>
+          </tr>
+        </thead>
+        <tbody id="lmLogBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const nodeSpecs = {
+        msk: { host: "m9-edge-04.ru", label: "Москва — М9-IX", baseRtt: 8, capDown: 340, capUp: 285 },
+        spb: { host: "spb-ix-02.ru", label: "Санкт-Петербург", baseRtt: 14, capDown: 295, capUp: 240 },
+        kzn: { host: "kzn-core-01.ru", label: "Казань", baseRtt: 21, capDown: 230, capUp: 195 },
+        ekb: { host: "ekb-ural-07.ru", label: "Екатеринбург", baseRtt: 29, capDown: 190, capUp: 155 },
+        nsk: { host: "nsk-sib-03.ru", label: "Новосибирск", baseRtt: 46, capDown: 145, capUp: 112 }
+      };
+
+      const el = {
+        node: document.getElementById("lmNode"),
+        arc: document.getElementById("lmArc"),
+        speed: document.getElementById("lmSpeed"),
+        phase: document.getElementById("lmPhase"),
+        btn: document.getElementById("lmRunBtn"),
+        down: document.getElementById("lmDown"),
+        up: document.getElementById("lmUp"),
+        ping: document.getElementById("lmPing"),
+        jitter: document.getElementById("lmJitter"),
+        peak: document.getElementById("lmPeak"),
+        line: document.getElementById("lmLine"),
+        route: document.getElementById("lmRoute"),
+        client: document.getElementById("lmClient"),
+        health: document.getElementById("lmHealth"),
+        logBody: document.getElementById("lmLogBody"),
+        clear: document.getElementById("lmClear")
+      };
+
+      const arcLen = 468;
+      const storeKey = "linkmetr_records_v1";
+      let busy = false;
+
+      function detectAgent() {
+        const ua = navigator.userAgent;
+        if (ua.indexOf("YaBrowser") !== -1) return "Яндекс Браузер";
+        if (ua.indexOf("Edg/") !== -1) return "Microsoft Edge";
+        if (ua.indexOf("Firefox/") !== -1) return "Firefox";
+        if (ua.indexOf("Chrome/") !== -1) return "Chromium / Chrome";
+        return "Веб-клиент";
+      }
+
+      function setGauge(mbps) {
+        const ratio = Math.min(1, Math.log10(1 + mbps * 0.08) / Math.log10(1 + 500 * 0.08));
+        el.arc.style.strokeDashoffset = (arcLen * (1 - ratio)).toFixed(1);
+        el.speed.textContent = mbps.toFixed(1);
+      }
+
+      function drawSpark(samples, color) {
+        if (!samples.length) return;
+        const maxVal = Math.max(50, ...samples) * 1.15;
+        const step = 360 / Math.max(1, samples.length - 1);
+        const pts = samples.map(function (v, idx) {
+          const x = (idx * step).toFixed(1);
+          const y = (78 - (v / maxVal) * 70).toFixed(1);
+          return x + "," + y;
+        });
+        el.line.setAttribute("stroke", color);
+        el.line.setAttribute("points", pts.join(" "));
+      }
+
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(storeKey);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function renderRecords() {
+        const rows = loadRecords();
+        if (!rows.length) {
+          el.logBody.innerHTML = '<tr><td colspan="5" style="color:#8b9bb4">Замеры ещё не выполнялись</td></tr>';
+          return;
+        }
+        el.logBody.innerHTML = rows.map(function (r) {
+          return "<tr><td>" + r.at + "</td><td>" + r.node + "</td><td class='num'>" + r.down + " Мбит/с</td><td class='num'>" + r.up + " Мбит/с</td><td class='num'>" + r.ping + " мс</td></tr>";
+        }).join("");
+      }
+
+      function saveRecord(entry) {
+        const rows = loadRecords();
+        rows.unshift(entry);
+        try {
+          localStorage.setItem(storeKey, JSON.stringify(rows.slice(0, 8)));
+        } catch (e) {}
+        renderRecords();
+      }
+
+      function runStage(durationMs, targetRate, color, onTick) {
+        return new Promise(function (resolve) {
+          const started = performance.now();
+          const series = [];
+          let peak = 0;
+
+          function frame(now) {
+            const p = Math.min(1, (now - started) / durationMs);
+            const ramp = 1 - Math.pow(1 - p, 3);
+            const ripple = Math.sin(now * 0.011) * 0.045 + Math.cos(now * 0.027) * 0.03;
+            const current = Math.max(1.2, targetRate * ramp * (1 + ripple));
+            if (current > peak) peak = current;
+            series.push(current);
+            setGauge(current);
+            drawSpark(series.slice(-45), color);
+            onTick(current, peak);
+            if (p < 1) {
+              requestAnimationFrame(frame);
+            } else {
+              const tail = series.slice(-14);
+              const avg = tail.reduce(function (a, b) { return a + b; }, 0) / tail.length;
+              resolve({ avg: avg, peak: peak });
+            }
+          }
+          requestAnimationFrame(frame);
+        });
+      }
+
+      async function measureChannel() {
+        if (busy) return;
+        busy = true;
+        el.btn.disabled = true;
+        el.btn.textContent = "Идёт измерение…";
+        el.down.textContent = "—";
+        el.up.textContent = "—";
+        el.ping.textContent = "—";
+        el.jitter.textContent = "—";
+        el.health.textContent = "Активный обмен";
+
+        const spec = nodeSpecs[el.node.value];
+        const variance = 0.84 + Math.random() * 0.28;
+
+        el.phase.textContent = "Оценка задержки (RTT)";
+        await new Promise(function (r) { setTimeout(r, 650); });
+        const rtt = Math.max(2, Math.round(spec.baseRtt * (0.85 + Math.random() * 0.35)));
+        const jit = +(0.6 + Math.random() * 2.8).toFixed(1);
+        el.ping.textContent = rtt;
+        el.jitter.textContent = jit;
+
+        el.phase.textContent = "Приём данных";
+        const downRes = await runStage(2900, spec.capDown * variance, "#06b6d4", function (val, pk) {
+          el.down.textContent = val.toFixed(1);
+          el.peak.textContent = "Пик: " + pk.toFixed(1) + " Мбит/с";
+        });
+        el.down.textContent = downRes.avg.toFixed(1);
+
+        el.phase.textContent = "Передача данных";
+        const upRes = await runStage(2500, spec.capUp * variance, "#10b981", function (val, pk) {
+          el.up.textContent = val.toFixed(1);
+          el.peak.textContent = "Пик: " + pk.toFixed(1) + " Мбит/с";
+        });
+        el.up.textContent = upRes.avg.toFixed(1);
+
+        setGauge(downRes.avg);
+        el.phase.textContent = "Замер завершён";
+        el.health.textContent = rtt < 25 ? "Стабильный" : "Умеренный";
+        el.btn.disabled = false;
+        el.btn.textContent = "Повторить проверку";
+        busy = false;
+
+        const now = new Date();
+        const stamp = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        saveRecord({
+          at: stamp,
+          node: spec.label,
+          down: downRes.avg.toFixed(1),
+          up: upRes.avg.toFixed(1),
+          ping: rtt
+        });
+      }
+
+      el.node.addEventListener("change", function () {
+        el.route.textContent = nodeSpecs[el.node.value].host;
+      });
+      el.btn.addEventListener("click", measureChannel);
+      el.clear.addEventListener("click", function () {
+        try { localStorage.removeItem(storeKey); } catch (e) {}
+        renderRecords();
+      });
+
+      el.client.textContent = detectAgent();
+      renderRecords();
+    })();
+  </script>
+</body>
+</html>

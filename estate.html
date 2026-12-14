@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Atlântico | Homes for sale in Lisbon and Porto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230e5a7a'/%3E%3Cpath d='M12 32L32 14l20 18v18H12z' fill='%23fff'/%3E%3Crect x='27' y='36' width='10' height='14' fill='%230e5a7a'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#f3f6f8;color:#12303d;font:16px/1.5 system-ui,"Segoe UI",Arial,sans-serif}
+.re-bar{background:#0e5a7a;color:#fff;padding:14px 5vw;display:flex;justify-content:space-between;align-items:center}
+.re-bar b{font-size:20px}
+.re-find{background:#fff;padding:18px 5vw;display:flex;flex-wrap:wrap;gap:20px;align-items:end;border-bottom:1px solid #d6e0e6}
+.re-find label{display:flex;flex-direction:column;font-size:13px;gap:4px;color:#4b6877}
+.re-find select,.re-find input{padding:9px;border:1px solid #b8c8d0;border-radius:4px;font:inherit}
+.re-find output{font-weight:700;color:#0e5a7a}
+#n{margin-left:auto;color:#4b6877}
+.re-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px;padding:26px 5vw 50px}
+.re-home{background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(14,90,122,.15)}
+.re-home i{display:block;height:150px}
+.re-home div{padding:14px 16px 16px}
+.re-home h3{margin:0 0 2px;font-size:18px}
+.re-home p{margin:0;color:#4b6877;font-size:14px}
+.re-home strong{display:block;margin-top:10px;font-size:21px;color:#0e5a7a}
+.re-end{text-align:center;padding:24px;color:#4b6877;font-size:13px}
+</style></head><body>
+<header class="re-bar"><b>Casa Atlântico</b><span>+351 21 555 01 77</span></header>
+<form class="re-find" onsubmit="return false">
+<label>City<select id="c"><option>All</option><option>Lisbon</option><option>Porto</option></select></label>
+<label>Bedrooms<select id="b"><option value="0">Any</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option></select></label>
+<label>Max price <output id="po"></output><input id="p" type="range" min="150000" max="1200000" step="10000" value="1200000"></label>
+<span id="n"></span></form>
+<main class="re-rows" id="g"></main>
+<footer class="re-end">Casa Atlântico, Mediação Imobiliária Lda. &middot; AMI 12345 &middot; Complaints book &middot; Privacy &middot; Terms</footer>
+<script>
+var H=[["Alfama","Lisbon",2,68,365000,"#c97b4a"],["Príncipe Real","Lisbon",3,112,890000,"#7a9e7e"],["Campo de Ourique","Lisbon",1,45,285000,"#d4b05a"],["Arroios","Lisbon",2,74,420000,"#8aa4c4"],["Cedofeita","Porto",2,81,340000,"#b86b6b"],["Foz do Douro","Porto",4,168,1150000,"#5f8aa3"],["Bonfim","Porto",1,52,195000,"#a58cc2"],["Boavista","Porto",3,121,560000,"#6aa58f"]];
+var f={c:document.getElementById('c'),b:document.getElementById('b'),p:document.getElementById('p')},g=document.getElementById('g');
+var nf=new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+function r(){var m=+f.p.value,k=+f.b.value,c=f.c.value;document.getElementById('po').textContent=nf.format(m);
+ var l=H.filter(function(h){return(c==='All'||h[1]===c)&&h[2]>=k&&h[4]<=m});
+ document.getElementById('n').textContent=l.length+' homes';
+ g.innerHTML=l.map(function(h){return '<article class="re-home"><i style="background:'+h[5]+'"></i><div><h3>'+h[0]+', '+h[1]+'</h3><p>'+h[2]+' bedrooms · '+h[3]+' m²</p><strong>'+nf.format(h[4])+'</strong></div></article>'}).join('')||'<p>No homes match these filters.</p>'}
+for(var k in f)f[k].addEventListener('input',r);r();
+</script></body></html>

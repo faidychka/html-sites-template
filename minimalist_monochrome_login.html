@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход в систему | Minimalist</title>
+    <!-- Embedded SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 8v8'/%3E%3Cpath d='M8 12h8'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 min-h-screen flex items-center justify-center p-4 antialiased">
+
+    <!-- Toast Notification Container -->
+    <div id="toast" class="fixed top-6 right-6 z-50 hidden max-w-sm p-4 rounded-xl text-xs font-medium shadow-xl transition-all duration-300 transform translate-y-[-10px] opacity-0 flex items-center gap-3 border bg-zinc-900 border-zinc-800 text-zinc-100">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <span id="toast-msg"></span>
+    </div>
+
+    <div class="w-full max-w-sm relative z-10 p-8 rounded-2xl bg-white border border-zinc-200 shadow-sm">
+        <div class="mb-8 text-center">
+            <div class="inline-flex p-3 rounded-full bg-zinc-100 text-zinc-900 mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 8v8M8 12h8"/>
+                </svg>
+            </div>
+            <h1 class="text-xl font-semibold tracking-tight text-zinc-900">Вход в кабинет</h1>
+            <p class="text-xs text-zinc-500 mt-1">Введите учетные данные для продолжения</p>
+        </div>
+
+        <form onsubmit="handleAuth(event)" class="space-y-4">
+            <div>
+                <label class="block text-xs font-medium text-zinc-700 mb-1.5">Электронная почта или логин</label>
+                <input type="text" id="login-id" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900 focus:bg-white transition-all text-sm">
+            </div>
+            <div>
+                <div class="flex justify-between items-center mb-1.5">
+                    <label class="block text-xs font-medium text-zinc-700">Пароль</label>
+                    <button type="button" onclick="openForgotModal()" class="text-xs text-zinc-500 hover:text-zinc-900 underline transition-colors">Забыли?</button>
+                </div>
+                <div class="relative">
+                    <input type="password" id="login-pass" required placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900 focus:bg-white transition-all text-sm">
+                    <button type="button" onclick="togglePassVisibility('login-pass')" class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs rounded-lg transition-all transform active:scale-[0.98] cursor-pointer">
+                Войти в аккаунт
+            </button>
+        </form>
+    </div>
+
+    <div id="forgot-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-900/40 backdrop-blur-sm opacity-0 pointer-events-none transition-all duration-200">
+        <div class="w-full max-w-sm p-6 rounded-2xl bg-white border border-zinc-200 shadow-xl relative transform scale-95 transition-all duration-200" id="modal-box">
+            <button onclick="closeForgotModal()" class="absolute top-5 right-5 text-zinc-400 hover:text-zinc-900 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="text-center mb-6">
+                <h3 class="text-base font-semibold text-zinc-900">Восстановление доступа</h3>
+                <p class="text-xs text-zinc-500 mt-1">Инструкции по сбросу пароля будут отправлены на ваш email</p>
+            </div>
+            <form onsubmit="handleRecovery(event)" class="space-y-4">
+                <input type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-lg text-zinc-900 placeholder-zinc-400 focus:outline-none focus:border-zinc-900 focus:bg-white text-sm">
+                <button type="submit" class="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 text-white font-medium text-xs rounded-lg transition-all cursor-pointer">
+                    Отправить ссылку
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            toast.classList.remove('hidden', 'translate-y-[-10px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-10px]', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 4000);
+        }
+
+        function togglePassVisibility(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            showToast('Успешный вход в систему');
+        }
+
+        function openForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+        }
+
+        function closeForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+        }
+
+        function handleRecovery(e) {
+            e.preventDefault();
+            closeForgotModal();
+            showToast('Письмо с инструкциями отправлено');
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('forgot-modal');
+            if (e.target === modal) closeForgotModal();
+        }
+    </script>
+</body>
+</html>

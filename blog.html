@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slow Miles | Notes from long rides across Europe</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ffffff'/%3E%3Ccircle cx='18' cy='42' r='11' fill='none' stroke='%23c8322b' stroke-width='5'/%3E%3Ccircle cx='46' cy='42' r='11' fill='none' stroke='%23c8322b' stroke-width='5'/%3E%3Cpath d='M18 42l10-18h14l4 18M28 24l8 18' fill='none' stroke='%23222' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#fff;color:#1b1b1b;font:19px/1.7 Charter,"Bitstream Charter","Iowan Old Style",Georgia,serif}
+.page{max-width:680px;margin:0 auto;padding:0 20px}
+.mast{padding:54px 0 26px;border-bottom:4px solid #c8322b}
+.mast h1{margin:0;font-size:52px;line-height:1;letter-spacing:-1.5px}
+.mast p{margin:10px 0 0;color:#666;font-size:18px}
+.find{margin:26px 0 8px;display:flex;gap:10px;flex-wrap:wrap;font-family:system-ui,Arial,sans-serif}
+.find input{flex:1 1 220px;padding:10px 14px;border:1px solid #bbb;border-radius:6px;font-size:16px}
+.find input:focus{outline:2px solid #c8322b;border-color:#c8322b}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tags button{font:14px system-ui,Arial,sans-serif;border:0;background:#f0f0f0;padding:6px 12px;border-radius:14px;cursor:pointer}
+.tags button.on{background:#c8322b;color:#fff}
+.entry{padding:28px 0;border-bottom:1px solid #e4e4e4}
+.entry time,.entry .meta{font:14px system-ui,Arial,sans-serif;color:#777}
+.entry h2{margin:6px 0 8px;font-size:27px;line-height:1.25}
+.entry h2 a{color:inherit;text-decoration:none}
+.entry h2 a:hover{color:#c8322b}
+.entry p{margin:0;color:#3a3a3a}
+.none{padding:40px 0;color:#777;font-family:system-ui,Arial,sans-serif}
+.end{padding:32px 0 60px;font:14px system-ui,Arial,sans-serif;color:#777;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.end a{color:#777;margin-left:14px}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast"><h1>Slow Miles</h1><p>Notes on cycling long distances, without hurry, between Lisbon and Tallinn.</p></header>
+<div class="find"><input id="q" type="search" placeholder="Search posts" aria-label="Search posts"></div>
+<div class="tags" id="tg"></div>
+<main id="out"></main>
+<footer class="end"><span>&copy; 2026 Slow Miles</span><span><a href="#">About</a><a href="#">Privacy</a><a href="#">Imprint</a><a href="#">RSS</a></span></footer>
+</div>
+<script>
+(function(){
+var posts=[
+{t:"Crossing the Pyrenees by the Col du Tourmalet",d:"14 September 2026",g:"Routes",m:9,x:"Four days, one rented bike with a broken bell, and a descent into Argelès-Gazost I still think about."},
+{t:"What I pack for three weeks on the road",d:"28 August 2026",g:"Gear",m:6,x:"Fourteen items on the bed, nine in the panniers. A list that has changed every single year."},
+{t:"Night trains with a bicycle: a practical guide",d:"2 August 2026",g:"Travel",m:8,x:"Booking, loading, and the small conversations with conductors from Munich to Venice."},
+{t:"The Danube cycle path, Passau to Vienna",d:"11 July 2026",g:"Routes",m:7,x:"Flat, well signed and full of ferry crossings. A gentle week for anyone starting out."},
+{t:"Eating well on a small budget in Southern Europe",d:"19 June 2026",g:"Food",m:5,x:"Bakeries at eight, a market at noon, and one proper dinner for each three days."},
+{t:"Repairs you can do at the roadside",d:"30 May 2026",g:"Gear",m:10,x:"Punctures, chains and loose spokes. Just the tools you need and nothing more."}
+];
+var q=document.getElementById('q'),out=document.getElementById('out'),tg=document.getElementById('tg'),cur='All';
+var set=['All'];posts.forEach(function(p){if(set.indexOf(p.g)<0)set.push(p.g)});
+set.forEach(function(s){var b=document.createElement('button');b.textContent=s;b.type='button';if(s===cur)b.className='on';
+  b.onclick=function(){cur=s;[].forEach.call(tg.children,function(c){c.className=c.textContent===s?'on':''});paint()};tg.appendChild(b)});
+function paint(){
+  var w=q.value.trim().toLowerCase(),h='';
+  posts.filter(function(p){return(cur==='All'||p.g===cur)&&(p.t+' '+p.x).toLowerCase().indexOf(w)>-1}).forEach(function(p){
+    h+='<article class="entry"><time>'+p.d+'</time><h2><a href="#">'+p.t+'</a></h2><p>'+p.x+'</p><div class="meta">'+p.g+' &middot; '+p.m+' min read</div></article>';
+  });
+  out.innerHTML=h||'<p class="none">Nothing matches your search.</p>';
+}
+q.addEventListener('input',paint);paint();
+})();
+</script>
+</body>
+</html>

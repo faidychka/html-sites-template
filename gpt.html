@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NOVERIQ — Workspace</title>
+<meta name="description" content="NOVERIQ Workspace">
+
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+<rect width='64' height='64' rx='16' fill='%230b0d12'/>
+<path d='M18 43V21h7l14 14V21h7v22h-7L25 29v14z' fill='%23fff'/>
+<circle cx='48' cy='16' r='5' fill='%236d5dfc'/>
+</svg>">
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+    --bg:#08090d;
+    --text:#f4f5f8;
+    --muted:#858a98;
+    --accent:#7064ff;
+}
+
+html,body{
+    margin:0;
+    min-height:100%;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+}
+
+.background:before{
+    content:"";
+    position:absolute;
+    width:700px;
+    height:700px;
+    left:50%;
+    top:35%;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(
+        circle,
+        rgba(112,100,255,.18) 0%,
+        rgba(112,100,255,.07) 28%,
+        transparent 68%
+    );
+    filter:blur(15px);
+}
+
+.grid{
+    position:absolute;
+    inset:0;
+    opacity:.12;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:55px 55px;
+    mask-image:linear-gradient(to bottom,black,transparent 80%);
+}
+
+/* LOGIN */
+
+.login-screen{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+}
+
+.login-box{
+    width:100%;
+    max-width:420px;
+}
+
+.brand{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:11px;
+    margin-bottom:30px;
+}
+
+.logo{
+    width:39px;
+    height:39px;
+    display:grid;
+    place-items:center;
+    border-radius:11px;
+    background:#10121a;
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:
+        0 8px 30px rgba(0,0,0,.3),
+        inset 0 0 20px rgba(112,100,255,.06);
+}
+
+.logo svg{
+    width:22px;
+    height:22px;
+}
+
+.brand-name{
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:-.5px;
+}
+
+.card{
+    background:linear-gradient(
+        145deg,
+        rgba(25,27,37,.94),
+        rgba(13,15,21,.96)
+    );
+    border:1px solid rgba(255,255,255,.075);
+    border-radius:22px;
+    padding:36px;
+    box-shadow:
+        0 35px 90px rgba(0,0,0,.48),
+        inset 0 1px rgba(255,255,255,.035);
+    backdrop-filter:blur(20px);
+}
+
+.card h1{
+    margin:0;
+    font-size:26px;
+    letter-spacing:-.7px;
+}
+
+.subtitle{
+    margin:9px 0 29px;
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.5;
+}
+
+.field{
+    margin-bottom:17px;
+}
+
+.field-label{
+    display:block;
+    margin-bottom:8px;
+    font-size:12px;
+    color:#a9adba;
+    font-weight:600;
+}
+
+.input-wrap{
+    position:relative;
+}
+
+.input{
+    width:100%;
+    height:49px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,.09);
+    outline:none;
+    background:rgba(5,6,9,.54);
+    color:white;
+    padding:0 15px;
+    font-size:14px;
+    transition:.2s;
+}
+
+.input::placeholder{
+    color:#565b68;
+}
+
+.input:focus{
+    border-color:rgba(112,100,255,.75);
+    box-shadow:0 0 0 4px rgba(112,100,255,.09);
+}
+
+.password-toggle{
+    position:absolute;
+    right:12px;
+    top:50%;
+    transform:translateY(-50%);
+    border:0;
+    background:none;
+    color:#777c89;
+    cursor:pointer;
+    padding:6px;
+}
+
+.password-toggle:hover{
+    color:white;
+}
+
+.options{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:4px 0 21px;
+}
+
+.remember{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    color:#777c89;
+    font-size:12px;
+}
+
+.remember input{
+    accent-color:var(--accent);
+}
+
+.forgot{
+    color:#9c96ff;
+    text-decoration:none;
+    font-size:12px;
+    cursor:pointer;
+}
+
+.forgot:hover{
+    color:white;
+}
+
+.login-button{
+    position:relative;
+    width:100%;
+    height:50px;
+    border:0;
+    border-radius:12px;
+    cursor:pointer;
+    color:white;
+    font-size:14px;
+    font-weight:700;
+    background:linear-gradient(135deg,#7064ff,#6255ef);
+    box-shadow:
+        0 12px 30px rgba(112,100,255,.22),
+        inset 0 1px rgba(255,255,255,.18);
+    transition:.2s;
+    overflow:hidden;
+}
+
+.login-button:hover{
+    transform:translateY(-1px);
+    box-shadow:
+        0 15px 35px rgba(112,100,255,.3),
+        inset 0 1px rgba(255,255,255,.2);
+}
+
+.login-button:active{
+    transform:translateY(0);
+}
+
+.login-button.loading{
+    pointer-events:none;
+    opacity:.75;
+}
+
+.spinner{
+    display:none;
+    width:17px;
+    height:17px;
+    border:2px solid rgba(255,255,255,.35);
+    border-top-color:white;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    margin:auto;
+}
+
+.loading .button-text{
+    display:none;
+}
+
+.loading .spinner{
+    display:block;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+.security{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:7px;
+    margin-top:22px;
+    color:#555a67;
+    font-size:11px;
+}
+
+.security-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#54c98b;
+    box-shadow:0 0 8px #54c98b;
+}
+
+.footer{
+    text-align:center;
+    color:#484d59;
+    font-size:11px;
+    margin-top:22px;
+}
+
+.notice{
+    display:none;
+    padding:11px 13px;
+    border-radius:10px;
+    margin-bottom:17px;
+    font-size:12px;
+    line-height:1.4;
+}
+
+.notice.error{
+    display:block;
+    background:rgba(255,102,120,.08);
+    border:1px solid rgba(255,102,120,.18);
+    color:#ff9ca9;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+    display:none;
+    min-height:100vh;
+    position:relative;
+    z-index:2;
+}
+
+.dashboard.active{
+    display:block;
+}
+
+.topbar{
+    height:72px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 32px;
+    border-bottom:1px solid rgba(255,255,255,.055);
+    background:rgba(8,9,13,.72);
+    backdrop-filter:blur(20px);
+}
+
+.top-left{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.small-logo{
+    width:33px;
+    height:33px;
+    border-radius:9px;
+    background:#11131a;
+    display:grid;
+    place-items:center;
+}
+
+.small-logo svg{
+    width:18px;
+}
+
+.dashboard-brand{
+    font-size:15px;
+    font-weight:700;
+}
+
+.workspace{
+    color:#626775;
+    font-size:11px;
+    margin-left:5px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.avatar{
+    width:34px;
+    height:34px;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:linear-gradient(135deg,#7165ff,#b1aaff);
+    color:white;
+    font-size:12px;
+    font-weight:800;
+}
+
+.profile-name{
+    font-size:12px;
+    color:#c5c8d0;
+}
+
+.content{
+    max-width:1120px;
+    margin:auto;
+    padding:55px 28px;
+}
+
+.welcome{
+    margin-bottom:32px;
+}
+
+.eyebrow{
+    color:#7167ff;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    margin-bottom:10px;
+}
+
+.welcome h2{
+    margin:0;
+    font-size:31px;
+    letter-spacing:-1px;
+}
+
+.welcome p{
+    color:#747987;
+    margin-top:9px;
+    font-size:13px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.stat{
+    padding:22px;
+    min-height:130px;
+    border:1px solid rgba(255,255,255,.055);
+    border-radius:16px;
+    background:rgba(16,18,25,.66);
+}
+
+.stat-title{
+    color:#727785;
+    font-size:11px;
+}
+
+.stat-value{
+    font-size:27px;
+    margin-top:16px;
+    font-weight:700;
+    letter-spacing:-.8px;
+}
+
+.stat-change{
+    color:#58c98d;
+    font-size:10px;
+    margin-top:5px;
+}
+
+.activity{
+    margin-top:15px;
+    padding:24px;
+    border:1px solid rgba(255,255,255,.055);
+    border-radius:16px;
+    background:rgba(16,18,25,.66);
+}
+
+.activity-title{
+    font-size:13px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.activity-row{
+    display:flex;
+    justify-content:space-between;
+    padding:13px 0;
+    border-top:1px solid rgba(255,255,255,.045);
+    color:#868b98;
+    font-size:12px;
+}
+
+.status{
+    color:#5bca91;
+}
+
+/* MODAL */
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.68);
+    backdrop-filter:blur(9px);
+}
+
+.modal.open{
+    display:flex;
+}
+
+.modal-card{
+    width:100%;
+    max-width:380px;
+    padding:29px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.08);
+    background:#11131a;
+    box-shadow:0 30px 90px rgba(0,0,0,.6);
+}
+
+.modal-card h3{
+    margin:0 0 8px;
+}
+
+.modal-card p{
+    color:#777c89;
+    font-size:12px;
+    line-height:1.6;
+}
+
+.modal-close{
+    margin-top:16px;
+    width:100%;
+    height:43px;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:10px;
+    background:#191b23;
+    color:#aaa;
+    cursor:pointer;
+}
+
+@media(max-width:650px){
+
+    .card{
+        padding:27px 22px;
+        border-radius:18px;
+    }
+
+    .login-screen{
+        padding:17px;
+    }
+
+    .topbar{
+        padding:0 17px;
+    }
+
+    .workspace,
+    .profile-name{
+        display:none;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .content{
+        padding:38px 18px;
+    }
+
+    .welcome h2{
+        font-size:27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="grid"></div>
+</div>
+
+<main class="login-screen" id="loginScreen">
+
+    <div class="login-box">
+
+        <div class="brand">
+
+            <div class="logo">
+                <svg viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M18 43V21h7l14 14V21h7v22h-7L25 29v14z"
+                        fill="white"/>
+                    <circle cx="48" cy="16" r="5" fill="#7064ff"/>
+                </svg>
+            </div>
+
+            <div class="brand-name">NOVERIQ</div>
+
+        </div>
+
+        <section class="card">
+
+            <h1>С возвращением</h1>
+
+            <div class="subtitle">
+                Войдите в NOVERIQ Workspace, чтобы продолжить работу.
+            </div>
+
+            <div id="notice" class="notice"></div>
+
+            <form id="loginForm">
+
+                <div class="field">
+
+                    <label class="field-label">
+                        Никнейм или Email
+                    </label>
+
+                    <input
+                        id="identity"
+                        class="input"
+                        type="text"
+                        autocomplete="username"
+                        placeholder="Введите никнейм или email"
+                        required
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label class="field-label">
+                        Пароль
+                    </label>
+
+                    <div class="input-wrap">
+
+                        <input
+                            id="password"
+                            class="input"
+                            type="password"
+                            autocomplete="current-password"
+                            placeholder="Введите пароль"
+                            required
+                        >
+
+                        <button
+                            class="password-toggle"
+                            type="button"
+                            id="togglePassword"
+                            aria-label="Показать пароль"
+                        >◉</button>
+
+                    </div>
+
+                </div>
+
+                <div class="options">
+
+                    <label class="remember">
+                        <input type="checkbox">
+                        Запомнить меня
+                    </label>
+
+                    <a class="forgot" id="forgot">
+                        Забыли пароль?
+                    </a>
+
+                </div>
+
+                <button
+                    class="login-button"
+                    id="loginButton"
+                    type="submit"
+                >
+                    <span class="button-text">Продолжить</span>
+                    <span class="spinner"></span>
+                </button>
+
+            </form>
+
+            <div class="security">
+                <span class="security-dot"></span>
+                Защищённое соединение
+            </div>
+
+        </section>
+
+        <div class="footer">
+            NOVERIQ © 2026 · Workspace
+        </div>
+
+    </div>
+
+</main>
+
+
+<section class="dashboard" id="dashboard">
+
+    <header class="topbar">
+
+        <div class="top-left">
+
+            <div class="small-logo">
+                <svg viewBox="0 0 64 64" fill="none">
+                    <path
+                        d="M18 43V21h7l14 14V21h7v22h-7L25 29v14z"
+                        fill="white"/>
+                    <circle cx="48" cy="16" r="5" fill="#7064ff"/>
+                </svg>
+            </div>
+
+            <div class="dashboard-brand">
+                NOVERIQ
+            </div>
+
+            <div class="workspace">
+                / Workspace
+            </div>
+
+        </div>
+
+        <div class="profile">
+
+            <div class="avatar" id="avatar">N</div>
+
+            <div class="profile-name" id="profileName">
+                Guest
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="content">
+
+        <div class="welcome">
+
+            <div class="eyebrow">
+                Workspace online
+            </div>
+
+            <h2 id="welcomeText">
+                Добро пожаловать
+            </h2>
+
+            <p>
+                Последняя синхронизация выполнена только что.
+            </p>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-title">
+                    Активные проекты
+                </div>
+
+                <div class="stat-value">12</div>
+
+                <div class="stat-change">
+                    +2 за неделю
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-title">
+                    Выполнено задач
+                </div>
+
+                <div class="stat-value">184</div>
+
+                <div class="stat-change">
+                    +18.4%
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-title">
+                    Workspace status
+                </div>
+
+                <div class="stat-value">
+                    Online
+                </div>
+
+                <div class="stat-change">
+                    Все системы работают
+                </div>
+            </div>
+
+        </div>
+
+        <div class="activity">
+
+            <div class="activity-title">
+                Последняя активность
+            </div>
+
+            <div class="activity-row">
+                <span>Workspace initialized</span>
+                <span class="status">Completed</span>
+            </div>
+
+            <div class="activity-row">
+                <span>Session established</span>
+                <span class="status">Active</span>
+            </div>
+
+            <div class="activity-row">
+                <span>Data synchronization</span>
+                <span class="status">Synced</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="modal" id="modal">
+
+    <div class="modal-card">
+
+        <h3>Восстановление доступа</h3>
+
+        <p>
+            Укажите данные, связанные с вашей учётной записью,
+            чтобы восстановить доступ.
+        </p>
+
+        <button class="modal-close" id="modalClose">
+            Закрыть
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const loginScreen = document.getElementById("loginScreen");
+const dashboard = document.getElementById("dashboard");
+
+const identity = document.getElementById("identity");
+const password = document.getElementById("password");
+
+const loginButton = document.getElementById("loginButton");
+const notice = document.getElementById("notice");
+
+const togglePassword =
+    document.getElementById("togglePassword");
+
+const forgot =
+    document.getElementById("forgot");
+
+const modal =
+    document.getElementById("modal");
+
+const modalClose =
+    document.getElementById("modalClose");
+
+const profileName =
+    document.getElementById("profileName");
+
+const welcomeText =
+    document.getElementById("welcomeText");
+
+const avatar =
+    document.getElementById("avatar");
+
+
+togglePassword.addEventListener("click", () => {
+
+    password.type =
+        password.type === "password"
+            ? "text"
+            : "password";
+
+});
+
+
+loginForm.addEventListener("submit", (event) => {
+
+    event.preventDefault();
+
+    const name = identity.value.trim();
+
+    if (!name || !password.value) {
+
+        notice.className = "notice error";
+
+        notice.textContent =
+            "Заполните никнейм или email и пароль.";
+
+        return;
+    }
+
+    notice.className = "notice";
+
+    loginButton.classList.add("loading");
+
+    setTimeout(() => {
+
+        const displayName =
+            name.includes("@")
+                ? name.split("@")[0]
+                : name;
+
+        const cleanName =
+            displayName.substring(0,24);
+
+        profileName.textContent = cleanName;
+
+        welcomeText.textContent =
+            "Добро пожаловать, " + cleanName;
+
+        avatar.textContent =
+            cleanName.charAt(0).toUpperCase();
+
+        loginScreen.style.display = "none";
+
+        dashboard.classList.add("active");
+
+        loginButton.classList.remove("loading");
+
+        password.value = "";
+
+    },900);
+
+});
+
+
+forgot.addEventListener("click", (event) => {
+
+    event.preventDefault();
+
+    modal.classList.add("open");
+
+});
+
+
+modalClose.addEventListener("click", () => {
+
+    modal.classList.remove("open");
+
+});
+
+
+modal.addEventListener("click", (event) => {
+
+    if(event.target === modal){
+        modal.classList.remove("open");
+    }
+
+});
+</script>
+
+</body>
+</html>

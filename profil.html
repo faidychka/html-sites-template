@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Андрей Левин — веб-разработчик</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23e8e4ff'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='%23463bb5'%3EАЛ%3C/text%3E%3C/svg%3E">
+<style>
+:root{--w:#fbfbfd;--ink:#1d1d2b;--mute:#6b6b80;--violet:#463bb5;--tint:#eeecff}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--ink);font:17px/1.65 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 22px}
+.menu{position:sticky;top:0;background:rgba(251,251,253,.92);backdrop-filter:blur(6px);border-bottom:1px solid #ececf3}
+.menu .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
+.menu strong{font-size:16px}
+.menu ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:15px}
+.menu a{color:var(--mute);text-decoration:none}
+.menu a:hover,.menu a:focus-visible{color:var(--violet)}
+.intro{padding:72px 0 40px}
+.intro .badge{width:84px;height:84px;border-radius:50%;background:var(--tint);color:var(--violet);display:grid;place-items:center;font-size:30px;font-weight:700;margin-bottom:22px}
+.intro h1{font-size:40px;line-height:1.15;margin:0 0 14px}
+.intro p{color:var(--mute);margin:0;max-width:34em}
+section{padding:34px 0;border-top:1px solid #ececf3}
+section h2{font-size:22px;margin:0 0 16px}
+.skills{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.skills li{background:var(--tint);color:var(--violet);padding:5px 14px;border-radius:20px;font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:110px 1fr;gap:6px 18px}
+dt{color:var(--mute)}
+dd{margin:0}
+dd small{display:block;color:var(--mute);font-size:15px}
+.contacts a{color:var(--violet)}
+.contacts p{margin:0 0 6px}
+footer{padding:28px 0 44px;color:var(--mute);font-size:14px}
+@media (max-width:520px){.menu ul{gap:12px}.intro h1{font-size:32px}dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="menu"><div class="wrap"><strong>А. Левин</strong>
+<ul><li><a href="#o-sebe">Обо мне</a></li><li><a href="#opyt">Опыт</a></li><li><a href="#kontakty">Контакты</a></li></ul></div></nav>
+<main class="wrap">
+<header class="intro" id="o-sebe">
+<div class="badge">АЛ</div>
+<h1>Андрей Левин</h1>
+<p>Веб-разработчик. Делаю сайты и небольшие сервисы для бизнеса: от лендингов до личных кабинетов. Живу в Казани, работаю удалённо.</p>
+</header>
+<section>
+<h2>Чем занимаюсь</h2>
+<ul class="skills"><li>HTML и CSS</li><li>JavaScript</li><li>Python</li><li>Базы данных</li><li>Настройка серверов</li><li>Интеграции с API</li></ul>
+</section>
+<section id="opyt">
+<h2>Опыт работы</h2>
+<dl>
+<dt>2021 — н.в.</dt><dd>Фриланс<small>Сайты и сервисы для малого бизнеса</small></dd>
+<dt>2018 — 2021</dt><dd>Студия «Контур»<small>Разработчик интерфейсов</small></dd>
+<dt>2014 — 2018</dt><dd>КФУ, Казань<small>Прикладная информатика</small></dd>
+</dl>
+</section>
+<section id="kontakty" class="contacts">
+<h2>Связаться</h2>
+<p>Почта: <a href="mailto:mail@example.org">mail@example.org</a></p>
+<p>Телеграм: <a href="#">@levin_dev</a></p>
+<p>Отвечаю в течение рабочего дня.</p>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Андрей Левин</div></footer>
+</body>
+</html>

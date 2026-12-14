@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru-RU" data-store="kedr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Мастерская «Кедр» — Каталог света и предметов интерьера</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%239a4a24'/%3E%3Cpath d='M16 26h16l-3-12H19z' fill='%23faf6f0'/%3E%3Crect x='22.5' y='26' width='3' height='9' fill='%23faf6f0'/%3E%3Crect x='17' y='35' width='14' height='3' rx='1.5' fill='%23faf6f0'/%3E%3C/svg%3E" />
+    <style>
+        :root { --clr-paper: #f9f6f1; --clr-card: #ffffff; --clr-ink: #221f1b; --clr-sub: #6d655b; --clr-accent: #9a4a24; --clr-accent-hover: #7c3a1b; --clr-border: #e5ded3; --serif-face: Georgia, "Times New Roman", serif; --sans-face: "Segoe UI", Tahoma, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background-color: var(--clr-paper); color: var(--clr-ink); font-family: var(--sans-face); }
+        .shop-header { position: sticky; top: 0; z-index: 20; background: rgba(249, 246, 241, 0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--clr-border); }
+        .shop-header-inner { max-width: 1180px; margin: 0 auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .shop-logo { font-family: var(--serif-face); font-size: 24px; letter-spacing: 0.02em; text-decoration: none; color: var(--clr-ink); }
+        .shop-search { flex: 1; max-width: 380px; }
+        .shop-search input { width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--clr-border); background: var(--clr-card); font-size: 14px; color: var(--clr-ink); }
+        .shop-cart-trigger { border: 1px solid var(--clr-ink); background: var(--clr-ink); color: #fff; border-radius: 8px; padding: 10px 18px; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .shop-cart-badge { background: var(--clr-accent); color: #fff; border-radius: 999px; min-width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; padding: 0 6px; }
+        .shop-hero { max-width: 1180px; margin: 28px auto 0; padding: 0 24px; }
+        .shop-hero-banner { background: linear-gradient(120deg, #ede5d8 0%, #f5efe6 60%, #e4d6c4 100%); border: 1px solid var(--clr-border); border-radius: 16px; padding: 36px 40px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+        .shop-hero-banner h1 { margin: 0 0 10px; font-family: var(--serif-face); font-size: 34px; font-weight: 400; line-height: 1.2; }
+        .shop-hero-banner p { margin: 0; color: var(--clr-sub); max-width: 540px; font-size: 15px; }
+        .shop-delivery-note { background: rgba(255, 255, 255, 0.78); border: 1px solid var(--clr-border); border-radius: 12px; padding: 14px 18px; font-size: 13px; color: var(--clr-sub); }
+        .shop-delivery-note strong { display: block; color: var(--clr-ink); margin-bottom: 4px; }
+        .shop-main { max-width: 1180px; margin: 26px auto 64px; padding: 0 24px; }
+        .shop-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+        .shop-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        .shop-pill { border: 1px solid var(--clr-border); background: var(--clr-card); color: var(--clr-ink); padding: 8px 16px; border-radius: 999px; font-size: 14px; cursor: pointer; }
+        .shop-pill[aria-pressed="true"] { background: var(--clr-accent); border-color: var(--clr-accent); color: #fff; }
+        .shop-sort select { padding: 8px 12px; border-radius: 8px; border: 1px solid var(--clr-border); background: var(--clr-card); font-size: 14px; color: var(--clr-ink); }
+        .shop-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+        .product-tile { background: var(--clr-card); border: 1px solid var(--clr-border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+        .product-tile:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(34, 31, 27, 0.08); }
+        .product-art { height: 196px; background: #f3eee6; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .product-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+        .product-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--clr-sub); }
+        .product-title { margin: 6px 0 6px; font-family: var(--serif-face); font-size: 18px; font-weight: 400; }
+        .product-meta { font-size: 13px; color: var(--clr-sub); margin-bottom: 14px; }
+        .product-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .product-price { font-size: 17px; font-weight: 700; }
+        .product-add { border: 0; background: var(--clr-accent); color: #fff; border-radius: 8px; padding: 8px 14px; font-size: 13px; cursor: pointer; }
+        .product-add:hover { background: var(--clr-accent-hover); }
+        .shop-footer { border-top: 1px solid var(--clr-border); background: #f1ece3; padding: 28px 24px; font-size: 13px; color: var(--clr-sub); }
+        .shop-footer-inner { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+        .drawer-backdrop { position: fixed; inset: 0; background: rgba(34, 31, 27, 0.42); display: none; justify-content: flex-end; z-index: 50; }
+        .drawer-backdrop.open { display: flex; }
+        .drawer-panel { width: 100%; max-width: 400px; background: var(--clr-card); height: 100%; display: flex; flex-direction: column; padding: 22px; box-sizing: border-box; }
+        .drawer-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--clr-border); padding-bottom: 14px; }
+        .drawer-head h2 { margin: 0; font-family: var(--serif-face); font-size: 22px; font-weight: 400; }
+        .drawer-close { border: 0; background: transparent; font-size: 24px; cursor: pointer; color: var(--clr-ink); }
+        .drawer-items { flex: 1; overflow-y: auto; padding: 16px 0; }
+        .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--clr-border); }
+        .cart-qty { display: flex; align-items: center; gap: 8px; }
+        .cart-qty button { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--clr-border); background: var(--clr-paper); cursor: pointer; }
+        .drawer-foot { border-top: 1px solid var(--clr-border); padding-top: 16px; }
+        .drawer-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+        .checkout-btn { width: 100%; border: 0; border-radius: 10px; padding: 13px; background: var(--clr-ink); color: #fff; font-size: 15px; cursor: pointer; }
+        .order-msg { margin-top: 10px; font-size: 13px; color: #266a3d; min-height: 18px; }
+        @media (max-width: 1024px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .shop-grid { grid-template-columns: 1fr; } .shop-header-inner { flex-wrap: wrap; } .shop-search { order: 3; max-width: none; flex-basis: 100%; } }
+    </style>
+</head>
+<body>
+    <header class="shop-header">
+        <div class="shop-header-inner">
+            <a class="shop-logo" href="#catalog">Кедр · Мастерская</a>
+            <div class="shop-search">
+                <input id="searchBox" type="search" placeholder="Поиск по каталогу: лампа, ваза, дуб…">
+            </div>
+            <button id="openCart" class="shop-cart-trigger" type="button">
+                <span>Корзина</span>
+                <span id="cartCount" class="shop-cart-badge">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="shop-hero">
+        <div class="shop-hero-banner">
+            <div>
+                <h1>Свет, керамика и массив дерева для живых интерьеров</h1>
+                <p>Небольшие серии изделий из шамотной глины, тонированного ясеня и льняных абажуров. Отгрузка со склада в Москве в течение двух рабочих дней.</p>
+            </div>
+            <div class="shop-delivery-note">
+                <strong>Шоурум и самовывоз</strong>
+                ул. Большая Новодмитровская, 36, стр. 2<br>
+                Ежедневно с 11:00 до 20:00
+            </div>
+        </div>
+    </section>
+
+    <main id="catalog" class="shop-main">
+        <div class="shop-toolbar">
+            <div class="shop-pills" id="categoryBar">
+                <button class="shop-pill" data-cat="all" aria-pressed="true" type="button">Все изделия</button>
+                <button class="shop-pill" data-cat="Свет" aria-pressed="false" type="button">Свет</button>
+                <button class="shop-pill" data-cat="Керамика" aria-pressed="false" type="button">Керамика</button>
+                <button class="shop-pill" data-cat="Дерево" aria-pressed="false" type="button">Дерево</button>
+                <button class="shop-pill" data-cat="Текстиль" aria-pressed="false" type="button">Текстиль</button>
+            </div>
+            <div class="shop-sort">
+                <select id="sortOrder" aria-label="Сортировка">
+                    <option value="featured">По умолчанию</option>
+                    <option value="asc">Сначала дешевле</option>
+                    <option value="desc">Сначала дороже</option>
+                </select>
+            </div>
+        </div>
+        <div id="catalogGrid" class="shop-grid"></div>
+    </main>
+
+    <footer class="shop-footer">
+        <div class="shop-footer-inner">
+            <span>© 2026 Мастерская «Кедр». ИНН 7715482910</span>
+            <span>Доставка по России: СДЭК, Деловые Линии · Почта: order@kedr-home.ru</span>
+        </div>
+    </footer>
+
+    <div id="cartDrawer" class="drawer-backdrop" aria-hidden="true">
+        <aside class="drawer-panel">
+            <div class="drawer-head">
+                <h2>Ваш заказ</h2>
+                <button id="closeCart" class="drawer-close" type="button" aria-label="Закрыть">&times;</button>
+            </div>
+            <div id="cartItems" class="drawer-items"></div>
+            <div class="drawer-foot">
+                <div class="drawer-total">
+                    <span>Итого</span>
+                    <span id="cartTotal">0 ₽</span>
+                </div>
+                <button id="submitOrder" class="checkout-btn" type="button">Оформить заявку</button>
+                <div id="orderStatus" class="order-msg"></div>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const inventory = [
+            { id: "kd-101", name: "Лампа настольная «Ольха»", category: "Свет", spec: "Лён, точёный ясень · 42 см", price: 11800, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><polygon points='34,54 86,54 74,22 46,22' fill='#e8dcc9' stroke='#9a4a24' stroke-width='2'/><rect x='56' y='54' width='8' height='36' fill='#7c5333'/><ellipse cx='60' cy='92' rx='22' ry='6' fill='#5c3d24'/></svg>" },
+            { id: "kd-102", name: "Ваза шамотная «Дюна»", category: "Керамика", spec: "Матовая глазурь · 28 см", price: 5400, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><path d='M48 26h24l-4 14c12 10 16 24 12 42-3 10-10 14-20 14s-17-4-20-14c-4-18 0-32 12-42z' fill='#d6b798' stroke='#7c4b2b' stroke-width='2'/></svg>" },
+            { id: "kd-103", name: "Подвес «Купол 32»", category: "Свет", spec: "Матовый алюминий, E27 · 32 см", price: 14900, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><line x1='60' y1='12' x2='60' y2='44' stroke='#221f1b' stroke-width='2.5'/><path d='M26 78c0-20 15-34 34-34s34 14 34 34z' fill='#38342e'/><circle cx='60' cy='79' r='7' fill='#f6d48a'/></svg>" },
+            { id: "kd-104", name: "Полка настенная «Брус»", category: "Дерево", spec: "Массив дуба, масло · 80×20 см", price: 7900, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><rect x='16' y='52' width='88' height='14' rx='2' fill='#9c7148' stroke='#5e4026' stroke-width='2'/><rect x='26' y='66' width='8' height='18' fill='#221f1b'/><rect x='86' y='66' width='8' height='18' fill='#221f1b'/></svg>" },
+            { id: "kd-105", name: "Кувшин «Тихий берег»", category: "Керамика", spec: "Обжиг 1220 °C · 1,4 л", price: 4200, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><path d='M44 30h28l-2 16c9 9 11 26 6 44H40c-5-18-3-35 6-44z' fill='#cfd4cc' stroke='#5d665a' stroke-width='2'/><path d='M71 44c14 0 16 24 4 30' fill='none' stroke='#5d665a' stroke-width='4' stroke-linecap='round'/></svg>" },
+            { id: "kd-106", name: "Плед льняной «Север»", category: "Текстиль", spec: "Умягчённый лён 100% · 140×200", price: 8600, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><rect x='24' y='34' width='72' height='52' rx='6' fill='#dfd5c5' stroke='#8a7964' stroke-width='2'/><line x1='24' y1='52' x2='96' y2='52' stroke='#9a4a24' stroke-width='2' stroke-dasharray='5 4'/><line x1='24' y1='68' x2='96' y2='68' stroke='#8a7964' stroke-width='1.5'/></svg>" },
+            { id: "kd-107", name: "Табурет «Стык»", category: "Дерево", spec: "Ясень натуральный · 46 см", price: 13200, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><rect x='28' y='34' width='64' height='10' rx='3' fill='#b68c5e' stroke='#694a29' stroke-width='2'/><line x1='38' y1='44' x2='30' y2='94' stroke='#694a29' stroke-width='6' stroke-linecap='round'/><line x1='82' y1='44' x2='90' y2='94' stroke='#694a29' stroke-width='6' stroke-linecap='round'/><line x1='35' y1='72' x2='85' y2='72' stroke='#694a29' stroke-width='4'/></svg>" },
+            { id: "kd-108", name: "Бра латунное «Луч»", category: "Свет", spec: "Шлифованная латунь, 2700K", price: 9700, svg: "<svg width='120' height='120' viewBox='0 0 120 120'><circle cx='44' cy='60' r='16' fill='#c8a45d' stroke='#7a6029' stroke-width='2'/><rect x='58' y='56' width='22' height='8' fill='#7a6029'/><circle cx='86' cy='60' r='11' fill='#fff4d2' stroke='#c8a45d' stroke-width='2'/></svg>" }
+        ];
+
+        const shopState = { category: "all", query: "", sort: "featured", bag: new Map() };
+        const formatRub = (val) => val.toLocaleString("ru-RU") + " ₽";
+
+        function paintCatalog() {
+            const q = shopState.query.trim().toLowerCase();
+            const list = inventory.filter((item) => (shopState.category === "all" || item.category === shopState.category) && (!q || item.name.toLowerCase().includes(q) || item.spec.toLowerCase().includes(q)));
+            if (shopState.sort === "asc") list.sort((a, b) => a.price - b.price);
+            if (shopState.sort === "desc") list.sort((a, b) => b.price - a.price);
+
+            const grid = document.getElementById("catalogGrid");
+            if (!list.length) { grid.innerHTML = "<p style='color:#6d655b'>По вашему запросу ничего не найдено.</p>"; return; }
+
+            grid.innerHTML = list.map((item) => `<article class="product-tile"><div class="product-art">${item.svg}</div><div class="product-body"><span class="product-cat">${item.category}</span><h3 class="product-title">${item.name}</h3><div class="product-meta">${item.spec}</div><div class="product-bottom"><span class="product-price">${formatRub(item.price)}</span><button class="product-add" data-add="${item.id}" type="button">В корзину</button></div></div></article>`).join("");
+        }
+
+        function paintBag() {
+            const box = document.getElementById("cartItems");
+            let count = 0, total = 0;
+            const rows = [];
+            shopState.bag.forEach((qty, id) => {
+                const item = inventory.find((x) => x.id === id);
+                if (!item) return;
+                count += qty;
+                total += item.price * qty;
+                rows.push(`<div class="cart-row"><div><div style="font-weight:600;font-size:14px">${item.name}</div><div style="font-size:13px;color:#6d655b">${formatRub(item.price)}</div></div><div class="cart-qty"><button data-dec="${id}" type="button">−</button><span>${qty}</span><button data-inc="${id}" type="button">+</button></div></div>`);
+            });
+            document.getElementById("cartCount").textContent = String(count);
+            document.getElementById("cartTotal").textContent = formatRub(total);
+            box.innerHTML = rows.length ? rows.join("") : "<p style='color:#6d655b'>Корзина пока пуста.</p>";
+        }
+
+        document.getElementById("categoryBar").addEventListener("click", (ev) => {
+            const pill = ev.target.closest(".shop-pill");
+            if (!pill) return;
+            shopState.category = pill.dataset.cat;
+            document.querySelectorAll(".shop-pill").forEach((el) => el.setAttribute("aria-pressed", String(el === pill)));
+            paintCatalog();
+        });
+
+        document.getElementById("searchBox").addEventListener("input", (ev) => { shopState.query = ev.target.value; paintCatalog(); });
+        document.getElementById("sortOrder").addEventListener("change", (ev) => { shopState.sort = ev.target.value; paintCatalog(); });
+
+        document.getElementById("catalogGrid").addEventListener("click", (ev) => {
+            const addBtn = ev.target.closest("[data-add]");
+            if (!addBtn) return;
+            const id = addBtn.dataset.add;
+            shopState.bag.set(id, (shopState.bag.get(id) || 0) + 1);
+            paintBag();
+            addBtn.textContent = "Добавлено";
+            setTimeout(() => { addBtn.textContent = "В корзину"; }, 700);
+        });
+
+        const drawer = document.getElementById("cartDrawer");
+        document.getElementById("openCart").addEventListener("click", () => { drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); });
+        const hideCart = () => { drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); };
+        document.getElementById("closeCart").addEventListener("click", hideCart);
+        drawer.addEventListener("click", (ev) => { if (ev.target === drawer) hideCart(); });
+
+        document.getElementById("cartItems").addEventListener("click", (ev) => {
+            const inc = ev.target.closest("[data-inc]"), dec = ev.target.closest("[data-dec]");
+            if (inc) { const id = inc.dataset.inc; shopState.bag.set(id, (shopState.bag.get(id) || 0) + 1); paintBag(); }
+            else if (dec) { const id = dec.dataset.dec; const next = (shopState.bag.get(id) || 0) - 1; if (next <= 0) shopState.bag.delete(id); else shopState.bag.set(id, next); paintBag(); }
+        });
+
+        document.getElementById("submitOrder").addEventListener("click", () => {
+            const status = document.getElementById("orderStatus");
+            if (!shopState.bag.size) { status.textContent = "Добавьте хотя бы один товар в корзину."; return; }
+            const orderId = Math.floor(1000 + Math.random() * 9000);
+            shopState.bag.clear();
+            paintBag();
+            status.textContent = "Заявка №" + orderId + " принята. Менеджер свяжется для подтверждения доставки.";
+        });
+
+        paintCatalog();
+        paintBag();
+    </script>
+</body>
+</html>

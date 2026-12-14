@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка скорости интернета</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101c2e'/%3E%3Cpath d='M12 44a22 22 0 1 1 40 0' fill='none' stroke='%2338e0b0' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 40l12-16' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='40' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0b1422;--panel:#13213a;--line:#223556;--ink:#e8eef9;--dim:#8396b8;--acc:#38e0b0}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--line)}
+.top b{font-size:19px;letter-spacing:.3px}
+.top span{color:var(--dim);font-size:14px}
+main{flex:1;display:grid;place-items:center;padding:32px 16px}
+.gauge{width:min(440px,100%);text-align:center}
+.dial{position:relative;width:300px;height:300px;margin:0 auto 24px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p,0)*1%),var(--panel) 0);display:grid;place-items:center;transition:background .3s}
+.dial::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--bg)}
+.dial div{position:relative}
+#val{font-size:68px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#unit{color:var(--dim);margin-top:6px}
+#go{background:var(--acc);color:#04261c;border:0;padding:14px 56px;border-radius:40px;font-size:17px;font-weight:700;cursor:pointer}
+#go:disabled{opacity:.55;cursor:default}
+#go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.stats div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 8px}
+.stats small{display:block;color:var(--dim);font-size:13px}
+.stats strong{font-size:22px;font-variant-numeric:tabular-nums}
+#msg{height:22px;margin-top:18px;color:var(--dim);font-size:14px}
+footer{padding:16px;text-align:center;color:var(--dim);font-size:13px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.dial{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><b>Скорость сети</b><span id="ip">Измерение с вашего устройства</span></header>
+<main>
+<section class="gauge">
+<div class="dial" id="dial"><div><div id="val">0</div><div id="unit">Мбит/с</div></div></div>
+<button id="go" type="button">Начать</button>
+<div id="msg"></div>
+<div class="stats">
+<div><small>Задержка</small><strong id="s-ping">—</strong></div>
+<div><small>Загрузка</small><strong id="s-down">—</strong></div>
+<div><small>Отправка</small><strong id="s-up">—</strong></div>
+</div>
+</section>
+</main>
+<footer>Результаты зависят от загруженности канала и устройства</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var btn=$('go'),val=$('val'),dial=$('dial'),msg=$('msg');
+function show(n,max){val.textContent=n.toFixed(n<10?2:1);dial.style.setProperty('--p',Math.min(100,n/max*100))}
+function url(){return location.pathname+'?t='+Date.now()+Math.random()}
+async function ping(){
+  var a=[];
+  for(var i=0;i<6;i++){var t=performance.now();await fetch(url(),{method:'HEAD',cache:'no-store'});a.push(performance.now()-t)}
+  a.sort(function(x,y){return x-y});
+  return a[Math.floor(a.length/2)];
+}
+async function down(){
+  var bytes=0,t0=performance.now(),end=t0+6000;
+  while(performance.now()<end){
+    var r=await fetch(url(),{cache:'no-store'});
+    var b=await r.arrayBuffer();bytes+=b.byteLength;
+    var mbit=bytes*8/1e6/((performance.now()-t0)/1000);
+    show(mbit,200);
+  }
+  return bytes*8/1e6/((performance.now()-t0)/1000);
+}
+async function up(){
+  var blob=new Blob([new Uint8Array(262144)]),sent=0,t0=performance.now(),end=t0+5000;
+  while(performance.now()<end){
+    try{await fetch(url(),{method:'POST',body:blob,cache:'no-store'})}catch(e){}
+    sent+=blob.size;
+    show(sent*8/1e6/((performance.now()-t0)/1000),100);
+  }
+  return sent*8/1e6/((performance.now()-t0)/1000);
+}
+btn.addEventListener('click',async function(){
+  btn.disabled=true;btn.textContent='Идёт проверка';
+  try{
+    msg.textContent='Проверяем задержку';
+    var p=await ping();$('s-ping').textContent=Math.round(p)+' мс';
+    msg.textContent='Проверяем скорость загрузки';
+    var d=await down();$('s-down').textContent=d.toFixed(1);
+    msg.textContent='Проверяем скорость отправки';
+    var u=await up();$('s-up').textContent=u.toFixed(1);
+    show(d,200);msg.textContent='Готово';
+  }catch(e){msg.textContent='Не удалось завершить проверку, повторите позже'}
+  btn.disabled=false;btn.textContent='Повторить';
+});
+})();
+</script>
+</body>
+</html>

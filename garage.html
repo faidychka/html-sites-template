@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Van Dijk Autoservice | Car repair and MOT in Utrecht</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23ff6a13'/%3E%3Cpath d='M14 42l6-14h24l6 14v8h-8v-4H22v4h-8z' fill='%23111'/%3E%3Ccircle cx='23' cy='40' r='3' fill='%23ff6a13'/%3E%3Ccircle cx='41' cy='40' r='3' fill='%23ff6a13'/%3E%3C/svg%3E">
+<style>
+:root{--or:#ff6a13;--bk:#111;--gy:#f1f1f1;--tx:#222}
+*{box-sizing:border-box}
+body{margin:0;color:var(--tx);font:16px/1.55 "Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{background:var(--bk);color:#fff}
+header div{max-width:1040px;margin:0 auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header b{font-size:21px;letter-spacing:.5px}
+header b em{color:var(--or);font-style:normal}
+header a.call{background:var(--or);color:#000;text-decoration:none;padding:9px 18px;font-weight:700;border-radius:3px}
+.lead{background:var(--bk) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 40L40 0' stroke='%23222' stroke-width='2'/%3E%3C/svg%3E");color:#fff;padding:70px 20px 80px}
+.lead div{max-width:1040px;margin:0 auto}
+.lead h1{font-size:clamp(34px,6vw,60px);line-height:1.05;margin:0 0 16px;max-width:12em}
+.lead p{max-width:34em;font-size:19px;color:#ddd;margin:0 0 26px}
+.lead a{display:inline-block;background:var(--or);color:#000;font-weight:700;padding:13px 26px;text-decoration:none;border-radius:3px}
+.sec{max-width:1040px;margin:0 auto;padding:54px 20px}
+.sec h2{font-size:28px;margin:0 0 24px;border-left:6px solid var(--or);padding-left:14px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.svc article{background:var(--gy);padding:20px;border-radius:4px}
+.svc h3{margin:0 0 6px;font-size:18px}
+.svc p{margin:0 0 12px;color:#555;font-size:15px}
+.svc strong{color:#b34100}
+.vat{margin-top:14px;font-size:14px;color:#666}
+.book{background:var(--gy)}
+.book form{max-width:1040px;margin:0 auto;padding:0 20px 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.book h2{max-width:1040px;margin:0 auto;padding:54px 20px 24px;font-size:28px}
+.book label{display:flex;flex-direction:column;font-weight:700;font-size:14px;gap:6px}
+.book input,.book select{padding:11px;border:1px solid #bbb;border-radius:3px;font:inherit;background:#fff}
+.book input:focus,.book select:focus{outline:3px solid var(--or);outline-offset:0}
+.book button{grid-column:1/-1;justify-self:start;background:var(--bk);color:#fff;border:0;padding:13px 30px;font:700 16px inherit;cursor:pointer;border-radius:3px}
+#done{grid-column:1/-1;display:none;background:#e5f6e8;border:1px solid #8cc99a;padding:14px;border-radius:3px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:30px}
+.info h3{margin:0 0 8px}
+.info p{margin:0}
+footer{background:var(--bk);color:#aaa;text-align:center;padding:22px;font-size:14px}
+footer a{color:#aaa;margin:0 8px}
+#note{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:3px solid var(--or);padding:12px 18px;display:none;justify-content:center;gap:16px;align-items:center;font-size:14px;z-index:5}
+#note button{background:var(--bk);color:#fff;border:0;padding:8px 16px;cursor:pointer;border-radius:3px}
+</style>
+</head>
+<body>
+<header><div><b>VAN DIJK <em>AUTOSERVICE</em></b><a class="call" href="tel:+31305550188">Call +31 30 555 01 88</a></div></header>
+<section class="lead"><div>
+<h1>Honest car repair in Utrecht since 1994</h1>
+<p>Servicing, MOT inspections, brakes, tyres and air conditioning for all makes. A fixed quote before we start, and your old parts returned on request.</p>
+<a href="#book">Book an appointment</a></div></section>
+<section class="sec"><h2>Services and prices</h2>
+<div class="svc" id="svc"></div>
+<p class="vat">Prices include 21% VAT and are valid for standard passenger cars. Parts are charged separately.</p></section>
+<div class="book" id="book">
+<h2>Book an appointment</h2>
+<form id="frm">
+<label>Your name<input name="n" required autocomplete="name"></label>
+<label>Licence plate<input name="p" required placeholder="e.g. GX-123-K" maxlength="10"></label>
+<label>E-mail<input name="m" type="email" required autocomplete="email"></label>
+<label>Service<select name="s" id="sel"></select></label>
+<label>Preferred date<input name="d" type="date" id="day" required></label>
+<button type="submit">Send request</button>
+<div id="done" role="status"></div>
+</form></div>
+<section class="sec"><div class="info">
+<div><h3>Address</h3><p>Industrieweg 12<br>3542 AB Utrecht<br>The Netherlands</p></div>
+<div><h3>Opening hours</h3><p>Monday to Friday 08:00 – 17:30<br>Saturday 09:00 – 13:00<br>Sunday closed</p></div>
+<div><h3>Contact</h3><p>+31 30 555 01 88<br>service@vandijk-autoservice.nl<br>KvK 12345678 &middot; VAT NL001234567B01</p></div>
+</div></section>
+<footer><a href="#">General terms</a><a href="#">Privacy statement</a><a href="#">Complaints</a></footer>
+<div id="note" role="dialog" aria-label="Cookies"><span>We only use functional cookies to keep this site working.</span><button type="button" id="gotit">OK</button></div>
+<script>
+(function(){
+var s=[["Small service","Oil and filter change, fluid check, 25-point inspection.",189],["Major service","Includes air, fuel and cabin filters and spark plugs.",329],["MOT inspection (APK)","Full roadworthiness test with a printed report.",59],["Brake pads, front axle","Fitting and test drive. Discs priced on inspection.",149],["Air conditioning service","Refrigerant refill, leak check and cabin sanitising.",119],["Tyre change, four wheels","Fitting, balancing and storage of the second set.",65]];
+var g=document.getElementById('svc'),o=document.getElementById('sel');
+s.forEach(function(x){
+  var a=document.createElement('article');
+  a.innerHTML='<h3>'+x[0]+'</h3><p>'+x[1]+'</p><strong>from € '+x[2]+'</strong>';
+  g.appendChild(a);
+  var p=document.createElement('option');p.textContent=x[0];o.appendChild(p);
+});
+var dd=document.getElementById('day'),t=new Date();
+dd.min=t.toISOString().slice(0,10);
+document.getElementById('frm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,m=document.getElementById('done');
+  m.style.display='block';
+  m.textContent='Thank you, '+f.n.value.split(' ')[0]+'. We received your request for '+f.s.value.toLowerCase()+' on '+f.d.value.split('-').reverse().join('-')+' and will confirm by e-mail within one working day.';
+  f.reset();
+});
+var nb=document.getElementById('note'),ok=false;
+try{ok=localStorage.getItem('vd-c')==='1'}catch(x){}
+if(!ok)nb.style.display='flex';
+document.getElementById('gotit').onclick=function(){nb.style.display='none';try{localStorage.setItem('vd-c','1')}catch(x){}};
+})();
+</script>
+</body>
+</html>

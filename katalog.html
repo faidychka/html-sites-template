@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дом и уют — товары для дома</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f2e9dc'/%3E%3Cpath d='M10 32L32 12l22 20v22H10z' fill='%23b4532a'/%3E%3Crect x='26' y='38' width='12' height='16' fill='%23f2e9dc'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f6f1e8;--card:#fffdf8;--rust:#a8481f;--moss:#3f5a3a;--text:#2a2622;--soft:#7a7066;--edge:#e1d6c4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,"Times New Roman",serif;background:var(--paper);color:var(--text);line-height:1.55}
+a{color:inherit;text-decoration:none}
+.bar{background:var(--moss);color:#f1ead9;padding:8px 20px;font:14px system-ui,Arial,sans-serif;text-align:center}
+.head{max-width:1080px;margin:0 auto;padding:26px 20px 12px;display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;justify-content:space-between}
+.head h1{font-size:30px;font-weight:700;color:var(--rust)}
+.head nav{display:flex;gap:22px;font:15px system-ui,Arial,sans-serif}
+.head nav a:hover,.head nav a:focus-visible{color:var(--rust);text-decoration:underline}
+.shelf{max-width:1080px;margin:0 auto;padding:12px 20px 48px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 24px;font:14px system-ui,Arial,sans-serif}
+.filters button{border:1px solid var(--edge);background:var(--card);padding:7px 16px;border-radius:4px;cursor:pointer;color:var(--text)}
+.filters button[aria-pressed=true]{background:var(--rust);border-color:var(--rust);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.item{background:var(--card);border:1px solid var(--edge);display:flex;flex-direction:column}
+.item .pic{aspect-ratio:4/3;display:grid;place-items:center;font-size:54px}
+.item .info{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h2{font-size:18px;font-weight:600}
+.item p{font:14px system-ui,Arial,sans-serif;color:var(--soft);flex:1}
+.item .buy{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font:15px system-ui,Arial,sans-serif}
+.item .buy b{font-size:18px}
+.item .buy button{background:var(--moss);color:#fff;border:0;padding:8px 14px;border-radius:3px;cursor:pointer}
+.item .buy button:focus-visible{outline:2px solid var(--rust);outline-offset:2px}
+.foot{border-top:1px solid var(--edge);padding:26px 20px;text-align:center;font:14px system-ui,Arial,sans-serif;color:var(--soft)}
+</style>
+</head>
+<body>
+<div class="bar">Бесплатная доставка при заказе от 3 000 ₽</div>
+<header class="head">
+<h1>Дом и уют</h1>
+<nav><a href="#">Каталог</a><a href="#">Доставка</a><a href="#">Оплата</a><a href="#">Контакты</a></nav>
+</header>
+<main class="shelf">
+<div class="filters" id="tabs">
+<button type="button" aria-pressed="true" data-c="all">Все товары</button>
+<button type="button" aria-pressed="false" data-c="kitchen">Кухня</button>
+<button type="button" aria-pressed="false" data-c="textile">Текстиль</button>
+<button type="button" aria-pressed="false" data-c="decor">Декор</button>
+</div>
+<div class="grid" id="list"></div>
+</main>
+<footer class="foot">Дом и уют · Ежедневно с 9:00 до 20:00 · Заказы принимаются круглосуточно</footer>
+<script>
+(function(){
+var goods=[
+["Сковорода чугунная 26 см","Равномерно прогревается, подходит для любых плит.",2490,"kitchen","🍳","#efe2cf"],
+["Набор керамических кружек","Четыре кружки по 350 мл, глазурь тёплого оттенка.",1890,"kitchen","☕","#e7dcc8"],
+["Разделочная доска из дуба","Масляная пропитка, размер 40×28 см.",1350,"kitchen","🪵","#ecdcc0"],
+["Плед шерстяной","Мягкий, не колется, размер 140×200 см.",3790,"textile","🧶","#dfd3c1"],
+["Комплект постельного белья","Сатин, двуспальный, пять предметов.",4590,"textile","🛏️","#e4e0d0"],
+["Льняные салфетки","Шесть штук, стирка при 40 градусах.",960,"textile","🧵","#e9e0cf"],
+["Ваза стеклянная","Высота 28 см, прозрачное зелёное стекло.",1290,"decor","🏺","#d7e0cd"],
+["Свеча в банке","Аромат хвои и кедра, горит до 40 часов.",690,"decor","🕯️","#ecdcc9"],
+["Настенные часы","Бесшумный механизм, диаметр 32 см.",2150,"decor","🕰️","#e1d7c6"]
+];
+var box=document.getElementById('list'),tabs=document.getElementById('tabs');
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0₽'}
+function draw(c){
+  box.innerHTML='';
+  goods.filter(function(g){return c==='all'||g[3]===c}).forEach(function(g){
+    var el=document.createElement('article');el.className='item';
+    el.innerHTML='<div class="pic" style="background:'+g[5]+'">'+g[4]+'</div><div class="info"><h2>'+g[0]+'</h2><p>'+g[1]+'</p><div class="buy"><b>'+fmt(g[2])+'</b><button type="button">В корзину</button></div></div>';
+    box.appendChild(el);
+  });
+}
+tabs.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  tabs.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  draw(b.dataset.c);
+});
+box.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  b.textContent='Добавлено';setTimeout(function(){b.textContent='В корзину'},1200);
+});
+draw('all');
+})();
+</script>
+</body>
+</html>

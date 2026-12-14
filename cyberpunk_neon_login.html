@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кибернетический Терминал Входа</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2300ffcc'%3E%3Cpath d='M13 10V3L4 14h7v7l9-11h-7z'/%3E%3C/svg%3E">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+        body { font-family: 'Space Grotesk', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#05050a] text-slate-100 min-h-screen flex items-center justify-center p-4 selection:bg-[#00ffcc] selection:text-slate-950">
+
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(0,255,204,0.15),rgba(255,255,255,0))]"></div>
+    <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#00ffcc_1px,transparent_1px),linear-gradient(to_bottom,#00ffcc_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+
+    <div id="toast" class="fixed top-6 right-6 z-50 hidden max-w-sm p-4 rounded-xl text-xs font-semibold shadow-2xl transition-all duration-300 transform translate-y-[-10px] opacity-0 flex items-center gap-3 border bg-[#0a0b10] border-[#00ffcc]/40 text-[#00ffcc] backdrop-blur-xl">
+        <svg class="w-5 h-5 text-[#00ffcc] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+        <span id="toast-msg"></span>
+    </div>
+
+    <div class="w-full max-w-md relative z-10 p-8 rounded-2xl bg-[#0a0b10] border border-[#00ffcc]/30 shadow-[0_0_30px_rgba(0,255,204,0.15)]">
+        <div class="absolute -top-3 left-6 px-3 bg-[#05050a] border border-[#00ffcc]/50 text-[#00ffcc] text-[10px] tracking-widest uppercase font-bold">
+            System Secure // v4.2
+        </div>
+
+        <div class="mb-8 text-center pt-2">
+            <div class="inline-flex p-3 rounded-xl bg-[#00ffcc]/10 border border-[#00ffcc]/30 text-[#00ffcc] mb-3 shadow-[0_0_15px_rgba(0,255,204,0.2)]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-white">ДОСТУП К ТЕРМИНАЛУ</h1>
+            <p class="text-xs text-[#00ffcc]/70 mt-1 uppercase tracking-wider">Введите идентификатор сети</p>
+        </div>
+
+        <form onsubmit="handleAuth(event)" class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-bold text-[#00ffcc] uppercase tracking-widest mb-1.5">Сетевой ID / Логин</label>
+                <input type="text" id="login-id" required placeholder="user_nx99" class="w-full px-4 py-3 bg-[#030406] border border-slate-800 rounded-lg text-white placeholder-slate-600 focus:outline-none focus:border-[#00ffcc] transition-all text-sm">
+            </div>
+            <div>
+                <div class="flex justify-between items-center mb-1.5">
+                    <label class="block text-[11px] font-bold text-[#00ffcc] uppercase tracking-widest">Ключ шифрования</label>
+                    <button type="button" onclick="openForgotModal()" class="text-[11px] text-[#00ffcc]/80 hover:text-[#00ffcc] underline transition-colors">Сбросить ключ?</button>
+                </div>
+                <input type="password" id="login-pass" required placeholder="••••••••••••" class="w-full px-4 py-3 bg-[#030406] border border-slate-800 rounded-lg text-white placeholder-slate-600 focus:outline-none focus:border-[#00ffcc] transition-all text-sm">
+            </div>
+            <button type="submit" class="w-full py-3.5 bg-[#00ffcc] hover:bg-[#00ddb0] text-slate-950 font-bold uppercase tracking-wider text-xs rounded-lg shadow-[0_0_20px_rgba(0,255,204,0.4)] transition-all transform active:scale-[0.98] cursor-pointer">
+                Инициировать сессию
+            </button>
+        </form>
+    </div>
+
+    <div id="forgot-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+        <div class="w-full max-w-md p-8 rounded-2xl bg-[#0a0b10] border border-[#00ffcc]/30 shadow-[0_0_40px_rgba(0,255,204,0.2)] relative transform scale-95 transition-all duration-300" id="modal-box">
+            <button onclick="closeForgotModal()" class="absolute top-6 right-6 text-slate-400 hover:text-[#00ffcc] transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-xl bg-[#00ffcc]/10 border border-[#00ffcc]/30 text-[#00ffcc] flex items-center justify-center mx-auto mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                </div>
+                <h3 class="text-lg font-bold text-white uppercase tracking-wider">Восстановление ключа</h3>
+                <p class="text-xs text-[#00ffcc]/70 mt-1">Введите сетевой адрес для отправки аварийного токена</p>
+            </div>
+            <form onsubmit="handleRecovery(event)" class="space-y-4">
+                <input type="email" required placeholder="user@network.net" class="w-full px-4 py-3 bg-[#030406] border border-slate-800 rounded-lg text-white placeholder-slate-600 focus:outline-none focus:border-[#00ffcc] text-sm">
+                <button type="submit" class="w-full py-3.5 bg-[#00ffcc] hover:bg-[#00ddb0] text-slate-950 font-bold uppercase tracking-wider text-xs rounded-lg shadow-[0_0_20px_rgba(0,255,204,0.4)] transition-all cursor-pointer">
+                    Отправить аварийный сигнал
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msg = document.getElementById('toast-msg');
+            msg.textContent = message;
+            toast.classList.remove('hidden', 'translate-y-[-10px]', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-[-10px]', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 4000);
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            showToast('Успешная верификация. Терминал разблокирован.');
+        }
+
+        function openForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+        }
+
+        function closeForgotModal() {
+            const modal = document.getElementById('forgot-modal');
+            const box = document.getElementById('modal-box');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+        }
+
+        function handleRecovery(e) {
+            e.preventDefault();
+            closeForgotModal();
+            showToast('Аварийный токен отправлен на указанный адрес.');
+        }
+
+        window.onclick = function(e) {
+            const modal = document.getElementById('forgot-modal');
+            if (e.target === modal) {
+                closeForgotModal();
+            }
+        }
+    </script>
+</body>
+</html>

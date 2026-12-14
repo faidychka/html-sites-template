@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Systems Day 2027 | Berlin, 14 May</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Cpath d='M10 10h20v20H10zM34 34h20v20H34z' fill='%23ffe500'/%3E%3Cpath d='M34 10h20v20H34zM10 34h20v20H10z' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#000;font:18px/1.45 "Arial Narrow","Helvetica Neue",Arial,sans-serif}
+.os-top{background:#ffe500;border-bottom:4px solid #000;padding:12px 4vw;font-weight:700;display:flex;justify-content:space-between;text-transform:uppercase;font-size:15px}
+.os-big{padding:5vw 4vw 3vw;border-bottom:4px solid #000}
+.os-big h1{margin:0;font-size:clamp(46px,13vw,170px);line-height:.88;text-transform:uppercase;letter-spacing:-3px}
+.os-big p{margin:18px 0 0;font-size:22px;max-width:26em}
+.os-cd{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:4px solid #000}
+.os-cd div{padding:22px 4vw;border-right:4px solid #000;font-size:14px;text-transform:uppercase}
+.os-cd div:last-child{border-right:0}
+.os-cd b{display:block;font-size:clamp(34px,7vw,84px);line-height:1;font-variant-numeric:tabular-nums}
+.os-pg{padding:40px 4vw}
+.os-pg h2{margin:0 0 20px;font-size:34px;text-transform:uppercase}
+.os-tr button{font:700 16px inherit;text-transform:uppercase;border:3px solid #000;background:#fff;padding:8px 18px;margin:0 8px 8px 0;cursor:pointer}
+.os-tr button.k{background:#000;color:#fff}
+.os-row{display:grid;grid-template-columns:90px 1fr 200px;gap:16px;border-top:3px solid #000;padding:14px 0}
+.os-row b{font-size:22px}
+.os-row span{text-align:right}
+.os-tk{background:#000;color:#fff;padding:40px 4vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.os-tk div{border:3px solid #ffe500;padding:20px}
+.os-tk strong{display:block;font-size:44px;color:#ffe500}
+.os-ft{padding:22px 4vw;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){.os-cd{grid-template-columns:repeat(2,1fr)}.os-cd div:nth-child(2){border-right:0}.os-cd div:nth-child(-n+2){border-bottom:4px solid #000}.os-row{grid-template-columns:70px 1fr}.os-row span{grid-column:2;text-align:left}}
+</style></head><body>
+<div class="os-top"><span>Berlin, Germany</span><span>14 May 2027</span></div>
+<header class="os-big"><h1>Open Systems Day</h1><p>One day of talks on open source, infrastructure and digital sovereignty. Community-run, not-for-profit.</p></header>
+<div class="os-cd"><div><b id="c1">00</b>days</div><div><b id="c2">00</b>hours</div><div><b id="c3">00</b>minutes</div><div><b id="c4">00</b>seconds</div></div>
+<section class="os-pg"><h2>Programme</h2><div class="os-tr" id="tr"></div><div id="pg"></div></section>
+<section class="os-tk"><div><strong>€ 79</strong>Community ticket, limited</div><div><strong>€ 149</strong>Standard ticket</div><div><strong>€ 329</strong>Company ticket, incl. VAT invoice</div></section>
+<footer class="os-ft"><span>Venue: Haus am Spreeufer, Köpenicker Str. 90, 10179 Berlin</span><span>Code of conduct &middot; Privacy &middot; Imprint</span></footer>
+<script>
+var D={All:[["09:30","Opening keynote: Who runs your infrastructure?","Main hall"],["10:30","Reproducible builds in practice","Main hall"],["10:30","Running Postgres without a cloud vendor","Room B"],["11:45","Public money, public code","Main hall"],["13:30","Observability on a small budget","Room B"],["14:30","Privacy by design for small teams","Room C"],["16:00","Closing panel and open floor","Main hall"]]};
+var tr=document.getElementById('tr'),pg=document.getElementById('pg'),rooms=['All','Main hall','Room B','Room C'];
+function s(k){[].forEach.call(tr.children,function(b){b.className=b.textContent===k?'k':''});
+ pg.innerHTML=D.All.filter(function(x){return k==='All'||x[2]===k}).map(function(x){return '<div class="os-row"><b>'+x[0]+'</b><div>'+x[1]+'</div><span>'+x[2]+'</span></div>'}).join('')}
+rooms.forEach(function(k){var b=document.createElement('button');b.textContent=k;b.onclick=function(){s(k)};tr.appendChild(b)});s('All');
+var T=Date.UTC(2027,4,14,7,0,0);
+function p(n){return String(n).padStart(2,'0')}
+function tick(){var d=Math.max(0,T-Date.now()),x=Math.floor(d/1000);
+ document.getElementById('c1').textContent=Math.floor(x/86400);document.getElementById('c2').textContent=p(Math.floor(x%86400/3600));
+ document.getElementById('c3').textContent=p(Math.floor(x%3600/60));document.getElementById('c4').textContent=p(x%60)}
+tick();setInterval(tick,1000);
+</script></body></html>

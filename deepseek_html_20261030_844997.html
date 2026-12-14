@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход · Феникс</title>
+    
+    <!-- Favicon: inline SVG (data URI), никаких внешних запросов -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23202020'/%3E%3Cpath d='M10 22V10l6 7 6-7v12' stroke='%23ffffff' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    
+    <style>
+        /* ===== СИСТЕМНЫЕ ШРИФТЫ, НИКАКИХ GOOGLE FONTS ===== */
+        :root {
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --bg: #fafafa;
+            --card-bg: #ffffff;
+            --text: #1a1a1a;
+            --text-muted: #8e8e8e;
+            --border: #e5e5e5;
+            --border-focus: #1a1a1a;
+            --accent: #1a1a1a;
+            --error: #d93025;
+            --radius: 10px;
+            --transition: 180ms ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== КАРТОЧКА ===== */
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 40px 32px 32px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ===== НАЗВАНИЕ СЕРВИСА ===== */
+        .brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .brand-mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .brand-mark svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+
+        .brand-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--text);
+        }
+
+        .brand-subtitle {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        /* ===== ПОЛЯ ===== */
+        .field {
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--text);
+            margin-bottom: 6px;
+            letter-spacing: 0.01em;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 14px;
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+        }
+
+        .field input::placeholder {
+            color: #b0b0b0;
+        }
+
+        .field input:hover {
+            border-color: #cccccc;
+        }
+
+        .field input:focus {
+            border-color: var(--border-focus);
+            background: var(--card-bg);
+            box-shadow: 0 0 0 3px rgba(26, 26, 26, 0.08);
+        }
+
+        .field input.invalid {
+            border-color: var(--error);
+        }
+
+        .field input.invalid:focus {
+            box-shadow: 0 0 0 3px rgba(217, 48, 37, 0.08);
+        }
+
+        .field-error {
+            display: none;
+            font-size: 0.72rem;
+            color: var(--error);
+            margin-top: 5px;
+            font-weight: 400;
+        }
+
+        .field-error.visible {
+            display: block;
+        }
+
+        /* ===== СТРОКА "ЗАБЫЛИ ПАРОЛЬ" ===== */
+        .options-row {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: -6px;
+            margin-bottom: 22px;
+        }
+
+        .link-muted {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color var(--transition);
+            font-weight: 400;
+        }
+
+        .link-muted:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        /* ===== КНОПКА ВОЙТИ ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 12px 16px;
+            font-family: var(--font-family);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #ffffff;
+            background: var(--accent);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: opacity var(--transition), transform var(--transition);
+            letter-spacing: 0.01em;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.88;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.985);
+        }
+
+        .btn-primary:focus-visible {
+            outline: 2px solid var(--text);
+            outline-offset: 2px;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ===== РАЗДЕЛИТЕЛЬ ===== */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 24px 0;
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        /* ===== ССЫЛКА "ЗАРЕГИСТРИРОВАТЬСЯ" ===== */
+        .register-row {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .register-row a {
+            color: var(--text);
+            font-weight: 600;
+            text-decoration: none;
+            transition: opacity var(--transition);
+        }
+
+        .register-row a:hover {
+            opacity: 0.7;
+            text-decoration: underline;
+        }
+
+        /* ===== АДАПТИВ ===== */
+        @media (max-width: 420px) {
+            .login-card {
+                padding: 32px 22px 26px;
+                border: none;
+                box-shadow: none;
+                background: transparent;
+            }
+
+            body {
+                background: var(--card-bg);
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="login-card" role="main">
+        <!-- Название сервиса -->
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 17V7l5 6 5-6v10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <h1 class="brand-name">Феникс</h1>
+        </div>
+        <p class="brand-subtitle">Войдите в свой аккаунт</p>
+
+        <form id="loginForm" novalidate autocomplete="on">
+            <!-- Почта -->
+            <div class="field">
+                <label for="email">Почта</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    spellcheck="false"
+                    required
+                >
+                <span class="field-error" id="emailError">Введите корректный адрес почты</span>
+            </div>
+
+            <!-- Пароль -->
+            <div class="field">
+                <label for="password">Пароль</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                    required
+                >
+                <span class="field-error" id="passwordError">Пароль должен содержать минимум 6 символов</span>
+            </div>
+
+            <!-- Забыли пароль -->
+            <div class="options-row">
+                <a href="#" class="link-muted" id="forgotLink">Забыли пароль?</a>
+            </div>
+
+            <!-- Войти -->
+            <button type="submit" class="btn-primary" id="submitBtn">Войти</button>
+        </form>
+
+        <!-- Разделитель -->
+        <div class="divider" aria-hidden="true">или</div>
+
+        <!-- Зарегистрироваться -->
+        <p class="register-row">
+            Нет аккаунта? <a href="#" id="registerLink">Зарегистрироваться</a>
+        </p>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const form = document.getElementById('loginForm');
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const emailError = document.getElementById('emailError');
+            const passwordError = document.getElementById('passwordError');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Проверка email (простая, но надёжная)
+            function isValidEmail(value) {
+                // Достаточно для клиентской валидации
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            }
+
+            // Сброс состояния ошибки у поля
+            function clearFieldError(input, errorEl) {
+                input.classList.remove('invalid');
+                errorEl.classList.remove('visible');
+            }
+
+            // Установка ошибки
+            function setFieldError(input, errorEl) {
+                input.classList.add('invalid');
+                errorEl.classList.add('visible');
+            }
+
+            // Валидация всей формы
+            function validate() {
+                let valid = true;
+
+                // Email
+                const emailValue = emailInput.value.trim();
+                if (emailValue === '' || !isValidEmail(emailValue)) {
+                    setFieldError(emailInput, emailError);
+                    valid = false;
+                } else {
+                    clearFieldError(emailInput, emailError);
+                }
+
+                // Пароль (минимум 6 символов)
+                if (passwordInput.value.length < 6) {
+                    setFieldError(passwordInput, passwordError);
+                    valid = false;
+                } else {
+                    clearFieldError(passwordInput, passwordError);
+                }
+
+                return valid;
+            }
+
+            // Очистка ошибок при вводе
+            emailInput.addEventListener('input', function () {
+                if (emailInput.classList.contains('invalid') && isValidEmail(emailInput.value.trim())) {
+                    clearFieldError(emailInput, emailError);
+                }
+            });
+
+            passwordInput.addEventListener('input', function () {
+                if (passwordInput.classList.contains('invalid') && passwordInput.value.length >= 6) {
+                    clearFieldError(passwordInput, passwordError);
+                }
+            });
+
+            // Обработка отправки
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (!validate()) {
+                    // Фокус на первое невалидное поле
+                    if (emailInput.classList.contains('invalid')) {
+                        emailInput.focus();
+                    } else if (passwordInput.classList.contains('invalid')) {
+                        passwordInput.focus();
+                    }
+                    return;
+                }
+
+                // Имитация отправки (здесь был бы реальный запрос)
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Вход…';
+
+                // Демонстрационный таймаут — в реальном проекте здесь fetch
+                setTimeout(function () {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Войти';
+                    alert('Демо: данные отправлены\n\nПочта: ' + emailInput.value.trim());
+                }, 700);
+            });
+
+            // Ссылки-заглушки
+            document.getElementById('forgotLink').addEventListener('click', function (e) {
+                e.preventDefault();
+                alert('Демо: переход на страницу восстановления пароля');
+            });
+
+            document.getElementById('registerLink').addEventListener('click', function (e) {
+                e.preventDefault();
+                alert('Демо: переход на страницу регистрации');
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel Ribeira Velha | Boutique hotel in Porto</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2335507a'/%3E%3Cpath d='M10 52V26l22-14 22 14v26z' fill='none' stroke='%23f0e3c8' stroke-width='4'/%3E%3Cpath d='M26 52V36h12v16' fill='%23f0e3c8'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#f7f3ea;color:#232a36;font:17px/1.65 "Book Antiqua",Palatino,Georgia,serif}
+.ht-h{height:56vh;min-height:340px;background:linear-gradient(0deg,rgba(25,35,55,.75),rgba(25,35,55,.15)),linear-gradient(120deg,#35507a,#c98f5b);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 7vw 44px}
+.ht-h h1{margin:0;font-size:clamp(36px,7vw,72px);font-weight:400}
+.ht-h p{margin:6px 0 0;font-size:20px;font-style:italic}
+.ht-q{max-width:980px;margin:-34px auto 0;background:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.15);padding:18px 22px;display:flex;flex-wrap:wrap;gap:18px;align-items:end;font-family:system-ui,Arial,sans-serif;position:relative;width:calc(100% - 32px);box-sizing:border-box}
+.ht-q label{display:flex;flex-direction:column;font-size:13px;color:#667;gap:4px}
+.ht-q input{padding:9px;border:1px solid #bbb;border-radius:4px;font:inherit}
+.ht-q span{margin-left:auto;font-size:15px}
+.ht-rm{max-width:980px;margin:40px auto;padding:0 16px;display:grid;gap:20px}
+.ht-rm article{display:grid;grid-template-columns:240px 1fr auto;gap:22px;background:#fff;border-radius:8px;overflow:hidden;align-items:center}
+.ht-rm i{display:block;height:100%;min-height:150px}
+.ht-rm h3{margin:0 0 4px;font-size:22px}
+.ht-rm p{margin:0;color:#59606c;font-size:15px;font-family:system-ui,Arial,sans-serif}
+.ht-rm div:last-child{padding:0 24px;text-align:right;font-family:system-ui,Arial,sans-serif}
+.ht-rm strong{font-size:24px;display:block}
+.ht-rm em{font-size:13px;color:#667;font-style:normal}
+.ht-f{text-align:center;padding:30px 16px 44px;font:14px system-ui,Arial,sans-serif;color:#667}
+@media(max-width:720px){.ht-rm article{grid-template-columns:1fr}.ht-rm div:last-child{text-align:left;padding:0 20px 20px}}
+</style></head><body>
+<header class="ht-h"><h1>Hotel Ribeira Velha</h1><p>Eighteen rooms above the Douro, in a restored 19th-century townhouse.</p></header>
+<form class="ht-q" onsubmit="return false"><label>Arrival<input type="date" id="a"></label><label>Departure<input type="date" id="z"></label><span id="ns">Choose your dates</span></form>
+<main class="ht-rm" id="r"></main>
+<footer class="ht-f">Rua da Ribeira 27, 4050-509 Porto, Portugal &middot; +351 22 555 01 12 &middot; reservas@ribeiravelha.pt<br>City tax of € 2 per person per night is added at checkout &middot; Privacy &middot; Terms &middot; Complaints book</footer>
+<script>
+var R=[["Classic double","Queen bed, courtyard view, 18 m²",119,"#c9a46b"],["Superior river view","King bed, balcony over the Douro, 24 m²",169,"#6d8fb5"],["Family suite","Two bedrooms, sitting area, 42 m²",229,"#8aa07d"]];
+var a=document.getElementById('a'),z=document.getElementById('z'),r=document.getElementById('r'),ns=document.getElementById('ns');
+var t=new Date().toISOString().slice(0,10);a.min=z.min=t;
+function n(){return a.value&&z.value?Math.round((new Date(z.value)-new Date(a.value))/864e5):0}
+function d(){var k=n();ns.textContent=k>0?k+(k>1?' nights':' night'):'Choose your dates';
+ r.innerHTML=R.map(function(x){return '<article><i style="background:'+x[3]+'"></i><div><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div><div><strong>€ '+x[2]+'</strong><em>per night</em>'+(k>0?'<br><em>Total € '+(x[2]*k)+' for '+k+'n</em>':'')+'</div></article>'}).join('')}
+a.onchange=function(){if(z.value<=a.value){var u=new Date(a.value);u.setDate(u.getDate()+1);z.value=u.toISOString().slice(0,10)}z.min=a.value;d()};z.onchange=d;d();
+</script></body></html>

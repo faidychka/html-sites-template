@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>403 Forbidden</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23fdecea'/%3E%3Crect x='16' y='28' width='32' height='24' rx='4' fill='%23c62828'/%3E%3Cpath d='M22 28v-6a10 10 0 0 1 20 0v6' fill='none' stroke='%23c62828' stroke-width='5'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#fff;color:#202124;font:16px/1.6 Roboto,"Helvetica Neue",Arial,sans-serif}
+.fb-bar{height:6px;background:#c62828}
+.fb-in{max-width:620px;margin:12vh auto 0;padding:0 24px}
+.fb-in svg{width:72px;height:72px;margin-bottom:18px}
+.fb-in h1{margin:0 0 8px;font-size:34px;font-weight:500}
+.fb-in .c{color:#c62828;font-weight:700;letter-spacing:1px;font-size:14px}
+.fb-in p{color:#555}
+.fb-in dl{margin:28px 0;padding:16px 20px;background:#f6f6f6;border-radius:6px;display:grid;grid-template-columns:110px 1fr;gap:6px;font-size:14px}
+.fb-in dt{color:#777}.fb-in dd{margin:0;font-family:ui-monospace,Consolas,monospace;word-break:break-all}
+.fb-in a{color:#1a56c4}
+</style></head><body><div class="fb-bar"></div>
+<main class="fb-in">
+<svg viewBox="0 0 72 72" fill="none"><rect x="14" y="32" width="44" height="30" rx="5" fill="#c62828"/><path d="M22 32v-8a14 14 0 0 1 28 0v8" stroke="#c62828" stroke-width="6"/><circle cx="36" cy="46" r="4" fill="#fff"/></svg>
+<div class="c">ERROR 403</div><h1>Access denied</h1>
+<p>You do not have permission to view this resource. If you think this is a mistake, check that you are signed in with the right account or ask the site administrator to review your access.</p>
+<dl><dt>Resource</dt><dd id="r"></dd><dt>Time</dt><dd id="t"></dd><dt>Reference</dt><dd id="i"></dd></dl>
+<p><a href="/">Return to the home page</a> &middot; <a href="/contact">Contact support</a></p></main>
+<script>
+document.getElementById('r').textContent=location.pathname;
+document.getElementById('t').textContent=new Date().toUTCString();
+document.getElementById('i').textContent=(Date.now().toString(36)+Math.random().toString(36).slice(2,6)).toUpperCase();
+</script></body></html>

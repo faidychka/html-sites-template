@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelier Moreau | Opening soon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f1ece2'/%3E%3Ctext x='32' y='46' font-family='Georgia' font-size='40' text-anchor='middle' fill='%23402a22'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+body{margin:0;min-height:100vh;background:#f1ece2;color:#402a22;font:18px/1.6 Georgia,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}
+.cs-brand{font-size:16px;letter-spacing:6px;text-transform:uppercase;margin-bottom:46px}
+.cs-h{font-size:clamp(40px,8vw,92px);line-height:1.02;margin:0 0 20px;font-weight:400;font-style:italic}
+.cs-p{max-width:30em;color:#6b5249;margin:0 0 34px}
+.cs-n{display:flex;gap:26px;margin-bottom:38px}
+.cs-n div{min-width:64px}
+.cs-n b{display:block;font-size:42px;font-weight:400;font-variant-numeric:tabular-nums}
+.cs-n small{font:12px system-ui,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#8a7066}
+.cs-f{width:min(440px,100%);font:15px system-ui,Arial,sans-serif}
+.cs-r{display:flex;border:1.5px solid #402a22;border-radius:40px;overflow:hidden;background:#fff}
+.cs-r input{flex:1;border:0;padding:14px 20px;font:inherit;min-width:0}
+.cs-r input:focus{outline:0}
+.cs-r button{border:0;background:#402a22;color:#f1ece2;padding:0 24px;font:inherit;cursor:pointer}
+.cs-c{display:flex;gap:8px;align-items:flex-start;text-align:left;margin:14px 6px 0;font-size:13px;color:#6b5249}
+#ms{min-height:22px;margin-top:12px;font-size:14px}
+.cs-e{margin-top:50px;font:13px system-ui,Arial,sans-serif;color:#8a7066}
+</style></head><body>
+<div class="cs-brand">Atelier Moreau</div>
+<h1 class="cs-h">Something beautiful<br>is almost ready</h1>
+<p class="cs-p">Handmade ceramics and tableware from our workshop in Lyon. The online shop opens this spring.</p>
+<div class="cs-n"><div><b id="d">0</b><small>days</small></div><div><b id="h">00</b><small>hours</small></div><div><b id="m">00</b><small>min</small></div></div>
+<form class="cs-f" id="f" novalidate><div class="cs-r"><input id="e" type="email" aria-label="E-mail address" autocomplete="email"><button type="submit">Notify me</button></div>
+<label class="cs-c"><input type="checkbox" id="k"><span>I agree to receive one e-mail when the shop opens. You can unsubscribe at any time. See our privacy notice.</span></label><div id="ms" role="status"></div></form>
+<div class="cs-e">Atelier Moreau SARL &middot; 14 rue des Tuiliers, 69008 Lyon &middot; Legal notice &middot; Privacy</div>
+<script>
+var T=new Date(2027,2,21,10,0,0);
+function t(){var x=Math.max(0,T-new Date()),q=Math.floor(x/6e4);document.getElementById('d').textContent=Math.floor(q/1440);document.getElementById('h').textContent=String(Math.floor(q%1440/60)).padStart(2,'0');document.getElementById('m').textContent=String(q%60).padStart(2,'0')}
+t();setInterval(t,3e4);
+document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var m=document.getElementById('ms'),e=document.getElementById('e').value;
+ if(!/^\S+@\S+\.\S+$/.test(e)){m.textContent='Please enter a valid e-mail address.';return}
+ if(!document.getElementById('k').checked){m.textContent='Please confirm your consent to continue.';return}
+ m.textContent='Thank you. We will write to you on opening day.';this.reset()};
+</script></body></html>

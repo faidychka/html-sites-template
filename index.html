@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>North — Вход в аккаунт</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='17' fill='%230e1528'/%3E%3Cpath d='M17 45V19l30 26V19' fill='none' stroke='%238b9dff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root{color-scheme:dark;--bg:#090d19;--panel:#11182a;--line:#29334b;--text:#f5f7ff;--muted:#929db5;--accent:#899bff}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse 50% 45% at 50% 10%,#202d58 0%,transparent 85%),var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--text);padding:24px}
+    .shell{width:min(100%,420px)}.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:32px;font-size:23px;font-weight:750;letter-spacing:-.7px}.mark{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#202b4d;color:#9aabff;font-weight:900;font-size:24px}
+    .card{border:1px solid #2b354d;background:linear-gradient(145deg,#151d31,#101626);box-shadow:0 28px 80px #0005;border-radius:22px;padding:36px}h1{font-size:26px;letter-spacing:-.9px;margin:0 0 8px;text-align:center}p.sub{color:var(--muted);font-size:14px;text-align:center;margin:0 0 32px;line-height:1.6}
+    label{display:block;font-size:13px;font-weight:600;margin:0 0 9px}.field{margin-bottom:20px}.input-wrap{position:relative}input{width:100%;height:49px;border:1px solid var(--line);background:#0b1222;color:var(--text);border-radius:11px;padding:0 15px;font:inherit;font-size:14px;outline:none;transition:.2s}input:focus{border-color:var(--accent);box-shadow:0 0 0 3px #899bff1a}input::placeholder{color:#65718b}.password input{padding-right:54px}.toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:none;color:#9ca9c5;cursor:pointer;padding:6px;font-size:12px}.options{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 25px}.remember{display:flex;align-items:center;gap:9px;color:#aeb8ce;font-size:13px;cursor:pointer}.remember input{width:15px;height:15px;accent-color:#8b9dff}a{color:#a9b6ff;text-decoration:none;font-size:13px}a:hover{text-decoration:underline}.primary{width:100%;height:49px;border:0;border-radius:11px;background:linear-gradient(110deg,#8295ff,#a08aff);color:#10162a;font-size:14px;font-weight:750;cursor:pointer;transition:.2s}.primary:hover{filter:brightness(1.1);transform:translateY(-1px)}.primary:active{transform:translateY(0)}.footer{text-align:center;color:#71809d;font-size:12px;margin-top:24px}.back{display:inline-block;margin-top:20px}.hidden{display:none}.notice{margin-top:17px;font-size:13px;line-height:1.5;text-align:center;color:#b4c0da;min-height:20px}
+    @media(max-width:480px){.card{padding:29px 23px}.brand{margin-bottom:25px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><span class="mark">N</span><span>north<span style="color:#8fa0ff">.</span></span></div>
+    <section class="card" aria-label="Авторизация">
+      <div id="loginView">
+        <h1>С возвращением</h1><p class="sub">Войдите в аккаунт, чтобы продолжить</p>
+        <form id="loginForm">
+          <div class="field"><label for="login">Логин</label><input id="login" name="login" autocomplete="username" placeholder="Введите логин" required /></div>
+          <div class="field"><label for="password">Пароль</label><div class="input-wrap password"><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Введите пароль" required /><button class="toggle" type="button" id="togglePassword" aria-label="Показать пароль">Показать</button></div></div>
+          <div class="options"><label class="remember"><input type="checkbox" /> Запомнить меня</label><a href="#recovery" id="forgotLink">Забыли пароль?</a></div>
+          <button class="primary" type="submit">Войти в аккаунт →</button>
+        </form>
+        <div class="notice" id="loginNotice" role="status"></div>
+      </div>
+      <div id="recoveryView" class="hidden">
+        <h1>Восстановление</h1><p class="sub">Введите почту, связанную с вашим аккаунтом</p>
+        <form id="recoveryForm"><div class="field"><label for="email">Электронная почта</label><input type="email" id="email" placeholder="name@example.com" autocomplete="email" required /></div><button class="primary" type="submit">Восстановить пароль →</button></form>
+        <div class="notice" id="recoveryNotice" role="status"></div>
+        <div style="text-align:center"><a class="back" href="#login" id="backLink">← Вернуться ко входу</a></div>
+      </div>
+    </section>
+    <div class="footer">© 2026 North. Все права защищены.</div>
+  </main>
+  <script>
+    const loginView=document.getElementById('loginView'),recoveryView=document.getElementById('recoveryView');
+    function showRecovery(value){loginView.classList.toggle('hidden',value);recoveryView.classList.toggle('hidden',!value)}
+    document.getElementById('forgotLink').addEventListener('click',()=>showRecovery(true));
+    document.getElementById('backLink').addEventListener('click',()=>showRecovery(false));
+    if(location.hash==='#recovery')showRecovery(true);
+    window.addEventListener('hashchange',()=>showRecovery(location.hash==='#recovery'));
+    document.getElementById('togglePassword').addEventListener('click',function(){const input=document.getElementById('password');const visible=input.type==='password';input.type=visible?'text':'password';this.textContent=visible?'Скрыть':'Показать';this.setAttribute('aria-label',visible?'Скрыть пароль':'Показать пароль')});
+    document.getElementById('loginForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('loginNotice').textContent='Демонстрационная форма: авторизация не подключена.'});
+    document.getElementById('recoveryForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('recoveryNotice').textContent='Демонстрационная форма: отправка писем не подключена.'});
+  </script>
+</body>
+</html>

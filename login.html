@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in | Meridian Workspace</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235b4bdb'/%3E%3Cpath d='M16 46V20l16 18 16-18v26' fill='none' stroke='%23fff' stroke-width='6' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;font:16px/1.5 "Segoe UI",system-ui,Arial,sans-serif;color:#1b1b2f}
+.sg-art{background:linear-gradient(150deg,#5b4bdb,#2a1f82);color:#fff;padding:60px;display:flex;flex-direction:column;justify-content:space-between}
+.sg-art b{font-size:24px}
+.sg-art p{font-size:28px;line-height:1.3;max-width:15em;margin:0}
+.sg-art small{opacity:.7}
+.sg-pane{display:grid;place-items:center;padding:30px}
+.sg-form{width:min(380px,100%)}
+.sg-form h1{margin:0 0 6px;font-size:28px}
+.sg-form>p{margin:0 0 26px;color:#6a6a82}
+.sg-form label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.sg-in{position:relative}
+.sg-form input[type=email],.sg-form input[type=password],.sg-form input[type=text]{width:100%;padding:12px 14px;border:1.5px solid #cfcfe0;border-radius:8px;font:inherit}
+.sg-form input:focus{outline:0;border-color:#5b4bdb;box-shadow:0 0 0 3px #dcd8fb}
+.sg-in button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:#5b4bdb;cursor:pointer;font:600 13px inherit}
+.sg-opt{display:flex;justify-content:space-between;margin:16px 0 22px;font-size:14px}
+.sg-opt a{color:#5b4bdb;text-decoration:none}
+.sg-go{width:100%;padding:13px;border:0;border-radius:8px;background:#5b4bdb;color:#fff;font:600 16px inherit;cursor:pointer}
+.sg-go:disabled{opacity:.6}
+#er{display:none;background:#fdecee;color:#a3142b;border-radius:8px;padding:10px 14px;margin-bottom:6px;font-size:14px}
+.sg-form footer{margin-top:28px;font-size:13px;color:#8a8aa0;text-align:center}
+@media(max-width:800px){body{grid-template-columns:1fr}.sg-art{display:none}}
+</style></head><body>
+<aside class="sg-art"><b>Meridian Workspace</b><p>Everything your team needs, in one calm place.</p><small>&copy; 2026 Meridian Software GmbH, Munich</small></aside>
+<main class="sg-pane"><form class="sg-form" id="f" novalidate>
+<h1>Welcome back</h1><p>Sign in to your workspace</p>
+<div id="er" role="alert"></div>
+<label for="u">Work e-mail</label><input id="u" type="email" autocomplete="username" required>
+<label for="w">Password</label><div class="sg-in"><input id="w" type="password" autocomplete="current-password" required><button type="button" id="sh">Show</button></div>
+<div class="sg-opt"><label style="margin:0;font-weight:400"><input type="checkbox"> Keep me signed in</label><a href="#">Forgot password?</a></div>
+<button class="sg-go" id="go" type="submit">Sign in</button>
+<footer>Protected by two-step verification &middot; <a href="#" style="color:inherit">Privacy</a> &middot; <a href="#" style="color:inherit">Imprint</a></footer>
+</form></main>
+<script>
+var u=document.getElementById('u'),w=document.getElementById('w'),er=document.getElementById('er'),go=document.getElementById('go');
+document.getElementById('sh').onclick=function(){var h=w.type==='password';w.type=h?'text':'password';this.textContent=h?'Hide':'Show'};
+document.getElementById('f').onsubmit=function(e){e.preventDefault();er.style.display='none';
+ if(!/^\S+@\S+\.\S+$/.test(u.value)){er.textContent='Please enter a valid e-mail address.';er.style.display='block';u.focus();return}
+ if(!w.value){er.textContent='Please enter your password.';er.style.display='block';w.focus();return}
+ go.disabled=true;go.textContent='Signing in…';
+ setTimeout(function(){go.disabled=false;go.textContent='Sign in';er.textContent='The e-mail or password is incorrect. Please try again.';er.style.display='block';w.value='';w.focus()},1400)};
+</script></body></html>

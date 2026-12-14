@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidewise | Project planning for small teams</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123d33'/%3E%3Cpath d='M8 38c8-10 14-10 24 0s16 10 24 0' fill='none' stroke='%237ff0c3' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{--g:#123d33;--m:#7ff0c3;--p:#f5faf8}
+body{margin:0;color:#14211e;font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;background:#fff}
+.tw-n{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:0 auto;padding:20px}
+.tw-n b{font-size:22px;color:var(--g)}
+.tw-n a{color:#14211e;text-decoration:none;margin-left:24px;font-size:15px}
+.tw-n a.cta{background:var(--g);color:#fff;padding:9px 18px;border-radius:8px}
+.tw-hero{text-align:center;padding:70px 20px 60px;background:var(--p)}
+.tw-hero h1{font-size:clamp(34px,6vw,62px);line-height:1.08;margin:0 auto 18px;max-width:14em;color:var(--g)}
+.tw-hero p{max-width:32em;margin:0 auto 28px;color:#4b5f5a;font-size:19px}
+.tw-hero a{background:var(--m);color:var(--g);font-weight:700;padding:14px 28px;border-radius:10px;text-decoration:none;display:inline-block}
+.tw-feat{max-width:1040px;margin:0 auto;padding:60px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.tw-feat h3{margin:0 0 6px}
+.tw-feat p{margin:0;color:#4b5f5a}
+.tw-pr{background:var(--g);color:#fff;padding:60px 20px 70px;text-align:center}
+.tw-sw{display:inline-flex;background:#1d5547;border-radius:30px;padding:4px;margin:16px 0 34px}
+.tw-sw button{border:0;background:none;color:#cfe;padding:8px 20px;border-radius:26px;cursor:pointer;font:inherit}
+.tw-sw button.on{background:var(--m);color:var(--g);font-weight:700}
+.tw-tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.tw-tiers div{background:#fff;color:#14211e;border-radius:14px;padding:26px;text-align:left}
+.tw-tiers b{font-size:40px;color:var(--g)}
+.tw-tiers small{color:#667}
+.tw-tiers ul{padding-left:18px;margin:14px 0 0;color:#4b5f5a;font-size:15px}
+.tw-ft{padding:30px 20px;text-align:center;font-size:14px;color:#667}
+</style></head><body>
+<nav class="tw-n"><b>Tidewise</b><span><a href="#p">Pricing</a><a href="#">Sign in</a><a class="cta" href="#p">Start free</a></span></nav>
+<header class="tw-hero"><h1>Plan projects without the noise</h1><p>Boards, timelines and weekly check-ins for teams of two to fifty. Hosted in the EU and compliant with GDPR.</p><a href="#p">Try it for 14 days</a></header>
+<section class="tw-feat"><div><h3>Clear boards</h3><p>Move work across columns and see who owns what at a glance.</p></div><div><h3>Honest timelines</h3><p>Dates update as tasks move, so the plan matches reality.</p></div><div><h3>Weekly check-ins</h3><p>A two-minute form replaces the status meeting.</p></div></section>
+<section class="tw-pr" id="p"><h2 style="margin:0;font-size:32px">Simple pricing</h2>
+<div class="tw-sw"><button type="button" class="on" data-y="0">Monthly</button><button type="button" data-y="1">Yearly, save 20%</button></div>
+<div class="tw-tiers" id="t"></div></section>
+<footer class="tw-ft">Tidewise B.V. &middot; Keizersgracht 120, 1015 CW Amsterdam &middot; Prices exclude VAT &middot; Privacy &middot; DPA &middot; Imprint</footer>
+<script>
+var P=[["Starter",0,"Up to 3 members",["3 boards","1 GB files"]],["Team",9,"per member",["Unlimited boards","Timelines","Weekly check-ins"]],["Business",18,"per member",["Everything in Team","Single sign-on","Audit log"]]];
+var sw=document.querySelector('.tw-sw'),t=document.getElementById('t');
+function d(y){t.innerHTML=P.map(function(x){var v=y?Math.round(x[1]*0.8):x[1];return '<div><h3>'+x[0]+'</h3><b>€'+v+'</b> <small>'+x[2]+(x[1]?' / month':'')+'</small><ul>'+x[3].map(function(i){return '<li>'+i+'</li>'}).join('')+'</ul></div>'}).join('')}
+sw.onclick=function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(sw.children,function(c){c.className=c===b?'on':''});d(+b.dataset.y)};d(0);
+</script></body></html>

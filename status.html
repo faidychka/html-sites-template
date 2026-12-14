@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hosting status | Verdant Cloud</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2322a06b'/%3E%3Cpath d='M18 33l9 9 19-20' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--ok:#22a06b;--warn:#e8a317;--bad:#d64545;--bg:#f5f6f8;--line:#e2e5ea}
+body{margin:0;background:var(--bg);color:#1f2933;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.w{max-width:780px;margin:0 auto;padding:0 16px}
+.t{background:#fff;border-bottom:1px solid var(--line)}
+.t .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+.t strong{font-size:18px}
+.t button{border:1px solid #c5cbd3;background:#fff;border-radius:6px;padding:7px 14px;cursor:pointer;font:inherit}
+.banner{margin:28px 0 20px;background:var(--ok);color:#fff;border-radius:8px;padding:20px 24px;font-size:20px;font-weight:600}
+.panel{background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:26px}
+.unit{padding:18px 22px;border-bottom:1px solid var(--line)}
+.unit:last-child{border-bottom:0}
+.unit .hd{display:flex;justify-content:space-between;margin-bottom:10px}
+.unit .hd span:last-child{color:var(--ok);font-weight:600}
+.strip{display:flex;gap:2px;height:30px}
+.strip b{flex:1;background:var(--ok);border-radius:2px}
+.strip b.w1{background:var(--warn)}
+.strip b.w2{background:var(--bad)}
+.axis{display:flex;justify-content:space-between;color:#7b8794;font-size:12px;margin-top:6px}
+h2{font-size:19px;margin:30px 0 12px}
+.log{padding:16px 22px;border-bottom:1px solid var(--line)}
+.log:last-child{border-bottom:0}
+.log h3{margin:0 0 4px;font-size:16px}
+.log p{margin:0;color:#52606d}
+.log time{color:#7b8794;font-size:13px}
+.ft{padding:20px 0 50px;color:#7b8794;font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+<header class="t"><div class="w"><strong>Verdant Cloud Status</strong><button type="button" id="sub">Subscribe to updates</button></div></header>
+<main class="w">
+<div class="banner" id="head">All systems operational</div>
+<section class="panel" id="units"></section>
+<h2>Past incidents</h2>
+<section class="panel">
+<div class="log"><time>03 Dec 2026, 02:10 UTC</time><h3>Delayed e-mail delivery in Frankfurt</h3><p>Resolved. Outgoing messages were queued for up to 22 minutes after a mail relay restart.</p></div>
+<div class="log"><time>19 Nov 2026, 14:35 UTC</time><h3>Elevated latency in the Amsterdam region</h3><p>Resolved. A faulty uplink was replaced and traffic rebalanced.</p></div>
+<div class="log"><time>27 Oct 2026, 06:00 UTC</time><h3>Scheduled maintenance, object storage</h3><p>Completed. No customer action was required.</p></div>
+</section>
+</main>
+<footer class="ft">Times shown in UTC &middot; <span id="clk"></span><br>&copy; 2026 Verdant Cloud B.V. &middot; Privacy &middot; Imprint</footer>
+<script>
+(function(){
+var list=[["Control panel",99.99],["Virtual servers (Frankfurt)",99.98],["Virtual servers (Amsterdam)",99.95],["Object storage",100],["Managed databases",99.97],["Domain and DNS",100],["E-mail hosting",99.93]];
+var seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+var h='';
+list.forEach(function(s,k){
+  var bars='';
+  for(var i=0;i<90;i++){var v=rnd(),c='';if(v>0.992)c=' class="w2"';else if(v>0.975)c=' class="w1"';if(s[1]===100)c='';bars+='<b'+c+'></b>'}
+  h+='<div class="unit"><div class="hd"><span>'+s[0]+'</span><span>'+s[1].toFixed(2)+'% uptime</span></div><div class="strip">'+bars+'</div><div class="axis"><span>90 days ago</span><span>Today</span></div></div>';
+});
+document.getElementById('units').innerHTML=h;
+function tick(){var d=new Date();document.getElementById('clk').textContent=d.toISOString().slice(0,19).replace('T',' ')}
+tick();setInterval(tick,1000);
+document.getElementById('sub').onclick=function(){this.textContent='Subscribed'};
+})();
+</script>
+</body>
+</html>

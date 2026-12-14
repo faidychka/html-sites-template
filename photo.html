@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freja Lund | Photography, Copenhagen</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141414'/%3E%3Ccircle cx='32' cy='33' r='13' fill='none' stroke='%23eee' stroke-width='4'/%3E%3Ccircle cx='32' cy='33' r='5' fill='%23eee'/%3E%3Crect x='24' y='12' width='16' height='6' fill='%23eee'/%3E%3C/svg%3E">
+<style>
+body{margin:0;background:#141414;color:#eee;font:300 17px/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+.ph-h{padding:44px 4vw 24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
+.ph-h h1{margin:0;font-size:34px;font-weight:200;letter-spacing:6px}
+.ph-h nav a{color:#aaa;margin-left:24px;text-decoration:none;font-size:15px}
+.ph-h nav a:hover{color:#fff}
+.ph-wall{columns:3 260px;column-gap:10px;padding:10px 4vw 60px}
+.ph-wall figure{margin:0 0 10px;break-inside:avoid;position:relative;cursor:zoom-in}
+.ph-wall figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .2s}
+.ph-wall figure:hover figcaption{opacity:1}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.93);display:none;align-items:center;justify-content:center;flex-direction:column;cursor:zoom-out;z-index:3}
+#lb div{width:min(80vw,900px);height:70vh}
+#lb p{margin-top:14px;color:#bbb}
+.ph-f{padding:30px 4vw 40px;border-top:1px solid #2a2a2a;color:#888;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style></head><body>
+<header class="ph-h"><h1>FREJA LUND</h1><nav><a href="#">Work</a><a href="#">About</a><a href="#">Contact</a></nav></header>
+<main class="ph-wall" id="w"></main>
+<div id="lb"><div id="lbi"></div><p id="lbt"></p></div>
+<footer class="ph-f"><span>Nørrebrogade 62, 2200 Copenhagen N &middot; freja@lund-foto.dk</span><span>&copy; 2026 Freja Lund. All images protected.</span></footer>
+<script>
+var S=[["Harbour, early light",300,["#274a5c","#e8a96b"]],["Concrete and sky",420,["#3b3f45","#9fb3c2"]],["Winter market",260,["#5a2f3a","#d9a24a"]],["Stairwell",380,["#2e3b2f","#b9c79a"]],["Bicycle, Nyhavn",320,["#b5533c","#f2d7a8"]],["Fog over Amager",280,["#6d7d86","#e4eaee"]],["Night tram",400,["#151d3a","#e0617a"]],["Quiet street",340,["#7b6b58","#e8dcc6"]],["Rooftops",290,["#42505e","#f0b27a"]]];
+var w=document.getElementById('w'),lb=document.getElementById('lb');
+S.forEach(function(s,i){var f=document.createElement('figure');
+ f.innerHTML='<div style="height:'+s[1]+'px;background:linear-gradient('+(120+i*25)+'deg,'+s[2][0]+','+s[2][1]+')"></div><figcaption>'+s[0]+'</figcaption>';
+ f.onclick=function(){document.getElementById('lbi').style.background='linear-gradient('+(120+i*25)+'deg,'+s[2][0]+','+s[2][1]+')';document.getElementById('lbt').textContent=s[0];lb.style.display='flex'};w.appendChild(f)});
+lb.onclick=function(){lb.style.display='none'};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.style.display='none'});
+</script></body></html>

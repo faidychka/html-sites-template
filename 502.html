@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>502 Bad Gateway</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fff3e0'/%3E%3Cpath d='M8 32h16M40 32h16' stroke='%23e07b00' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M28 22l-4 20M40 22l-4 20' stroke='%23e07b00' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fafafa;color:#2b2b2b;font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.bg-card{width:min(560px,92vw);text-align:center}
+.bg-card svg{width:150px;height:60px;margin-bottom:14px}
+.bg-card h1{margin:0;font-size:84px;line-height:1;font-weight:300;color:#e07b00;letter-spacing:-2px}
+.bg-card h2{margin:6px 0 16px;font-size:24px;font-weight:500}
+.bg-card p{margin:0 auto 24px;color:#666;max-width:30em}
+.bg-card button{background:#2b2b2b;color:#fff;border:0;padding:11px 26px;border-radius:6px;font:inherit;cursor:pointer}
+.bg-card small{display:block;margin-top:30px;color:#999;font:12px ui-monospace,Consolas,monospace}
+#cd{color:#888;margin-top:14px;font-size:14px}
+</style></head><body>
+<main class="bg-card">
+<svg viewBox="0 0 150 60" fill="none" stroke="#e07b00" stroke-width="5" stroke-linecap="round"><path d="M6 30h40M104 30h40"/><path d="M58 14l-8 32M100 14l-8 32" stroke-width="4"/><circle cx="75" cy="30" r="5" fill="#e07b00" stroke="none"/></svg>
+<h1>502</h1><h2>Bad Gateway</h2>
+<p>The server received an invalid response from an upstream server while processing your request. This is usually temporary.</p>
+<button type="button" onclick="location.reload()">Try again</button>
+<div id="cd"></div>
+<small id="ref"></small>
+</main>
+<script>
+var s=30,c=document.getElementById('cd');
+document.getElementById('ref').textContent='Reference '+Math.random().toString(16).slice(2,10)+' · '+new Date().toISOString().slice(0,19).replace('T',' ')+' UTC';
+(function t(){c.textContent='Retrying automatically in '+s+' s';if(s--<=0)location.reload();else setTimeout(t,1000)})();
+</script></body></html>

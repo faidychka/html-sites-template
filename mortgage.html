@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nordlicht Bank | Home loan calculator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230a3d62'/%3E%3Cpath d='M12 46L26 20l10 18 6-10 10 18z' fill='%2346d7a5'/%3E%3C/svg%3E">
+<style>
+:root{--navy:#0a3d62;--mint:#46d7a5;--sky:#eef4f9;--txt:#14263a;--gr:#5d7288}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sky);color:var(--txt);font:16px/1.5 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.nav{background:var(--navy);color:#fff;padding:0 24px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav b{font-size:20px}
+.nav a{color:#cfe3f1;text-decoration:none;margin-left:22px;font-size:15px}
+.shell{max-width:940px;margin:36px auto;padding:0 18px}
+h1{font-size:32px;margin:0 0 6px}
+.lead{color:var(--gr);margin:0 0 26px}
+.duo{display:grid;grid-template-columns:1.1fr 1fr;gap:22px}
+@media(max-width:760px){.duo{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:12px;padding:24px;box-shadow:0 1px 3px rgba(10,61,98,.12)}
+.ctl{margin-bottom:22px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+.ctl output{color:var(--navy)}
+input[type=range]{width:100%;accent-color:var(--navy)}
+.res{background:var(--navy);color:#fff}
+.res small{color:#a9c7dc}
+.big{font-size:46px;font-weight:700;line-height:1.1;margin:4px 0 20px;font-variant-numeric:tabular-nums}
+.split{height:12px;border-radius:6px;overflow:hidden;background:#335f80;display:flex;margin:6px 0 10px}
+.split i{display:block;background:var(--mint)}
+dl{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;gap:8px 12px}
+dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.note{margin-top:20px;font-size:13px;color:var(--gr)}
+footer{text-align:center;color:var(--gr);font-size:13px;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<nav class="nav"><b>Nordlicht Bank</b><span><a href="#">Accounts</a><a href="#">Loans</a><a href="#">Contact</a></span></nav>
+<div class="shell">
+<h1>Home loan calculator</h1>
+<p class="lead">Estimate your monthly repayment in a few seconds.</p>
+<div class="duo">
+<section class="box" aria-label="Loan settings">
+<div class="ctl"><label for="amt">Loan amount <output id="o-amt"></output></label><input id="amt" type="range" min="20000" max="800000" step="5000" value="250000"></div>
+<div class="ctl"><label for="yrs">Term <output id="o-yrs"></output></label><input id="yrs" type="range" min="5" max="35" step="1" value="25"></div>
+<div class="ctl"><label for="apr">Interest rate (fixed) <output id="o-apr"></output></label><input id="apr" type="range" min="0.5" max="8" step="0.05" value="3.45"></div>
+</section>
+<section class="box res" aria-live="polite">
+<small>Monthly repayment</small>
+<div class="big" id="pay"></div>
+<div class="split"><i id="bar"></i></div>
+<small id="cap"></small>
+<dl><dt>Total interest</dt><dd id="int"></dd><dt>Total repaid</dt><dd id="tot"></dd><dt>Number of payments</dt><dd id="cnt"></dd></dl>
+</section>
+</div>
+<p class="note">Indicative figures based on equal monthly instalments. The final offer depends on your credit assessment. Representative example only applies to loans secured on residential property.</p>
+</div>
+<footer>Nordlicht Bank AG &middot; Imprint &middot; Data protection &middot; Complaints</footer>
+<script>
+(function(){
+var eur=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+var eur2=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+var g=function(i){return document.getElementById(i)};
+function calc(){
+  var P=+g('amt').value,n=+g('yrs').value*12,r=+g('apr').value/1200;
+  var m=r?P*r/(1-Math.pow(1+r,-n)):P/n,tot=m*n,it=tot-P;
+  g('o-amt').textContent=eur.format(P);
+  g('o-yrs').textContent=g('yrs').value+' years';
+  g('o-apr').textContent=(+g('apr').value).toFixed(2).replace('.',',')+' %';
+  g('pay').textContent=eur2.format(m);
+  g('bar').style.width=(P/tot*100)+'%';
+  g('cap').textContent=Math.round(P/tot*100)+' % principal, '+Math.round(it/tot*100)+' % interest';
+  g('int').textContent=eur.format(it);
+  g('tot').textContent=eur.format(tot);
+  g('cnt').textContent=n;
+}
+['amt','yrs','apr'].forEach(function(i){g(i).addEventListener('input',calc)});
+calc();
+})();
+</script>
+</body>
+</html>

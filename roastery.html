@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru" data-brand="zerno-i-par">
+<head>
+  <meta charset="UTF-8" data-enc="utf8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Зерно и Пар — Обжарочный цех и рецепты заваривания</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23231812'/%3E%3Cellipse cx='32' cy='32' rx='15' ry='20' transform='rotate(-22 32 32)' fill='%23c88a4b'/%3E%3Cpath d='M26 16c6 10 2 22 12 32' fill='none' stroke='%23231812' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root { --rst-dark: hsl(24, 28%, 10%); --rst-roast: hsl(25, 24%, 15%); --rst-cream: hsl(36, 38%, 95%); --rst-paper: hsl(34, 30%, 91%); --rst-copper: hsl(30, 54%, 54%); --rst-ink: hsl(24, 24%, 16%); --rst-muted: hsl(26, 14%, 42%); --rst-line: hsl(32, 22%, 82%); }
+    html, body { margin: 0; padding: 0; background: var(--rst-cream); color: var(--rst-ink); font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+    .rst-hero { background: radial-gradient(circle at 82% 18%, hsl(28, 42%, 22%) 0%, var(--rst-dark) 64%); color: var(--rst-cream); padding: 28px 24px 58px; }
+    .rst-inner { max-width: 1120px; margin: 0 auto; }
+    .rst-nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 36px; border-bottom: 1px solid hsla(36, 38%, 95%, 0.14); }
+    .rst-logo { font-family: Georgia, serif; font-size: 23px; letter-spacing: 0.03em; display: flex; align-items: center; gap: 10px; }
+    .rst-bean { width: 14px; height: 18px; border-radius: 50%; background: var(--rst-copper); display: inline-block; transform: rotate(-20deg); }
+    .rst-links { display: flex; gap: 22px; font-size: 14px; }
+    .rst-links a { color: hsla(36, 38%, 95%, 0.82); text-decoration: none; }
+    .rst-links a:hover { color: var(--rst-copper); }
+    .rst-hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 36px; padding-top: 40px; align-items: center; }
+    .rst-kicker { display: inline-block; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--rst-copper); margin-bottom: 14px; }
+    .rst-hero h1 { font-family: Georgia, serif; font-size: 42px; font-weight: 400; line-height: 1.14; margin: 0 0 18px; }
+    .rst-hero p { margin: 0; color: hsla(36, 38%, 95%, 0.78); max-width: 54ch; font-size: 15px; }
+    .rst-batch-card { background: var(--rst-roast); border: 1px solid hsla(30, 54%, 54%, 0.35); border-radius: 18px; padding: 24px; }
+    .rst-batch-head { display: flex; justify-content: space-between; font-size: 12px; color: var(--rst-copper); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .rst-batch-name { font-family: Georgia, serif; font-size: 22px; margin: 0 0 8px; }
+    .rst-batch-notes { font-size: 14px; color: hsla(36, 38%, 95%, 0.76); margin: 0 0 18px; }
+    .rst-batch-meta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border-top: 1px solid hsla(36, 38%, 95%, 0.12); padding-top: 14px; font-size: 12px; color: hsla(36, 38%, 95%, 0.65); }
+    .rst-batch-meta strong { display: block; color: var(--rst-cream); font-size: 14px; margin-top: 2px; }
+    .rst-sec { padding: 54px 24px; }
+    .rst-sec-alt { background: var(--rst-paper); border-top: 1px solid var(--rst-line); border-bottom: 1px solid var(--rst-line); }
+    .rst-sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+    .rst-sec-head h2 { font-family: Georgia, serif; font-size: 30px; font-weight: 400; margin: 0; }
+    .rst-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rst-tab { border: 1px solid var(--rst-line); background: transparent; color: var(--rst-ink); border-radius: 999px; padding: 7px 16px; font-size: 13px; cursor: pointer; }
+    .rst-tab.is-on { background: var(--rst-dark); border-color: var(--rst-dark); color: var(--rst-cream); }
+    .rst-lots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .rst-lot { background: #fffcf7; border: 1px solid var(--rst-line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; }
+    .rst-lot-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--rst-muted); }
+    .rst-badge { padding: 3px 9px; border-radius: 999px; background: hsl(34, 42%, 88%); color: var(--rst-ink); font-weight: 600; }
+    .rst-lot h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 400; margin: 12px 0 6px; }
+    .rst-lot-flavor { font-size: 13px; color: var(--rst-muted); margin-bottom: 18px; }
+    .rst-bars { display: grid; gap: 9px; margin-bottom: 20px; }
+    .rst-bar-row { display: grid; grid-template-columns: 86px 1fr; align-items: center; gap: 10px; font-size: 12px; color: var(--rst-muted); }
+    .rst-track { height: 6px; border-radius: 999px; background: hsl(32, 24%, 86%); overflow: hidden; }
+    .rst-fill { height: 100%; border-radius: 999px; background: var(--rst-copper); }
+    .rst-lot-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--rst-line); }
+    .rst-price { font-size: 18px; font-weight: 700; }
+    .rst-brew-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .rst-brew-box { background: #fffcf7; border: 1px solid var(--rst-line); border-radius: 16px; padding: 24px; }
+    .rst-method-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .rst-mbtn { border: 1px solid var(--rst-line); background: var(--rst-cream); color: var(--rst-ink); border-radius: 10px; padding: 10px 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .rst-mbtn.active { background: var(--rst-copper); border-color: var(--rst-copper); color: #fff; }
+    .rst-range-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; }
+    .rst-range { width: 100%; accent-color: var(--rst-copper); }
+    .rst-recipe-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .rst-rnum { background: var(--rst-paper); border-radius: 12px; padding: 14px; text-align: center; }
+    .rst-rnum span { display: block; font-size: 11px; text-transform: uppercase; color: var(--rst-muted); }
+    .rst-rnum strong { display: block; font-size: 20px; margin-top: 4px; }
+    .rst-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .rst-steps li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--rst-paper); font-size: 14px; }
+    .rst-step-time { font-weight: 700; color: hsl(28, 56%, 38%); font-variant-numeric: tabular-nums; }
+    .rst-foot { background: var(--rst-dark); color: hsla(36, 38%, 95%, 0.65); padding: 28px 24px; font-size: 13px; }
+    .rst-foot-row { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+    @media (max-width: 860px) { .rst-hero-grid, .rst-lots, .rst-brew-grid { grid-template-columns: 1fr; } .rst-method-row { grid-template-columns: repeat(2, 1fr); } .rst-hero h1 { font-size: 32px; } }
+  </style>
+</head>
+<body>
+  <section class="rst-hero">
+    <div class="rst-inner">
+      <header class="rst-nav">
+        <div class="rst-logo"><span class="rst-bean"></span>Зерно и Пар</div>
+        <nav class="rst-links">
+          <a href="#lots">Свежая обжарка</a>
+          <a href="#brew">Калькулятор рецепта</a>
+          <a href="#contacts">Кофейня</a>
+        </nav>
+      </header>
+      <div class="rst-hero-grid">
+        <div>
+          <span class="rst-kicker">Обжарка каждый вторник · Ростер Loring S15</span>
+          <h1>Чистый вкус зерна без пережаренной горечи</h1>
+          <p>Отбираем микролоты нового урожая из Эфиопии, Колумбии и Кении. Фиксируем профиль каждой партии и отправляем зерно в течение 24 часов после дегазации.</p>
+        </div>
+        <aside class="rst-batch-card">
+          <div class="rst-batch-head"><span>Партия недели</span><span>Оценка 87,5 SCA</span></div>
+          <h2 class="rst-batch-name">Эфиопия Гуджи Анасора</h2>
+          <p class="rst-batch-notes">Во вкусе спелый персик, бергамот, чёрный чай и длительное медовое послевкусие.</p>
+          <div class="rst-batch-meta">
+            <div>Обработка<strong>Мытая</strong></div>
+            <div>Высота<strong>2 050 м</strong></div>
+            <div>Упаковка<strong>250 г · 890 ₽</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="lots" class="rst-sec">
+    <div class="rst-inner">
+      <div class="rst-sec-head">
+        <h2>Актуальные лоты в наличии</h2>
+        <div id="roastTabs" class="rst-tabs">
+          <button class="rst-tab is-on" data-mode="all" type="button">Все лоты</button>
+          <button class="rst-tab" data-mode="filter" type="button">Под фильтр</button>
+          <button class="rst-tab" data-mode="espresso" type="button">Под эспрессо</button>
+        </div>
+      </div>
+      <div id="lotsWrap" class="rst-lots"></div>
+    </div>
+  </section>
+
+  <section id="brew" class="rst-sec rst-sec-alt">
+    <div class="rst-inner">
+      <div class="rst-sec-head">
+        <h2>Калькулятор заваривания</h2>
+      </div>
+      <div class="rst-brew-grid">
+        <div class="rst-brew-box">
+          <div id="methodBtns" class="rst-method-row">
+            <button class="rst-mbtn active" data-method="v60" type="button">Воронка V60</button>
+            <button class="rst-mbtn" data-method="aero" type="button">Аэропресс</button>
+            <button class="rst-mbtn" data-method="turka" type="button">Джезва</button>
+            <button class="rst-mbtn" data-method="fp" type="button">Френч-пресс</button>
+          </div>
+          <div class="rst-range-head">
+            <label for="waterRange">Объём воды</label>
+            <strong id="waterOut">300 мл</strong>
+          </div>
+          <input id="waterRange" class="rst-range" type="range" min="120" max="600" step="20" value="300">
+          <div class="rst-recipe-nums">
+            <div class="rst-rnum"><span>Зерно</span><strong id="doseOut">18 г</strong></div>
+            <div class="rst-rnum"><span>Температура</span><strong id="tempOut">93 °C</strong></div>
+            <div class="rst-rnum"><span>Помол</span><strong id="grindOut">Средний</strong></div>
+          </div>
+        </div>
+        <div class="rst-brew-box">
+          <h3 style="margin:0 0 14px;font-family:Georgia,serif;font-weight:400;font-size:21px">Схема пролива</h3>
+          <ul id="pourSteps" class="rst-steps"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts" class="rst-foot">
+    <div class="rst-foot-row">
+      <span>Обжарочный цех «Зерно и Пар» · Нижний Новгород, ул. Рождественская, 18</span>
+      <span>Оптовые поставки и каппинги: roast@zerno-par.ru · Ежедневно 08:30–21:00</span>
+    </div>
+  </footer>
+
+  <script>
+    const coffeeLots = [
+      { title: "Колумбия Уила Пинк Бурбон", mode: "filter", tag: "Фильтр", notes: "Красная смородина, грейпфрут, тростниковый сахар", acid: 84, sweet: 88, body: 64, price: "940 ₽" },
+      { title: "Кения Ньери Гиканда", mode: "filter", tag: "Фильтр", notes: "Чёрная смородина, гибискус, лаймовая цедра", acid: 92, sweet: 82, body: 68, price: "1 050 ₽" },
+      { title: "Бразилия Суль-де-Минас", mode: "espresso", tag: "Эспрессо", notes: "Фундук, молочный шоколад, карамель", acid: 38, sweet: 86, body: 88, price: "690 ₽" },
+      { title: "Гватемала Антигуа", mode: "espresso", tag: "Эспрессо", notes: "Тёмное какао, печёное яблоко, миндаль", acid: 56, sweet: 80, body: 82, price: "780 ₽" },
+      { title: "Эфиопия Иргачеффе Натурал", mode: "filter", tag: "Фильтр", notes: "Черничный джем, жасмин, сладкий мандарин", acid: 78, sweet: 94, body: 70, price: "910 ₽" },
+      { title: "Смесь «Утренний баланс»", mode: "espresso", tag: "Эспрессо", notes: "Жареный миндаль, нуга, какао-крупка", acid: 42, sweet: 84, body: 90, price: "660 ₽" }
+    ];
+
+    const brewProfiles = {
+      v60: { ratio: 16.5, temp: "93 °C", grind: "Средний", steps: (w) => [["0:00", "Предсмачивание: влейте " + Math.round(w * 0.2) + " мл воды по кругу"], ["0:40", "Основной пролив до " + Math.round(w * 0.65) + " мл ровной струёй"], ["1:35", "Финальный пролив до " + w + " мл в центр воронки"], ["2:45", "Снимите воронку и слегка взболтайте сервер"]] },
+      aero: { ratio: 15, temp: "90 °C", grind: "Средне-мелкий", steps: (w) => [["0:00", "Засыпьте кофе и залейте " + Math.round(w * 0.3) + " мл, перемешайте"], ["0:25", "Долейте оставшуюся воду до " + w + " мл"], ["1:15", "Аккуратно перемешайте 3 раза и установите поршень"], ["1:30", "Плавное продавливание в течение 30 секунд"]] },
+      turka: { ratio: 10, temp: "60 °C старт", grind: "В пыль", steps: (w) => [["0:00", "Залейте кофе водой (" + w + " мл) и размешайте до однородности"], ["0:30", "Поставьте на слабый огонь без перемешивания"], ["2:10", "Дождитесь подъёма плотной шапки у края горлышка"], ["2:40", "Снимите с огня, дайте осесть 1 минуту и разливайте"]] },
+      fp: { ratio: 16, temp: "94 °C", grind: "Крупный", steps: (w) => [["0:00", "Залейте всё количество воды (" + w + " мл) равномерно"], ["1:00", "Разбейте кофейную корку ложкой и снимите пену"], ["4:00", "Опустите фильтр до поверхности, не прижимая гущу"], ["4:15", "Перелейте напиток в чашки сразу целиком"]] }
+    };
+
+    let activeLotMode = "all";
+    let activeMethod = "v60";
+
+    function drawLots() {
+      const subset = coffeeLots.filter((c) => activeLotMode === "all" || c.mode === activeLotMode);
+      document.getElementById("lotsWrap").innerHTML = subset.map((lot) => `<article class="rst-lot"><div class="rst-lot-top"><span class="rst-badge">${lot.tag}</span><span>250 г</span></div><h3>${lot.title}</h3><div class="rst-lot-flavor">${lot.notes}</div><div class="rst-bars"><div class="rst-bar-row"><span>Кислотность</span><div class="rst-track"><div class="rst-fill" style="width:${lot.acid}%"></div></div></div><div class="rst-bar-row"><span>Сладость</span><div class="rst-track"><div class="rst-fill" style="width:${lot.sweet}%"></div></div></div><div class="rst-bar-row"><span>Плотность</span><div class="rst-track"><div class="rst-fill" style="width:${lot.body}%"></div></div></div></div><div class="rst-lot-foot"><span class="rst-price">${lot.price}</span><span style="font-size:12px;color:#7a6757">Зерно / помол</span></div></article>`).join("");
+    }
+
+    function updateRecipe() {
+      const ml = Number(document.getElementById("waterRange").value);
+      const prof = brewProfiles[activeMethod];
+      const grams = (ml / prof.ratio).toFixed(1).replace(".0", "");
+      document.getElementById("waterOut").textContent = ml + " мл";
+      document.getElementById("doseOut").textContent = grams + " г";
+      document.getElementById("tempOut").textContent = prof.temp;
+      document.getElementById("grindOut").textContent = prof.grind;
+      document.getElementById("pourSteps").innerHTML = prof.steps(ml).map((s) => `<li><span class="rst-step-time">${s[0]}</span><span>${s[1]}</span></li>`).join("");
+    }
+
+    document.getElementById("roastTabs").addEventListener("click", (e) => {
+      const t = e.target.closest(".rst-tab");
+      if (!t) return;
+      activeLotMode = t.dataset.mode;
+      document.querySelectorAll(".rst-tab").forEach((n) => n.classList.toggle("is-on", n === t));
+      drawLots();
+    });
+
+    document.getElementById("methodBtns").addEventListener("click", (e) => {
+      const m = e.target.closest(".rst-mbtn");
+      if (!m) return;
+      activeMethod = m.dataset.method;
+      document.querySelectorAll(".rst-mbtn").forEach((n) => n.classList.toggle("active", n === m));
+      updateRecipe();
+    });
+
+    document.getElementById("waterRange").addEventListener("input", updateRecipe);
+    drawLots();
+    updateRecipe();
+  </script>
+</body>
+</html>
